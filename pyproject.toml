@@ -5,6 +5,7 @@ description = "Clinical decision-support system for detecting possible CKD deter
 requires-python = ">=3.12"
 dependencies = [
     "kafka-python>=3.0.13",
+    "pandas>=2.0",
     "pydantic>=2.0",
 ]
 

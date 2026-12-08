@@ -28,6 +28,6 @@ htmlcov/
 
 # Kafka / container / local data volumes
 kafka_data/
-data/
+/data/
 logs/
 *.log
