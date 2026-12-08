@@ -1,0 +1,16 @@
+[project]
+name = "predictmed"
+version = "0.1.0"
+description = "Clinical decision-support system for detecting possible CKD deterioration."
+requires-python = ">=3.12"
+dependencies = [
+    "kafka-python>=3.0.13",
+    "pydantic>=2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that require a running Kafka broker on localhost:9092",
+]
