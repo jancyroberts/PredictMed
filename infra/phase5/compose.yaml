@@ -1,0 +1,128 @@
+services:
+  minio:
+    image: coollabsio/minio:latest
+    container_name: predictmed-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set in .env}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    mem_limit: 512m
+    cpus: "1.0"
+    restart: unless-stopped
+
+  minio-init:
+    image: coollabsio/minio:latest
+    container_name: predictmed-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set in .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set in .env}
+      MINIO_WAREHOUSE_BUCKET: ${MINIO_WAREHOUSE_BUCKET:-predictmed-warehouse}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        mc mb --ignore-existing "local/$${MINIO_WAREHOUSE_BUCKET}"
+        mc ls local/
+    mem_limit: 128m
+    restart: "no"
+
+  iceberg-rest:
+    image: apache/iceberg-rest-fixture:1.10.0
+    container_name: predictmed-iceberg-rest
+    depends_on:
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    ports:
+      - "8181:8181"
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set in .env}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set in .env}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      CATALOG_CATALOG__IMPL: org.apache.iceberg.jdbc.JdbcCatalog
+      CATALOG_URI: jdbc:sqlite:/home/iceberg/iceberg_catalog.db
+      CATALOG_JDBC_USER: ${ICEBERG_JDBC_USER:?ICEBERG_JDBC_USER must be set in .env}
+      CATALOG_JDBC_PASSWORD: ${ICEBERG_JDBC_PASSWORD:?ICEBERG_JDBC_PASSWORD must be set in .env}
+      CATALOG_JDBC_STRICT__MODE: "true"
+      CATALOG_WAREHOUSE: s3://${MINIO_WAREHOUSE_BUCKET:-predictmed-warehouse}/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://minio:9000
+      CATALOG_S3_PATH__STYLE__ACCESS: "true"
+      REST_PORT: "8181"
+      JAVA_TOOL_OPTIONS: "-Xmx256m"
+    volumes:
+      - iceberg_catalog_data:/home/iceberg
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:8181/v1/config || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    mem_limit: 512m
+    cpus: "1.0"
+    restart: unless-stopped
+
+  spark:
+    image: apache/spark:3.5.7-java17-python3
+    container_name: predictmed-spark
+    depends_on:
+      minio:
+        condition: service_healthy
+      iceberg-rest:
+        condition: service_healthy
+    command: ["tail", "-f", "/dev/null"]
+    ports:
+      - "4040:4040"
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set in .env}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set in .env}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      PYTHONPATH: /workspace/src
+      HOME: /opt/spark/work-dir
+    volumes:
+      - ./spark/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ../../src:/workspace/src:ro
+      - spark_ivy_cache:/opt/spark/work-dir
+    networks:
+      - default
+      - kafka_default
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/spark/bin/spark-submit --version >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    mem_limit: 2048m
+    cpus: "2.0"
+    restart: unless-stopped
+
+networks:
+  default:
+  kafka_default:
+    external: true
+
+volumes:
+  minio_data:
+    name: predictmed_minio_data
+  iceberg_catalog_data:
+    name: predictmed_iceberg_catalog_data
+  spark_ivy_cache:
+    name: predictmed_spark_ivy_cache
