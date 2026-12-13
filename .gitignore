@@ -11,23 +11,52 @@ __pycache__/
 .eggs/
 build/
 dist/
+dist-ssr/
 
-# Test & tool caches
+# Test, lint & tool caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
+coverage/
+*.tsbuildinfo
 
-# Secrets & local environment files
+# Frontend dependencies & package manager logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Secrets, local environment files & certificates
 .env
 .env.*
+!.env.example
+*.local
 *.pem
 *.key
 *.crt
+*.p12
+*.pfx
+*.jks
 
-# Kafka / container / local data volumes
+# Local databases, Kafka / container / runtime data
+*.db
+*.sqlite
+*.sqlite3
 kafka_data/
 /data/
 logs/
 *.log
+
+# Generated binary documentation (Markdown source is tracked in docs/)
+docs/PREDICTMED_COMPLETE_TECHNICAL_REPORT.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
