@@ -1,7 +1,7 @@
 # PredictMed
 
 **Agentic AI for Chronic Kidney Disease (CKD) Deterioration Detection**  
-Virtusa Season 6 Hackathon · Team `VCSE_SIT` · HIL Use Case 2 – Payer Context
+Virtusa Season 6 Hackathon · Team `ANONYMOUS` · HIL Use Case 2 – Payer Context
 
 > **Prototype & Clinical Disclaimer:** PredictMed is a software-engineering prototype populated with a **20-patient synthetic development dataset**. It is **not** a clinically validated diagnostic, prognostic, or coverage-decision system. Missing laboratory values are never imputed or interpreted as normal, and payer/insurance records are strictly separated from clinical timelines.
 
