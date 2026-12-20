@@ -1,0 +1,384 @@
+{
+  "random_forest": [
+    {
+      "params": {
+        "target_mode": "direct",
+        "sample_weight_mode": "patient_balanced",
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 10,
+        "max_features": 0.6
+      },
+      "cv_mae_patient_balanced_mean": 2.9081,
+      "cv_mae_patient_balanced_std": 0.1198,
+      "cv_mae_visit_weighted_mean": 2.1241,
+      "fold_mae_patient_balanced": [
+        2.7835,
+        2.9099,
+        2.947,
+        3.1102,
+        2.7901
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "n_estimators": 200,
+        "max_depth": 8,
+        "min_samples_leaf": 15,
+        "max_features": 0.6
+      },
+      "cv_mae_patient_balanced_mean": 2.8868,
+      "cv_mae_patient_balanced_std": 0.1017,
+      "cv_mae_visit_weighted_mean": 2.1663,
+      "fold_mae_patient_balanced": [
+        2.8145,
+        2.9121,
+        2.9185,
+        3.0441,
+        2.7449
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_leaf": 10,
+        "max_features": 0.6
+      },
+      "cv_mae_patient_balanced_mean": 2.8276,
+      "cv_mae_patient_balanced_std": 0.0986,
+      "cv_mae_visit_weighted_mean": 2.0914,
+      "fold_mae_patient_balanced": [
+        2.7671,
+        2.8532,
+        2.8587,
+        2.9765,
+        2.6823
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "uniform",
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "max_features": 0.6
+      },
+      "cv_mae_patient_balanced_mean": 2.8243,
+      "cv_mae_patient_balanced_std": 0.1071,
+      "cv_mae_visit_weighted_mean": 2.0428,
+      "fold_mae_patient_balanced": [
+        2.7646,
+        2.831,
+        2.8756,
+        2.9851,
+        2.6654
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "n_estimators": 250,
+        "max_depth": 14,
+        "min_samples_leaf": 5,
+        "max_features": "sqrt"
+      },
+      "cv_mae_patient_balanced_mean": 2.8263,
+      "cv_mae_patient_balanced_std": 0.1041,
+      "cv_mae_visit_weighted_mean": 2.0796,
+      "fold_mae_patient_balanced": [
+        2.7381,
+        2.837,
+        2.8832,
+        2.9829,
+        2.6903
+      ]
+    }
+  ],
+  "hist_gradient_boosting": [
+    {
+      "params": {
+        "target_mode": "direct",
+        "sample_weight_mode": "patient_balanced",
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 250,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0
+      },
+      "cv_mae_patient_balanced_mean": 2.885,
+      "cv_mae_patient_balanced_std": 0.1225,
+      "cv_mae_visit_weighted_mean": 2.1198,
+      "fold_mae_patient_balanced": [
+        2.8131,
+        2.8714,
+        2.9119,
+        3.0976,
+        2.7309
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "loss": "squared_error",
+        "learning_rate": 0.05,
+        "max_iter": 250,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0
+      },
+      "cv_mae_patient_balanced_mean": 2.8548,
+      "cv_mae_patient_balanced_std": 0.0988,
+      "cv_mae_visit_weighted_mean": 2.1104,
+      "fold_mae_patient_balanced": [
+        2.7923,
+        2.844,
+        2.8954,
+        3.0171,
+        2.7253
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "loss": "absolute_error",
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0
+      },
+      "cv_mae_patient_balanced_mean": 2.7529,
+      "cv_mae_patient_balanced_std": 0.1283,
+      "cv_mae_visit_weighted_mean": 2.0182,
+      "fold_mae_patient_balanced": [
+        2.6949,
+        2.7383,
+        2.8072,
+        2.9566,
+        2.5677
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "loss": "absolute_error",
+        "learning_rate": 0.03,
+        "max_iter": 350,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 30,
+        "l2_regularization": 5.0
+      },
+      "cv_mae_patient_balanced_mean": 2.7748,
+      "cv_mae_patient_balanced_std": 0.127,
+      "cv_mae_visit_weighted_mean": 2.0429,
+      "fold_mae_patient_balanced": [
+        2.7211,
+        2.7412,
+        2.8127,
+        2.9917,
+        2.6071
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "uniform",
+        "loss": "absolute_error",
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0
+      },
+      "cv_mae_patient_balanced_mean": 2.7493,
+      "cv_mae_patient_balanced_std": 0.1247,
+      "cv_mae_visit_weighted_mean": 1.9933,
+      "fold_mae_patient_balanced": [
+        2.6861,
+        2.7286,
+        2.7986,
+        2.9541,
+        2.5791
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "uniform",
+        "loss": "squared_error",
+        "learning_rate": 0.03,
+        "max_iter": 300,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 30,
+        "l2_regularization": 5.0
+      },
+      "cv_mae_patient_balanced_mean": 2.8264,
+      "cv_mae_patient_balanced_std": 0.1221,
+      "cv_mae_visit_weighted_mean": 2.0577,
+      "fold_mae_patient_balanced": [
+        2.7402,
+        2.8353,
+        2.8829,
+        3.0152,
+        2.6586
+      ]
+    }
+  ],
+  "xgboost": [
+    {
+      "params": {
+        "target_mode": "direct",
+        "sample_weight_mode": "patient_balanced",
+        "objective": "reg:squarederror",
+        "n_estimators": 250,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 10,
+        "reg_lambda": 5.0
+      },
+      "cv_mae_patient_balanced_mean": 2.9079,
+      "cv_mae_patient_balanced_std": 0.1313,
+      "cv_mae_visit_weighted_mean": 2.1531,
+      "fold_mae_patient_balanced": [
+        2.7991,
+        2.9209,
+        2.9491,
+        3.1235,
+        2.7468
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "objective": "reg:squarederror",
+        "n_estimators": 250,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 10,
+        "reg_lambda": 5.0
+      },
+      "cv_mae_patient_balanced_mean": 2.872,
+      "cv_mae_patient_balanced_std": 0.1216,
+      "cv_mae_visit_weighted_mean": 2.1436,
+      "fold_mae_patient_balanced": [
+        2.7922,
+        2.8785,
+        2.9133,
+        3.0686,
+        2.7072
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "objective": "reg:absoluteerror",
+        "n_estimators": 300,
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 10,
+        "reg_lambda": 5.0
+      },
+      "cv_mae_patient_balanced_mean": 2.8209,
+      "cv_mae_patient_balanced_std": 0.1244,
+      "cv_mae_visit_weighted_mean": 2.0816,
+      "fold_mae_patient_balanced": [
+        2.7529,
+        2.8236,
+        2.8448,
+        3.0303,
+        2.6527
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "patient_balanced",
+        "objective": "reg:absoluteerror",
+        "n_estimators": 350,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "subsample": 0.85,
+        "colsample_bytree": 0.75,
+        "min_child_weight": 15,
+        "reg_lambda": 10.0
+      },
+      "cv_mae_patient_balanced_mean": 2.8887,
+      "cv_mae_patient_balanced_std": 0.1263,
+      "cv_mae_visit_weighted_mean": 2.1404,
+      "fold_mae_patient_balanced": [
+        2.8315,
+        2.8882,
+        2.9027,
+        3.1046,
+        2.7164
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "uniform",
+        "objective": "reg:absoluteerror",
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 10,
+        "reg_lambda": 5.0
+      },
+      "cv_mae_patient_balanced_mean": 2.7899,
+      "cv_mae_patient_balanced_std": 0.1156,
+      "cv_mae_visit_weighted_mean": 2.0148,
+      "fold_mae_patient_balanced": [
+        2.7449,
+        2.7909,
+        2.8104,
+        2.9807,
+        2.6225
+      ]
+    },
+    {
+      "params": {
+        "target_mode": "residual_delta",
+        "sample_weight_mode": "uniform",
+        "objective": "reg:squarederror",
+        "n_estimators": 300,
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 15,
+        "reg_lambda": 10.0
+      },
+      "cv_mae_patient_balanced_mean": 2.8644,
+      "cv_mae_patient_balanced_std": 0.1295,
+      "cv_mae_visit_weighted_mean": 2.0868,
+      "fold_mae_patient_balanced": [
+        2.7711,
+        2.8772,
+        2.9172,
+        3.0677,
+        2.6886
+      ]
+    }
+  ]
+}

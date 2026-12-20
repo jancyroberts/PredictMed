@@ -1,0 +1,2822 @@
+{
+  "metadata": {
+    "module": "Module 13.5 \u2014 Final Locked Test Evaluation & Forecast Uncertainty",
+    "dataset_version": "v1.1",
+    "horizon_days": 180,
+    "horizon_role": "PRIMARY",
+    "evaluated_at_utc": "2026-12-17T07:53:46.429965+00:00",
+    "frozen_selected_model": "hist_gradient_boosting",
+    "frozen_model_artifact_path": "models/module13/step4_advanced/horizon_180d/hist_gradient_boosting.joblib",
+    "frozen_model_artifact_sha256": "225b0642f3927340c1aabcd7ee03a041799c5122379ad7d980d372913359aa77",
+    "frozen_hyperparameters": {
+      "target_mode": "residual_delta",
+      "sample_weight_mode": "uniform",
+      "loss": "absolute_error",
+      "learning_rate": 0.05,
+      "max_iter": 300,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "l2_regularization": 1.0
+    },
+    "ridge_benchmark_sha256": "0ff4e81517a05fe488cb70a2e0e1fd36df1eb38db1aa19e0d2b2c790598dfb0d",
+    "persistence_benchmark_sha256": "bef9b6809b879962408c31e7f524690b5eded75761262151a77b001febc1ee09",
+    "split_manifest_reference": "data/processed/v1.1/forecasting_datasets/patient_split_manifest.json",
+    "sealed_test_parquet_sha256": "d13d1423011999d51c7c2aa78174cb629c4c86dc91b75a02d4aae163613a8340",
+    "test_predictions_parquet_sha256": "65104c430aca3f8ca1dfea5436f72ba9b2dd89bf7750d34c5d8cac15d5c346bf",
+    "module11_locks_verified": {
+      "horizon_90d": {
+        "path": "data/processed/v1.1/ml_datasets/horizon_90d/test.parquet",
+        "expected_sha256": "30ed86a78a2703146caf112d281fe8e6321d6f71bef27b49096234e6c704fd2f",
+        "actual_sha256": "30ed86a78a2703146caf112d281fe8e6321d6f71bef27b49096234e6c704fd2f",
+        "intact": true
+      },
+      "horizon_180d": {
+        "path": "data/processed/v1.1/ml_datasets/horizon_180d/test.parquet",
+        "expected_sha256": "b7eea1ef34a6a181a08825208ff33ad625edbd38a95f97a78cf1e1dbf44b6ff4",
+        "actual_sha256": "b7eea1ef34a6a181a08825208ff33ad625edbd38a95f97a78cf1e1dbf44b6ff4",
+        "intact": true
+      }
+    },
+    "feature_count": 67,
+    "feature_names": [
+      "age_years",
+      "latest_egfr",
+      "latest_creatinine",
+      "baseline_egfr",
+      "egfr_min_365d",
+      "egfr_max_365d",
+      "egfr_slope_per_year_365d",
+      "egfr_ols_slope_per_year_90d_3obs",
+      "egfr_pairwise_annualized_rate",
+      "egfr_abs_change_last",
+      "egfr_pct_change_last",
+      "egfr_count_365d",
+      "egfr_obs_per_year_365d",
+      "latest_uacr",
+      "uacr_slope_per_year_365d",
+      "uacr_pct_change_last",
+      "uacr_count_365d",
+      "latest_potassium",
+      "latest_sodium",
+      "latest_bicarbonate",
+      "latest_phosphorus",
+      "latest_calcium",
+      "latest_hemoglobin",
+      "latest_hba1c",
+      "latest_serum_albumin",
+      "latest_systolic_bp",
+      "latest_diastolic_bp",
+      "latest_bmi",
+      "aki_episodes_365d",
+      "days_since_previous_egfr",
+      "days_since_latest_egfr",
+      "has_diabetes",
+      "has_hypertension",
+      "has_heart_failure",
+      "has_cvd",
+      "aki_history",
+      "on_rasi",
+      "on_sglt2i",
+      "on_insulin",
+      "on_esa",
+      "ever_rasi",
+      "ever_sglt2i",
+      "ever_insulin",
+      "ever_esa",
+      "missing_uacr_365d",
+      "missing_potassium_365d",
+      "missing_bicarbonate_365d",
+      "missing_phosphorus_365d",
+      "missing_hemoglobin_365d",
+      "missing_hba1c_365d",
+      "missing_albumin_365d",
+      "sex",
+      "confirmed_ckd_stage",
+      "latest_egfr_category",
+      "latest_uacr_category",
+      "egfr_time_weighted_mean_90d",
+      "egfr_time_weighted_mean_180d",
+      "egfr_time_weighted_mean_365d",
+      "egfr_std_365d",
+      "egfr_obs_span_days_365d",
+      "egfr_ols_r2_365d",
+      "egfr_ols_intercept_at_t0",
+      "egfr_abs_change_from_earliest_365d",
+      "egfr_rebound_from_min",
+      "egfr_prior_drop_with_recovery_flag",
+      "egfr_count_90d",
+      "egfr_count_180d"
+    ],
+    "direction_stability_band_egfr": 2.5,
+    "test_examples": 3727,
+    "test_patients": 1053,
+    "status": "SYNTHETIC_DATA_VALIDATION_ONLY",
+    "clinical_validation_status": "NOT_CLINICALLY_VALIDATED",
+    "deployment_status": "NOT_APPROVED_FOR_CLINICAL_USE"
+  },
+  "models_test_evaluation": {
+    "hist_gradient_boosting": {
+      "overall": {
+        "count": 3727,
+        "mae_visit_weighted": 1.9962,
+        "rmse_visit_weighted": 3.7455,
+        "r2_visit_weighted": 0.9862,
+        "bias_visit_weighted": 0.1274,
+        "median_abs_error": 0.9216,
+        "p90_abs_error": 4.8607,
+        "p95_abs_error": 7.2379,
+        "max_abs_error": 39.138,
+        "abs_error_gt_10_count": 95,
+        "abs_error_gt_10_pct": 2.549,
+        "abs_error_gt_20_count": 23,
+        "abs_error_gt_20_pct": 0.617,
+        "pred_min": 5.8827,
+        "pred_max": 118.2622,
+        "pred_mean": 34.8003,
+        "mae_patient_balanced": 2.7011,
+        "rmse_patient_balanced": 4.6691,
+        "r2_patient_balanced": 0.98,
+        "bias_patient_balanced": 0.2372,
+        "unique_patients": 1053
+      },
+      "direction_agreement": {
+        "stability_band_egfr": 2.5,
+        "accuracy_visit_weighted": 0.743,
+        "accuracy_patient_balanced": 0.6866,
+        "macro_f1": 0.5725,
+        "per_class": {
+          "worsening": {
+            "true_count": 1557,
+            "pred_count": 1401,
+            "precision": 0.7737,
+            "recall": 0.6962,
+            "f1": 0.7329
+          },
+          "stable": {
+            "true_count": 1945,
+            "pred_count": 2293,
+            "precision": 0.7235,
+            "recall": 0.853,
+            "f1": 0.7829
+          },
+          "improving": {
+            "true_count": 225,
+            "pred_count": 33,
+            "precision": 0.7879,
+            "recall": 0.1156,
+            "f1": 0.2016
+          }
+        },
+        "confusion_matrix": {
+          "worsening": {
+            "worsening": 1084,
+            "stable": 471,
+            "improving": 2
+          },
+          "stable": {
+            "worsening": 281,
+            "stable": 1659,
+            "improving": 5
+          },
+          "improving": {
+            "worsening": 36,
+            "stable": 163,
+            "improving": 26
+          }
+        }
+      },
+      "by_egfr_range": {
+        "G1-G2 (>=60)": {
+          "count": 989,
+          "mae_visit_weighted": 3.7715,
+          "rmse_visit_weighted": 5.751,
+          "r2_visit_weighted": 0.8569,
+          "bias_visit_weighted": 0.4449,
+          "median_abs_error": 2.6296,
+          "p90_abs_error": 7.4544,
+          "p95_abs_error": 10.9225,
+          "max_abs_error": 39.138,
+          "abs_error_gt_10_count": 58,
+          "abs_error_gt_10_pct": 5.865,
+          "abs_error_gt_20_count": 14,
+          "abs_error_gt_20_pct": 1.416,
+          "pred_min": 46.0711,
+          "pred_max": 118.2622,
+          "pred_mean": 84.0635,
+          "mae_patient_balanced": 4.0701,
+          "rmse_patient_balanced": 6.2529,
+          "r2_patient_balanced": 0.8426,
+          "bias_patient_balanced": 0.8056,
+          "unique_patients": 439
+        },
+        "G3a-G3b (30-59)": {
+          "count": 501,
+          "mae_visit_weighted": 3.3975,
+          "rmse_visit_weighted": 5.3381,
+          "r2_visit_weighted": 0.731,
+          "bias_visit_weighted": 0.2028,
+          "median_abs_error": 2.0819,
+          "p90_abs_error": 7.4716,
+          "p95_abs_error": 12.6251,
+          "max_abs_error": 27.9653,
+          "abs_error_gt_10_count": 31,
+          "abs_error_gt_10_pct": 6.188,
+          "abs_error_gt_20_count": 8,
+          "abs_error_gt_20_pct": 1.597,
+          "pred_min": 22.4091,
+          "pred_max": 58.6669,
+          "pred_mean": 36.1621,
+          "mae_patient_balanced": 3.5761,
+          "rmse_patient_balanced": 5.6766,
+          "r2_patient_balanced": 0.7472,
+          "bias_patient_balanced": 0.3149,
+          "unique_patients": 320
+        },
+        "G4-G5 (<30)": {
+          "count": 2237,
+          "mae_visit_weighted": 0.8975,
+          "rmse_visit_weighted": 1.539,
+          "r2_visit_weighted": 0.9247,
+          "bias_visit_weighted": -0.0298,
+          "median_abs_error": 0.5449,
+          "p90_abs_error": 1.9432,
+          "p95_abs_error": 2.9334,
+          "max_abs_error": 21.0658,
+          "abs_error_gt_10_count": 6,
+          "abs_error_gt_10_pct": 0.268,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.045,
+          "pred_min": 5.8827,
+          "pred_max": 38.7492,
+          "pred_mean": 12.7156,
+          "mae_patient_balanced": 1.178,
+          "rmse_patient_balanced": 2.2449,
+          "r2_patient_balanced": 0.8995,
+          "bias_patient_balanced": -0.1741,
+          "unique_patients": 479
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "count": 383,
+          "mae_visit_weighted": 3.5544,
+          "rmse_visit_weighted": 5.8298,
+          "r2_visit_weighted": 0.5802,
+          "bias_visit_weighted": 0.2736,
+          "median_abs_error": 2.3259,
+          "p90_abs_error": 7.1954,
+          "p95_abs_error": 9.7513,
+          "max_abs_error": 39.138,
+          "abs_error_gt_10_count": 18,
+          "abs_error_gt_10_pct": 4.7,
+          "abs_error_gt_20_count": 6,
+          "abs_error_gt_20_pct": 1.567,
+          "pred_min": 76.9225,
+          "pred_max": 118.2622,
+          "pred_mean": 98.17,
+          "mae_patient_balanced": 4.0668,
+          "rmse_patient_balanced": 6.7563,
+          "r2_patient_balanced": 0.4884,
+          "bias_patient_balanced": 0.8,
+          "unique_patients": 182
+        },
+        "G2": {
+          "count": 606,
+          "mae_visit_weighted": 3.9087,
+          "rmse_visit_weighted": 5.7007,
+          "r2_visit_weighted": 0.7195,
+          "bias_visit_weighted": 0.5532,
+          "median_abs_error": 2.768,
+          "p90_abs_error": 7.8747,
+          "p95_abs_error": 11.5032,
+          "max_abs_error": 33.3313,
+          "abs_error_gt_10_count": 40,
+          "abs_error_gt_10_pct": 6.601,
+          "abs_error_gt_20_count": 8,
+          "abs_error_gt_20_pct": 1.32,
+          "pred_min": 46.0711,
+          "pred_max": 93.4832,
+          "pred_mean": 75.1481,
+          "mae_patient_balanced": 4.1871,
+          "rmse_patient_balanced": 6.127,
+          "r2_patient_balanced": 0.7411,
+          "bias_patient_balanced": 0.8067,
+          "unique_patients": 312
+        },
+        "G3a": {
+          "count": 143,
+          "mae_visit_weighted": 4.4051,
+          "rmse_visit_weighted": 6.9751,
+          "r2_visit_weighted": 0.4531,
+          "bias_visit_weighted": 0.1406,
+          "median_abs_error": 2.6508,
+          "p90_abs_error": 12.6004,
+          "p95_abs_error": 15.9851,
+          "max_abs_error": 27.9653,
+          "abs_error_gt_10_count": 16,
+          "abs_error_gt_10_pct": 11.189,
+          "abs_error_gt_20_count": 5,
+          "abs_error_gt_20_pct": 3.497,
+          "pred_min": 34.1247,
+          "pred_max": 58.6669,
+          "pred_mean": 47.1448,
+          "mae_patient_balanced": 4.6293,
+          "rmse_patient_balanced": 7.3544,
+          "r2_patient_balanced": 0.4451,
+          "bias_patient_balanced": 0.0606,
+          "unique_patients": 118
+        },
+        "G3b": {
+          "count": 358,
+          "mae_visit_weighted": 2.995,
+          "rmse_visit_weighted": 4.5215,
+          "r2_visit_weighted": 0.5408,
+          "bias_visit_weighted": 0.2277,
+          "median_abs_error": 1.8516,
+          "p90_abs_error": 7.1798,
+          "p95_abs_error": 9.1325,
+          "max_abs_error": 22.7433,
+          "abs_error_gt_10_count": 15,
+          "abs_error_gt_10_pct": 4.19,
+          "abs_error_gt_20_count": 3,
+          "abs_error_gt_20_pct": 0.838,
+          "pred_min": 22.4091,
+          "pred_max": 50.9176,
+          "pred_mean": 31.7752,
+          "mae_patient_balanced": 3.1345,
+          "rmse_patient_balanced": 4.7881,
+          "r2_patient_balanced": 0.5373,
+          "bias_patient_balanced": 0.3976,
+          "unique_patients": 240
+        },
+        "G4": {
+          "count": 917,
+          "mae_visit_weighted": 1.3419,
+          "rmse_visit_weighted": 2.1615,
+          "r2_visit_weighted": 0.8288,
+          "bias_visit_weighted": -0.0089,
+          "median_abs_error": 0.9079,
+          "p90_abs_error": 2.9448,
+          "p95_abs_error": 3.7538,
+          "max_abs_error": 21.0658,
+          "abs_error_gt_10_count": 6,
+          "abs_error_gt_10_pct": 0.654,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.109,
+          "pred_min": 9.7876,
+          "pred_max": 38.7492,
+          "pred_mean": 17.8139,
+          "mae_patient_balanced": 1.5028,
+          "rmse_patient_balanced": 2.595,
+          "r2_patient_balanced": 0.8118,
+          "bias_patient_balanced": -0.0375,
+          "unique_patients": 384
+        },
+        "G5": {
+          "count": 1320,
+          "mae_visit_weighted": 0.5888,
+          "rmse_visit_weighted": 0.8765,
+          "r2_visit_weighted": 0.8093,
+          "bias_visit_weighted": -0.0443,
+          "median_abs_error": 0.3963,
+          "p90_abs_error": 1.2462,
+          "p95_abs_error": 1.785,
+          "max_abs_error": 6.9261,
+          "abs_error_gt_10_count": 0,
+          "abs_error_gt_10_pct": 0.0,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 5.8827,
+          "pred_max": 13.7826,
+          "pred_mean": 9.1738,
+          "mae_patient_balanced": 0.6531,
+          "rmse_patient_balanced": 0.9632,
+          "r2_patient_balanced": 0.79,
+          "bias_patient_balanced": -0.0077,
+          "unique_patients": 307
+        }
+      },
+      "by_confirmed_ckd_stage": {
+        "G1": {
+          "count": 139,
+          "mae_visit_weighted": 6.0984,
+          "rmse_visit_weighted": 9.1027,
+          "r2_visit_weighted": 0.4732,
+          "bias_visit_weighted": 1.6031,
+          "median_abs_error": 4.2976,
+          "p90_abs_error": 13.1336,
+          "p95_abs_error": 18.5227,
+          "max_abs_error": 39.138,
+          "abs_error_gt_10_count": 24,
+          "abs_error_gt_10_pct": 17.266,
+          "abs_error_gt_20_count": 6,
+          "abs_error_gt_20_pct": 4.317,
+          "pred_min": 57.8347,
+          "pred_max": 113.3163,
+          "pred_mean": 94.3132,
+          "mae_patient_balanced": 6.7449,
+          "rmse_patient_balanced": 9.8836,
+          "r2_patient_balanced": 0.5106,
+          "bias_patient_balanced": 2.4361,
+          "unique_patients": 73
+        },
+        "G2": {
+          "count": 306,
+          "mae_visit_weighted": 4.3728,
+          "rmse_visit_weighted": 6.7565,
+          "r2_visit_weighted": 0.6824,
+          "bias_visit_weighted": 0.2732,
+          "median_abs_error": 2.8704,
+          "p90_abs_error": 9.0382,
+          "p95_abs_error": 14.8256,
+          "max_abs_error": 33.3313,
+          "abs_error_gt_10_count": 26,
+          "abs_error_gt_10_pct": 8.497,
+          "abs_error_gt_20_count": 10,
+          "abs_error_gt_20_pct": 3.268,
+          "pred_min": 29.4613,
+          "pred_max": 88.7831,
+          "pred_mean": 66.8072,
+          "mae_patient_balanced": 4.5332,
+          "rmse_patient_balanced": 6.8746,
+          "r2_patient_balanced": 0.6891,
+          "bias_patient_balanced": 0.3735,
+          "unique_patients": 159
+        },
+        "G3a": {
+          "count": 192,
+          "mae_visit_weighted": 4.2286,
+          "rmse_visit_weighted": 6.5161,
+          "r2_visit_weighted": 0.5841,
+          "bias_visit_weighted": 0.4328,
+          "median_abs_error": 2.4264,
+          "p90_abs_error": 9.4869,
+          "p95_abs_error": 15.9295,
+          "max_abs_error": 24.5363,
+          "abs_error_gt_10_count": 19,
+          "abs_error_gt_10_pct": 9.896,
+          "abs_error_gt_20_count": 6,
+          "abs_error_gt_20_pct": 3.125,
+          "pred_min": 21.6765,
+          "pred_max": 67.9715,
+          "pred_mean": 39.4724,
+          "mae_patient_balanced": 4.0106,
+          "rmse_patient_balanced": 6.1004,
+          "r2_patient_balanced": 0.6266,
+          "bias_patient_balanced": 0.7412,
+          "unique_patients": 140
+        },
+        "G3b": {
+          "count": 392,
+          "mae_visit_weighted": 2.4523,
+          "rmse_visit_weighted": 3.7069,
+          "r2_visit_weighted": 0.7044,
+          "bias_visit_weighted": 0.3478,
+          "median_abs_error": 1.5387,
+          "p90_abs_error": 5.7216,
+          "p95_abs_error": 8.198,
+          "max_abs_error": 16.4057,
+          "abs_error_gt_10_count": 12,
+          "abs_error_gt_10_pct": 3.061,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 12.873,
+          "pred_max": 42.0544,
+          "pred_mean": 27.8598,
+          "mae_patient_balanced": 2.4331,
+          "rmse_patient_balanced": 3.6283,
+          "r2_patient_balanced": 0.7309,
+          "bias_patient_balanced": 0.4392,
+          "unique_patients": 248
+        },
+        "G4": {
+          "count": 1038,
+          "mae_visit_weighted": 1.0014,
+          "rmse_visit_weighted": 1.4178,
+          "r2_visit_weighted": 0.9045,
+          "bias_visit_weighted": -0.0171,
+          "median_abs_error": 0.7256,
+          "p90_abs_error": 2.1899,
+          "p95_abs_error": 2.9502,
+          "max_abs_error": 10.5527,
+          "abs_error_gt_10_count": 1,
+          "abs_error_gt_10_pct": 0.096,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 6.2683,
+          "pred_max": 29.9248,
+          "pred_mean": 14.7562,
+          "mae_patient_balanced": 1.0421,
+          "rmse_patient_balanced": 1.5185,
+          "r2_patient_balanced": 0.9084,
+          "bias_patient_balanced": -0.0378,
+          "unique_patients": 365
+        },
+        "G5": {
+          "count": 988,
+          "mae_visit_weighted": 0.5174,
+          "rmse_visit_weighted": 0.742,
+          "r2_visit_weighted": 0.8253,
+          "bias_visit_weighted": -0.0491,
+          "median_abs_error": 0.3553,
+          "p90_abs_error": 1.1208,
+          "p95_abs_error": 1.5523,
+          "max_abs_error": 4.7442,
+          "abs_error_gt_10_count": 0,
+          "abs_error_gt_10_pct": 0.0,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 5.8827,
+          "pred_max": 13.4516,
+          "pred_mean": 8.6368,
+          "mae_patient_balanced": 0.553,
+          "rmse_patient_balanced": 0.807,
+          "r2_patient_balanced": 0.8184,
+          "bias_patient_balanced": -0.1003,
+          "unique_patients": 247
+        },
+        "Unconfirmed/Missing": {
+          "count": 672,
+          "mae_visit_weighted": 2.8726,
+          "rmse_visit_weighted": 3.9771,
+          "r2_visit_weighted": 0.9738,
+          "bias_visit_weighted": 0.0228,
+          "median_abs_error": 2.1566,
+          "p90_abs_error": 6.4212,
+          "p95_abs_error": 7.4396,
+          "max_abs_error": 32.7014,
+          "abs_error_gt_10_count": 13,
+          "abs_error_gt_10_pct": 1.935,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.149,
+          "pred_min": 8.2906,
+          "pred_max": 118.2622,
+          "pred_mean": 80.0573,
+          "mae_patient_balanced": 2.9305,
+          "rmse_patient_balanced": 4.218,
+          "r2_patient_balanced": 0.9792,
+          "bias_patient_balanced": 0.3309,
+          "unique_patients": 339
+        }
+      }
+    },
+    "ridge": {
+      "overall": {
+        "count": 3727,
+        "mae_visit_weighted": 2.3172,
+        "rmse_visit_weighted": 4.099,
+        "r2_visit_weighted": 0.9835,
+        "bias_visit_weighted": -0.0912,
+        "median_abs_error": 1.1335,
+        "p90_abs_error": 5.8017,
+        "p95_abs_error": 8.4814,
+        "max_abs_error": 42.142,
+        "abs_error_gt_10_count": 133,
+        "abs_error_gt_10_pct": 3.569,
+        "abs_error_gt_20_count": 16,
+        "abs_error_gt_20_pct": 0.429,
+        "pred_min": 4.5611,
+        "pred_max": 119.774,
+        "pred_mean": 34.5817,
+        "mae_patient_balanced": 3.1356,
+        "rmse_patient_balanced": 5.1183,
+        "r2_patient_balanced": 0.976,
+        "bias_patient_balanced": -0.2661,
+        "unique_patients": 1053
+      },
+      "direction_agreement": {
+        "stability_band_egfr": 2.5,
+        "accuracy_visit_weighted": 0.6922,
+        "accuracy_patient_balanced": 0.6134,
+        "macro_f1": 0.4851,
+        "per_class": {
+          "worsening": {
+            "true_count": 1557,
+            "pred_count": 1596,
+            "precision": 0.6779,
+            "recall": 0.6949,
+            "f1": 0.6863
+          },
+          "stable": {
+            "true_count": 1945,
+            "pred_count": 2118,
+            "precision": 0.7054,
+            "recall": 0.7681,
+            "f1": 0.7354
+          },
+          "improving": {
+            "true_count": 225,
+            "pred_count": 13,
+            "precision": 0.3077,
+            "recall": 0.0178,
+            "f1": 0.0336
+          }
+        },
+        "confusion_matrix": {
+          "worsening": {
+            "worsening": 1082,
+            "stable": 472,
+            "improving": 3
+          },
+          "stable": {
+            "worsening": 445,
+            "stable": 1494,
+            "improving": 6
+          },
+          "improving": {
+            "worsening": 69,
+            "stable": 152,
+            "improving": 4
+          }
+        }
+      },
+      "by_egfr_range": {
+        "G1-G2 (>=60)": {
+          "count": 989,
+          "mae_visit_weighted": 4.1625,
+          "rmse_visit_weighted": 6.1154,
+          "r2_visit_weighted": 0.8382,
+          "bias_visit_weighted": -0.1475,
+          "median_abs_error": 3.0091,
+          "p90_abs_error": 8.5907,
+          "p95_abs_error": 11.2035,
+          "max_abs_error": 42.142,
+          "abs_error_gt_10_count": 66,
+          "abs_error_gt_10_pct": 6.673,
+          "abs_error_gt_20_count": 11,
+          "abs_error_gt_20_pct": 1.112,
+          "pred_min": 49.4147,
+          "pred_max": 119.774,
+          "pred_mean": 83.4711,
+          "mae_patient_balanced": 4.4631,
+          "rmse_patient_balanced": 6.6545,
+          "r2_patient_balanced": 0.8217,
+          "bias_patient_balanced": 0.2806,
+          "unique_patients": 439
+        },
+        "G3a-G3b (30-59)": {
+          "count": 501,
+          "mae_visit_weighted": 3.947,
+          "rmse_visit_weighted": 5.8492,
+          "r2_visit_weighted": 0.677,
+          "bias_visit_weighted": -0.4371,
+          "median_abs_error": 2.53,
+          "p90_abs_error": 10.0042,
+          "p95_abs_error": 12.8285,
+          "max_abs_error": 35.2836,
+          "abs_error_gt_10_count": 51,
+          "abs_error_gt_10_pct": 10.18,
+          "abs_error_gt_20_count": 4,
+          "abs_error_gt_20_pct": 0.798,
+          "pred_min": 17.1221,
+          "pred_max": 60.5593,
+          "pred_mean": 35.5222,
+          "mae_patient_balanced": 4.1805,
+          "rmse_patient_balanced": 6.1642,
+          "r2_patient_balanced": 0.7019,
+          "bias_patient_balanced": -0.5126,
+          "unique_patients": 320
+        },
+        "G4-G5 (<30)": {
+          "count": 2237,
+          "mae_visit_weighted": 1.1364,
+          "rmse_visit_weighted": 1.9483,
+          "r2_visit_weighted": 0.8794,
+          "bias_visit_weighted": 0.0112,
+          "median_abs_error": 0.7018,
+          "p90_abs_error": 2.3822,
+          "p95_abs_error": 3.3887,
+          "max_abs_error": 23.1407,
+          "abs_error_gt_10_count": 16,
+          "abs_error_gt_10_pct": 0.715,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.045,
+          "pred_min": 4.5611,
+          "pred_max": 32.5573,
+          "pred_mean": 12.7566,
+          "mae_patient_balanced": 1.5491,
+          "rmse_patient_balanced": 2.8968,
+          "r2_patient_balanced": 0.8327,
+          "bias_patient_balanced": -0.2129,
+          "unique_patients": 479
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "count": 383,
+          "mae_visit_weighted": 3.9228,
+          "rmse_visit_weighted": 6.2588,
+          "r2_visit_weighted": 0.5161,
+          "bias_visit_weighted": -0.1715,
+          "median_abs_error": 2.6586,
+          "p90_abs_error": 8.326,
+          "p95_abs_error": 10.352,
+          "max_abs_error": 42.142,
+          "abs_error_gt_10_count": 22,
+          "abs_error_gt_10_pct": 5.744,
+          "abs_error_gt_20_count": 5,
+          "abs_error_gt_20_pct": 1.305,
+          "pred_min": 81.6704,
+          "pred_max": 119.774,
+          "pred_mean": 97.7248,
+          "mae_patient_balanced": 4.4425,
+          "rmse_patient_balanced": 7.3104,
+          "r2_patient_balanced": 0.401,
+          "bias_patient_balanced": 0.5057,
+          "unique_patients": 182
+        },
+        "G2": {
+          "count": 606,
+          "mae_visit_weighted": 4.3139,
+          "rmse_visit_weighted": 6.0231,
+          "r2_visit_weighted": 0.6869,
+          "bias_visit_weighted": -0.1323,
+          "median_abs_error": 3.2085,
+          "p90_abs_error": 8.8139,
+          "p95_abs_error": 12.1932,
+          "max_abs_error": 31.4319,
+          "abs_error_gt_10_count": 44,
+          "abs_error_gt_10_pct": 7.261,
+          "abs_error_gt_20_count": 6,
+          "abs_error_gt_20_pct": 0.99,
+          "pred_min": 49.4147,
+          "pred_max": 89.5905,
+          "pred_mean": 74.4625,
+          "mae_patient_balanced": 4.6614,
+          "rmse_patient_balanced": 6.4976,
+          "r2_patient_balanced": 0.7088,
+          "bias_patient_balanced": 0.1232,
+          "unique_patients": 312
+        },
+        "G3a": {
+          "count": 143,
+          "mae_visit_weighted": 4.9728,
+          "rmse_visit_weighted": 7.1527,
+          "r2_visit_weighted": 0.4249,
+          "bias_visit_weighted": -0.7586,
+          "median_abs_error": 3.6547,
+          "p90_abs_error": 10.8052,
+          "p95_abs_error": 14.7793,
+          "max_abs_error": 35.2836,
+          "abs_error_gt_10_count": 19,
+          "abs_error_gt_10_pct": 13.287,
+          "abs_error_gt_20_count": 3,
+          "abs_error_gt_20_pct": 2.098,
+          "pred_min": 34.5461,
+          "pred_max": 60.5593,
+          "pred_mean": 46.2455,
+          "mae_patient_balanced": 5.29,
+          "rmse_patient_balanced": 7.5964,
+          "r2_patient_balanced": 0.408,
+          "bias_patient_balanced": -0.998,
+          "unique_patients": 118
+        },
+        "G3b": {
+          "count": 358,
+          "mae_visit_weighted": 3.5373,
+          "rmse_visit_weighted": 5.2387,
+          "r2_visit_weighted": 0.3835,
+          "bias_visit_weighted": -0.3087,
+          "median_abs_error": 2.129,
+          "p90_abs_error": 8.8349,
+          "p95_abs_error": 12.5412,
+          "max_abs_error": 24.4607,
+          "abs_error_gt_10_count": 32,
+          "abs_error_gt_10_pct": 8.939,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.279,
+          "pred_min": 17.1221,
+          "pred_max": 46.607,
+          "pred_mean": 31.2388,
+          "mae_patient_balanced": 3.7575,
+          "rmse_patient_balanced": 5.4878,
+          "r2_patient_balanced": 0.3922,
+          "bias_patient_balanced": -0.2232,
+          "unique_patients": 240
+        },
+        "G4": {
+          "count": 917,
+          "mae_visit_weighted": 1.6865,
+          "rmse_visit_weighted": 2.7566,
+          "r2_visit_weighted": 0.7215,
+          "bias_visit_weighted": 0.0034,
+          "median_abs_error": 1.1195,
+          "p90_abs_error": 3.3647,
+          "p95_abs_error": 5.3643,
+          "max_abs_error": 23.1407,
+          "abs_error_gt_10_count": 16,
+          "abs_error_gt_10_pct": 1.745,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.109,
+          "pred_min": 9.1458,
+          "pred_max": 32.5573,
+          "pred_mean": 17.8262,
+          "mae_patient_balanced": 1.9132,
+          "rmse_patient_balanced": 3.31,
+          "r2_patient_balanced": 0.6938,
+          "bias_patient_balanced": -0.0862,
+          "unique_patients": 384
+        },
+        "G5": {
+          "count": 1320,
+          "mae_visit_weighted": 0.7542,
+          "rmse_visit_weighted": 1.0741,
+          "r2_visit_weighted": 0.7136,
+          "bias_visit_weighted": 0.0166,
+          "median_abs_error": 0.5284,
+          "p90_abs_error": 1.5941,
+          "p95_abs_error": 2.2331,
+          "max_abs_error": 5.9626,
+          "abs_error_gt_10_count": 0,
+          "abs_error_gt_10_pct": 0.0,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 4.5611,
+          "pred_max": 14.783,
+          "pred_mean": 9.2348,
+          "mae_patient_balanced": 0.8091,
+          "rmse_patient_balanced": 1.1602,
+          "r2_patient_balanced": 0.6953,
+          "bias_patient_balanced": 0.0288,
+          "unique_patients": 307
+        }
+      },
+      "by_confirmed_ckd_stage": {
+        "G1": {
+          "count": 139,
+          "mae_visit_weighted": 6.4325,
+          "rmse_visit_weighted": 9.4632,
+          "r2_visit_weighted": 0.4306,
+          "bias_visit_weighted": 0.4499,
+          "median_abs_error": 4.5861,
+          "p90_abs_error": 12.5381,
+          "p95_abs_error": 18.6596,
+          "max_abs_error": 41.1314,
+          "abs_error_gt_10_count": 22,
+          "abs_error_gt_10_pct": 15.827,
+          "abs_error_gt_20_count": 5,
+          "abs_error_gt_20_pct": 3.597,
+          "pred_min": 50.5164,
+          "pred_max": 112.2675,
+          "pred_mean": 93.16,
+          "mae_patient_balanced": 6.8722,
+          "rmse_patient_balanced": 10.0948,
+          "r2_patient_balanced": 0.4895,
+          "bias_patient_balanced": 1.6639,
+          "unique_patients": 73
+        },
+        "G2": {
+          "count": 306,
+          "mae_visit_weighted": 4.7006,
+          "rmse_visit_weighted": 6.8688,
+          "r2_visit_weighted": 0.6718,
+          "bias_visit_weighted": -0.4784,
+          "median_abs_error": 3.3303,
+          "p90_abs_error": 9.9595,
+          "p95_abs_error": 14.927,
+          "max_abs_error": 31.4319,
+          "abs_error_gt_10_count": 31,
+          "abs_error_gt_10_pct": 10.131,
+          "abs_error_gt_20_count": 7,
+          "abs_error_gt_20_pct": 2.288,
+          "pred_min": 17.1221,
+          "pred_max": 89.4672,
+          "pred_mean": 66.0556,
+          "mae_patient_balanced": 4.8151,
+          "rmse_patient_balanced": 7.0114,
+          "r2_patient_balanced": 0.6766,
+          "bias_patient_balanced": -0.3554,
+          "unique_patients": 159
+        },
+        "G3a": {
+          "count": 192,
+          "mae_visit_weighted": 5.2297,
+          "rmse_visit_weighted": 7.247,
+          "r2_visit_weighted": 0.4856,
+          "bias_visit_weighted": -0.3886,
+          "median_abs_error": 3.6081,
+          "p90_abs_error": 12.7656,
+          "p95_abs_error": 15.1291,
+          "max_abs_error": 26.9096,
+          "abs_error_gt_10_count": 33,
+          "abs_error_gt_10_pct": 17.188,
+          "abs_error_gt_20_count": 3,
+          "abs_error_gt_20_pct": 1.562,
+          "pred_min": 19.1092,
+          "pred_max": 62.2876,
+          "pred_mean": 38.651,
+          "mae_patient_balanced": 4.9048,
+          "rmse_patient_balanced": 6.7095,
+          "r2_patient_balanced": 0.5483,
+          "bias_patient_balanced": 0.1565,
+          "unique_patients": 140
+        },
+        "G3b": {
+          "count": 392,
+          "mae_visit_weighted": 3.0057,
+          "rmse_visit_weighted": 4.4181,
+          "r2_visit_weighted": 0.5801,
+          "bias_visit_weighted": -0.0586,
+          "median_abs_error": 1.9091,
+          "p90_abs_error": 6.8273,
+          "p95_abs_error": 11.0062,
+          "max_abs_error": 19.639,
+          "abs_error_gt_10_count": 25,
+          "abs_error_gt_10_pct": 6.378,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 12.7062,
+          "pred_max": 43.066,
+          "pred_mean": 27.4534,
+          "mae_patient_balanced": 2.9863,
+          "rmse_patient_balanced": 4.3884,
+          "r2_patient_balanced": 0.6064,
+          "bias_patient_balanced": -0.0813,
+          "unique_patients": 248
+        },
+        "G4": {
+          "count": 1038,
+          "mae_visit_weighted": 1.1694,
+          "rmse_visit_weighted": 1.6622,
+          "r2_visit_weighted": 0.8688,
+          "bias_visit_weighted": -0.0157,
+          "median_abs_error": 0.8687,
+          "p90_abs_error": 2.4263,
+          "p95_abs_error": 3.2582,
+          "max_abs_error": 10.2501,
+          "abs_error_gt_10_count": 1,
+          "abs_error_gt_10_pct": 0.096,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 5.9298,
+          "pred_max": 29.8204,
+          "pred_mean": 14.7576,
+          "mae_patient_balanced": 1.2576,
+          "rmse_patient_balanced": 1.8491,
+          "r2_patient_balanced": 0.8641,
+          "bias_patient_balanced": -0.0268,
+          "unique_patients": 365
+        },
+        "G5": {
+          "count": 988,
+          "mae_visit_weighted": 0.7027,
+          "rmse_visit_weighted": 0.994,
+          "r2_visit_weighted": 0.6865,
+          "bias_visit_weighted": 0.0274,
+          "median_abs_error": 0.5023,
+          "p90_abs_error": 1.4799,
+          "p95_abs_error": 2.1018,
+          "max_abs_error": 5.9626,
+          "abs_error_gt_10_count": 0,
+          "abs_error_gt_10_pct": 0.0,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 4.5611,
+          "pred_max": 14.783,
+          "pred_mean": 8.7132,
+          "mae_patient_balanced": 0.7801,
+          "rmse_patient_balanced": 1.1468,
+          "r2_patient_balanced": 0.6332,
+          "bias_patient_balanced": -0.0223,
+          "unique_patients": 247
+        },
+        "Unconfirmed/Missing": {
+          "count": 672,
+          "mae_visit_weighted": 3.2935,
+          "rmse_visit_weighted": 4.5896,
+          "r2_visit_weighted": 0.9651,
+          "bias_visit_weighted": -0.2518,
+          "median_abs_error": 2.4675,
+          "p90_abs_error": 7.1734,
+          "p95_abs_error": 8.4794,
+          "max_abs_error": 42.142,
+          "abs_error_gt_10_count": 21,
+          "abs_error_gt_10_pct": 3.125,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.149,
+          "pred_min": 8.1885,
+          "pred_max": 119.774,
+          "pred_mean": 79.7828,
+          "mae_patient_balanced": 3.3875,
+          "rmse_patient_balanced": 5.0071,
+          "r2_patient_balanced": 0.9707,
+          "bias_patient_balanced": 0.1973,
+          "unique_patients": 339
+        }
+      }
+    },
+    "persistence": {
+      "overall": {
+        "count": 3727,
+        "mae_visit_weighted": 3.5014,
+        "rmse_visit_weighted": 5.2017,
+        "r2_visit_weighted": 0.9734,
+        "bias_visit_weighted": 2.5068,
+        "median_abs_error": 2.4,
+        "p90_abs_error": 7.7,
+        "p95_abs_error": 11.07,
+        "max_abs_error": 41.4,
+        "abs_error_gt_10_count": 228,
+        "abs_error_gt_10_pct": 6.118,
+        "abs_error_gt_20_count": 27,
+        "abs_error_gt_20_pct": 0.724,
+        "pred_min": 5.7,
+        "pred_max": 120.0,
+        "pred_mean": 37.1797,
+        "mae_patient_balanced": 3.9238,
+        "rmse_patient_balanced": 5.8904,
+        "r2_patient_balanced": 0.9682,
+        "bias_patient_balanced": 2.38,
+        "unique_patients": 1053
+      },
+      "direction_agreement": {
+        "stability_band_egfr": 2.5,
+        "accuracy_visit_weighted": 0.5219,
+        "accuracy_patient_balanced": 0.4931,
+        "macro_f1": 0.2286,
+        "per_class": {
+          "worsening": {
+            "true_count": 1557,
+            "pred_count": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "stable": {
+            "true_count": 1945,
+            "pred_count": 3727,
+            "precision": 0.5219,
+            "recall": 1.0,
+            "f1": 0.6858
+          },
+          "improving": {
+            "true_count": 225,
+            "pred_count": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "confusion_matrix": {
+          "worsening": {
+            "worsening": 0,
+            "stable": 1557,
+            "improving": 0
+          },
+          "stable": {
+            "worsening": 0,
+            "stable": 1945,
+            "improving": 0
+          },
+          "improving": {
+            "worsening": 0,
+            "stable": 225,
+            "improving": 0
+          }
+        }
+      },
+      "by_egfr_range": {
+        "G1-G2 (>=60)": {
+          "count": 989,
+          "mae_visit_weighted": 4.5509,
+          "rmse_visit_weighted": 6.8878,
+          "r2_visit_weighted": 0.7948,
+          "bias_visit_weighted": 2.1579,
+          "median_abs_error": 3.0,
+          "p90_abs_error": 10.2,
+          "p95_abs_error": 14.2,
+          "max_abs_error": 41.4,
+          "abs_error_gt_10_count": 102,
+          "abs_error_gt_10_pct": 10.313,
+          "abs_error_gt_20_count": 22,
+          "abs_error_gt_20_pct": 2.224,
+          "pred_min": 60.0,
+          "pred_max": 120.0,
+          "pred_mean": 85.7765,
+          "mae_patient_balanced": 5.0492,
+          "rmse_patient_balanced": 7.6186,
+          "r2_patient_balanced": 0.7663,
+          "bias_patient_balanced": 2.7197,
+          "unique_patients": 439
+        },
+        "G3a-G3b (30-59)": {
+          "count": 501,
+          "mae_visit_weighted": 6.3006,
+          "rmse_visit_weighted": 7.9749,
+          "r2_visit_weighted": 0.3996,
+          "bias_visit_weighted": 4.6607,
+          "median_abs_error": 5.5,
+          "p90_abs_error": 13.2,
+          "p95_abs_error": 15.3,
+          "max_abs_error": 28.2,
+          "abs_error_gt_10_count": 106,
+          "abs_error_gt_10_pct": 21.158,
+          "abs_error_gt_20_count": 4,
+          "abs_error_gt_20_pct": 0.798,
+          "pred_min": 30.0,
+          "pred_max": 59.9,
+          "pred_mean": 40.62,
+          "mae_patient_balanced": 5.8877,
+          "rmse_patient_balanced": 7.7775,
+          "r2_patient_balanced": 0.5254,
+          "bias_patient_balanced": 4.1714,
+          "unique_patients": 320
+        },
+        "G4-G5 (<30)": {
+          "count": 2237,
+          "mae_visit_weighted": 2.4106,
+          "rmse_visit_weighted": 3.1404,
+          "r2_visit_weighted": 0.6866,
+          "bias_visit_weighted": 2.1787,
+          "median_abs_error": 2.0,
+          "p90_abs_error": 4.8,
+          "p95_abs_error": 5.72,
+          "max_abs_error": 26.2,
+          "abs_error_gt_10_count": 20,
+          "abs_error_gt_10_pct": 0.894,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.045,
+          "pred_min": 5.7,
+          "pred_max": 29.9,
+          "pred_mean": 14.9241,
+          "mae_patient_balanced": 2.7765,
+          "rmse_patient_balanced": 3.8338,
+          "r2_patient_balanced": 0.707,
+          "bias_patient_balanced": 2.1008,
+          "unique_patients": 479
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "count": 383,
+          "mae_visit_weighted": 4.2078,
+          "rmse_visit_weighted": 6.7935,
+          "r2_visit_weighted": 0.4299,
+          "bias_visit_weighted": 1.8366,
+          "median_abs_error": 2.5,
+          "p90_abs_error": 9.84,
+          "p95_abs_error": 12.45,
+          "max_abs_error": 41.4,
+          "abs_error_gt_10_count": 37,
+          "abs_error_gt_10_pct": 9.661,
+          "abs_error_gt_20_count": 7,
+          "abs_error_gt_20_pct": 1.828,
+          "pred_min": 90.0,
+          "pred_max": 120.0,
+          "pred_mean": 99.7329,
+          "mae_patient_balanced": 4.9761,
+          "rmse_patient_balanced": 7.9835,
+          "r2_patient_balanced": 0.2856,
+          "bias_patient_balanced": 2.6776,
+          "unique_patients": 182
+        },
+        "G2": {
+          "count": 606,
+          "mae_visit_weighted": 4.7677,
+          "rmse_visit_weighted": 6.9467,
+          "r2_visit_weighted": 0.5835,
+          "bias_visit_weighted": 2.3611,
+          "median_abs_error": 3.3,
+          "p90_abs_error": 10.65,
+          "p95_abs_error": 15.575,
+          "max_abs_error": 34.1,
+          "abs_error_gt_10_count": 65,
+          "abs_error_gt_10_pct": 10.726,
+          "abs_error_gt_20_count": 15,
+          "abs_error_gt_20_pct": 2.475,
+          "pred_min": 60.0,
+          "pred_max": 89.9,
+          "pred_mean": 76.9559,
+          "mae_patient_balanced": 5.3134,
+          "rmse_patient_balanced": 7.6537,
+          "r2_patient_balanced": 0.596,
+          "bias_patient_balanced": 2.7256,
+          "unique_patients": 312
+        },
+        "G3a": {
+          "count": 143,
+          "mae_visit_weighted": 6.8825,
+          "rmse_visit_weighted": 9.2704,
+          "r2_visit_weighted": 0.034,
+          "bias_visit_weighted": 4.986,
+          "median_abs_error": 4.9,
+          "p90_abs_error": 15.38,
+          "p95_abs_error": 19.3,
+          "max_abs_error": 28.2,
+          "abs_error_gt_10_count": 42,
+          "abs_error_gt_10_pct": 29.371,
+          "abs_error_gt_20_count": 4,
+          "abs_error_gt_20_pct": 2.797,
+          "pred_min": 45.0,
+          "pred_max": 59.9,
+          "pred_mean": 51.9902,
+          "mae_patient_balanced": 6.8883,
+          "rmse_patient_balanced": 9.3934,
+          "r2_patient_balanced": 0.0948,
+          "bias_patient_balanced": 4.5985,
+          "unique_patients": 118
+        },
+        "G3b": {
+          "count": 358,
+          "mae_visit_weighted": 6.0682,
+          "rmse_visit_weighted": 7.3943,
+          "r2_visit_weighted": -0.2282,
+          "bias_visit_weighted": 4.5307,
+          "median_abs_error": 5.7,
+          "p90_abs_error": 12.33,
+          "p95_abs_error": 14.315,
+          "max_abs_error": 18.7,
+          "abs_error_gt_10_count": 64,
+          "abs_error_gt_10_pct": 17.877,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 30.0,
+          "pred_max": 44.9,
+          "pred_mean": 36.0782,
+          "mae_patient_balanced": 5.9639,
+          "rmse_patient_balanced": 7.4442,
+          "r2_patient_balanced": -0.1185,
+          "bias_patient_balanced": 4.2609,
+          "unique_patients": 240
+        },
+        "G4": {
+          "count": 917,
+          "mae_visit_weighted": 3.3177,
+          "rmse_visit_weighted": 4.175,
+          "r2_visit_weighted": 0.3612,
+          "bias_visit_weighted": 2.893,
+          "median_abs_error": 2.9,
+          "p90_abs_error": 6.2,
+          "p95_abs_error": 7.52,
+          "max_abs_error": 26.2,
+          "abs_error_gt_10_count": 20,
+          "abs_error_gt_10_pct": 2.181,
+          "abs_error_gt_20_count": 1,
+          "abs_error_gt_20_pct": 0.109,
+          "pred_min": 15.0,
+          "pred_max": 29.9,
+          "pred_mean": 20.7158,
+          "mae_patient_balanced": 3.6814,
+          "rmse_patient_balanced": 4.6666,
+          "r2_patient_balanced": 0.3913,
+          "bias_patient_balanced": 2.884,
+          "unique_patients": 384
+        },
+        "G5": {
+          "count": 1320,
+          "mae_visit_weighted": 1.7805,
+          "rmse_visit_weighted": 2.1458,
+          "r2_visit_weighted": -0.1431,
+          "bias_visit_weighted": 1.6824,
+          "median_abs_error": 1.6,
+          "p90_abs_error": 3.4,
+          "p95_abs_error": 3.9,
+          "max_abs_error": 6.0,
+          "abs_error_gt_10_count": 0,
+          "abs_error_gt_10_pct": 0.0,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 5.7,
+          "pred_max": 14.9,
+          "pred_mean": 10.9006,
+          "mae_patient_balanced": 2.0217,
+          "rmse_patient_balanced": 2.4238,
+          "r2_patient_balanced": -0.3297,
+          "bias_patient_balanced": 1.928,
+          "unique_patients": 307
+        }
+      },
+      "by_confirmed_ckd_stage": {
+        "G1": {
+          "count": 139,
+          "mae_visit_weighted": 7.1036,
+          "rmse_visit_weighted": 10.4703,
+          "r2_visit_weighted": 0.303,
+          "bias_visit_weighted": 4.3986,
+          "median_abs_error": 4.7,
+          "p90_abs_error": 16.84,
+          "p95_abs_error": 21.24,
+          "max_abs_error": 41.4,
+          "abs_error_gt_10_count": 35,
+          "abs_error_gt_10_pct": 25.18,
+          "abs_error_gt_20_count": 10,
+          "abs_error_gt_20_pct": 7.194,
+          "pred_min": 57.6,
+          "pred_max": 120.0,
+          "pred_mean": 97.1086,
+          "mae_patient_balanced": 8.1424,
+          "rmse_patient_balanced": 11.6057,
+          "r2_patient_balanced": 0.3253,
+          "bias_patient_balanced": 5.6836,
+          "unique_patients": 73
+        },
+        "G2": {
+          "count": 306,
+          "mae_visit_weighted": 5.4869,
+          "rmse_visit_weighted": 8.0665,
+          "r2_visit_weighted": 0.5473,
+          "bias_visit_weighted": 3.1667,
+          "median_abs_error": 3.6,
+          "p90_abs_error": 13.25,
+          "p95_abs_error": 17.275,
+          "max_abs_error": 34.1,
+          "abs_error_gt_10_count": 50,
+          "abs_error_gt_10_pct": 16.34,
+          "abs_error_gt_20_count": 12,
+          "abs_error_gt_20_pct": 3.922,
+          "pred_min": 31.5,
+          "pred_max": 93.1,
+          "pred_mean": 69.7007,
+          "mae_patient_balanced": 5.7652,
+          "rmse_patient_balanced": 8.3626,
+          "r2_patient_balanced": 0.5399,
+          "bias_patient_balanced": 3.4236,
+          "unique_patients": 159
+        },
+        "G3a": {
+          "count": 192,
+          "mae_visit_weighted": 7.2615,
+          "rmse_visit_weighted": 9.2612,
+          "r2_visit_weighted": 0.1599,
+          "bias_visit_weighted": 4.599,
+          "median_abs_error": 6.75,
+          "p90_abs_error": 15.18,
+          "p95_abs_error": 18.645,
+          "max_abs_error": 26.2,
+          "abs_error_gt_10_count": 56,
+          "abs_error_gt_10_pct": 29.167,
+          "abs_error_gt_20_count": 3,
+          "abs_error_gt_20_pct": 1.562,
+          "pred_min": 18.7,
+          "pred_max": 74.2,
+          "pred_mean": 43.6385,
+          "mae_patient_balanced": 7.0624,
+          "rmse_patient_balanced": 8.9789,
+          "r2_patient_balanced": 0.191,
+          "bias_patient_balanced": 5.1138,
+          "unique_patients": 140
+        },
+        "G3b": {
+          "count": 392,
+          "mae_visit_weighted": 5.1316,
+          "rmse_visit_weighted": 6.329,
+          "r2_visit_weighted": 0.1383,
+          "bias_visit_weighted": 4.0173,
+          "median_abs_error": 4.6,
+          "p90_abs_error": 10.19,
+          "p95_abs_error": 12.445,
+          "max_abs_error": 18.7,
+          "abs_error_gt_10_count": 42,
+          "abs_error_gt_10_pct": 10.714,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 16.9,
+          "pred_max": 44.6,
+          "pred_mean": 31.5293,
+          "mae_patient_balanced": 5.136,
+          "rmse_patient_balanced": 6.3544,
+          "r2_patient_balanced": 0.1747,
+          "bias_patient_balanced": 4.0567,
+          "unique_patients": 248
+        },
+        "G4": {
+          "count": 1038,
+          "mae_visit_weighted": 2.8013,
+          "rmse_visit_weighted": 3.2684,
+          "r2_visit_weighted": 0.4927,
+          "bias_visit_weighted": 2.695,
+          "median_abs_error": 2.7,
+          "p90_abs_error": 5.0,
+          "p95_abs_error": 5.6,
+          "max_abs_error": 12.6,
+          "abs_error_gt_10_count": 2,
+          "abs_error_gt_10_pct": 0.193,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 9.0,
+          "pred_max": 31.8,
+          "pred_mean": 17.4683,
+          "mae_patient_balanced": 2.8852,
+          "rmse_patient_balanced": 3.3604,
+          "r2_patient_balanced": 0.5513,
+          "bias_patient_balanced": 2.7527,
+          "unique_patients": 365
+        },
+        "G5": {
+          "count": 988,
+          "mae_visit_weighted": 1.4827,
+          "rmse_visit_weighted": 1.7941,
+          "r2_visit_weighted": -0.0212,
+          "bias_visit_weighted": 1.3878,
+          "median_abs_error": 1.3,
+          "p90_abs_error": 2.9,
+          "p95_abs_error": 3.2,
+          "max_abs_error": 5.6,
+          "abs_error_gt_10_count": 0,
+          "abs_error_gt_10_pct": 0.0,
+          "abs_error_gt_20_count": 0,
+          "abs_error_gt_20_pct": 0.0,
+          "pred_min": 5.7,
+          "pred_max": 15.8,
+          "pred_mean": 10.0736,
+          "mae_patient_balanced": 1.663,
+          "rmse_patient_balanced": 1.9844,
+          "r2_patient_balanced": -0.0982,
+          "bias_patient_balanced": 1.5593,
+          "unique_patients": 247
+        },
+        "Unconfirmed/Missing": {
+          "count": 672,
+          "mae_visit_weighted": 3.8765,
+          "rmse_visit_weighted": 5.3532,
+          "r2_visit_weighted": 0.9525,
+          "bias_visit_weighted": 1.6908,
+          "median_abs_error": 2.8,
+          "p90_abs_error": 8.49,
+          "p95_abs_error": 10.945,
+          "max_abs_error": 38.7,
+          "abs_error_gt_10_count": 43,
+          "abs_error_gt_10_pct": 6.399,
+          "abs_error_gt_20_count": 2,
+          "abs_error_gt_20_pct": 0.298,
+          "pred_min": 10.5,
+          "pred_max": 119.8,
+          "pred_mean": 81.7253,
+          "mae_patient_balanced": 4.3782,
+          "rmse_patient_balanced": 6.0872,
+          "r2_patient_balanced": 0.9567,
+          "bias_patient_balanced": 2.5983,
+          "unique_patients": 339
+        }
+      }
+    }
+  },
+  "bootstrap_95_ci": {
+    "hist_gradient_boosting": {
+      "n_bootstrap_replicates": 1000,
+      "n_unique_patients_resampled": 1053,
+      "mae_patient_balanced": {
+        "point_estimate": 2.7011,
+        "ci_95_lower": 2.5127,
+        "ci_95_upper": 2.8943,
+        "bootstrap_std": 0.0972
+      },
+      "rmse_patient_balanced": {
+        "point_estimate": 4.6691,
+        "ci_95_lower": 4.2066,
+        "ci_95_upper": 5.187,
+        "bootstrap_std": 0.2442
+      },
+      "r2_patient_balanced": {
+        "point_estimate": 0.98,
+        "ci_95_lower": 0.975,
+        "ci_95_upper": 0.9838,
+        "bootstrap_std": 0.0022
+      },
+      "mae_visit_weighted": {
+        "point_estimate": 1.9962,
+        "ci_95_lower": 1.8598,
+        "ci_95_upper": 2.1436,
+        "bootstrap_std": 0.0722
+      },
+      "rmse_visit_weighted": {
+        "point_estimate": 3.7455,
+        "ci_95_lower": 3.4326,
+        "ci_95_upper": 4.091,
+        "bootstrap_std": 0.1673
+      },
+      "direction_accuracy_patient_balanced": {
+        "point_estimate": 0.6866,
+        "ci_95_lower": 0.666,
+        "ci_95_upper": 0.7069,
+        "bootstrap_std": 0.0106
+      }
+    },
+    "ridge": {
+      "n_bootstrap_replicates": 1000,
+      "n_unique_patients_resampled": 1053,
+      "mae_patient_balanced": {
+        "point_estimate": 3.1356,
+        "ci_95_lower": 2.9279,
+        "ci_95_upper": 3.3464,
+        "bootstrap_std": 0.1051
+      },
+      "rmse_patient_balanced": {
+        "point_estimate": 5.1183,
+        "ci_95_lower": 4.6768,
+        "ci_95_upper": 5.6265,
+        "bootstrap_std": 0.2406
+      },
+      "r2_patient_balanced": {
+        "point_estimate": 0.976,
+        "ci_95_lower": 0.9703,
+        "ci_95_upper": 0.98,
+        "bootstrap_std": 0.0024
+      },
+      "mae_visit_weighted": {
+        "point_estimate": 2.3172,
+        "ci_95_lower": 2.1712,
+        "ci_95_upper": 2.4812,
+        "bootstrap_std": 0.0791
+      },
+      "rmse_visit_weighted": {
+        "point_estimate": 4.099,
+        "ci_95_lower": 3.7837,
+        "ci_95_upper": 4.4432,
+        "bootstrap_std": 0.1695
+      },
+      "direction_accuracy_patient_balanced": {
+        "point_estimate": 0.6134,
+        "ci_95_lower": 0.5912,
+        "ci_95_upper": 0.6356,
+        "bootstrap_std": 0.0115
+      }
+    },
+    "persistence": {
+      "n_bootstrap_replicates": 1000,
+      "n_unique_patients_resampled": 1053,
+      "mae_patient_balanced": {
+        "point_estimate": 3.9238,
+        "ci_95_lower": 3.715,
+        "ci_95_upper": 4.1589,
+        "bootstrap_std": 0.1146
+      },
+      "rmse_patient_balanced": {
+        "point_estimate": 5.8904,
+        "ci_95_lower": 5.4763,
+        "ci_95_upper": 6.382,
+        "bootstrap_std": 0.2309
+      },
+      "r2_patient_balanced": {
+        "point_estimate": 0.9682,
+        "ci_95_lower": 0.9622,
+        "ci_95_upper": 0.9728,
+        "bootstrap_std": 0.0027
+      },
+      "mae_visit_weighted": {
+        "point_estimate": 3.5014,
+        "ci_95_lower": 3.3208,
+        "ci_95_upper": 3.6842,
+        "bootstrap_std": 0.0958
+      },
+      "rmse_visit_weighted": {
+        "point_estimate": 5.2017,
+        "ci_95_lower": 4.8886,
+        "ci_95_upper": 5.514,
+        "bootstrap_std": 0.162
+      },
+      "direction_accuracy_patient_balanced": {
+        "point_estimate": 0.4931,
+        "ci_95_lower": 0.4682,
+        "ci_95_upper": 0.5159,
+        "bootstrap_std": 0.0123
+      }
+    }
+  },
+  "conformal_calibration": {
+    "horizon_days": 180,
+    "calibration_source": "training_only_5fold_groupkfold_oof_residuals",
+    "oof_examples": 17465,
+    "oof_patients": 4910,
+    "oof_residuals_sha256": "399889f515da1929b4834489cf741ebf8c94270e070fb3554acdf21ff17a80f0",
+    "primary_strategy": {
+      "horizon_days": 180,
+      "strategy": "mondrian_patient_weighted_marginal",
+      "nominal_levels": [
+        80,
+        90,
+        95
+      ],
+      "clip_bounds": [
+        1.0,
+        150.0
+      ],
+      "half_widths_by_band": {
+        "G1-G2 (>=60)": {
+          "80%": 6.0556,
+          "90%": 8.6154,
+          "95%": 11.6666
+        },
+        "G3a-G3b (30-59)": {
+          "80%": 5.2946,
+          "90%": 9.0364,
+          "95%": 13.0909
+        },
+        "G4-G5 (<30)": {
+          "80%": 1.6463,
+          "90%": 2.6774,
+          "95%": 4.0902
+        }
+      },
+      "global_half_widths": {
+        "80%": 4.2393,
+        "90%": 6.627,
+        "95%": 9.3978
+      },
+      "calibration_counts_by_band": {
+        "G1-G2 (>=60)": {
+          "examples": 4516,
+          "patients": 2026
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 2385,
+          "patients": 1531
+        },
+        "G4-G5 (<30)": {
+          "examples": 10564,
+          "patients": 2262
+        }
+      }
+    },
+    "simultaneous_strategy": {
+      "horizon_days": 180,
+      "strategy": "mondrian_patient_max_simultaneous",
+      "nominal_levels": [
+        80,
+        90,
+        95
+      ],
+      "clip_bounds": [
+        1.0,
+        150.0
+      ],
+      "half_widths_by_band": {
+        "G1-G2 (>=60)": {
+          "80%": 7.9975,
+          "90%": 10.8337,
+          "95%": 14.5649
+        },
+        "G3a-G3b (30-59)": {
+          "80%": 6.5718,
+          "90%": 10.9323,
+          "95%": 14.4046
+        },
+        "G4-G5 (<30)": {
+          "80%": 2.6774,
+          "90%": 4.0955,
+          "95%": 5.4373
+        }
+      },
+      "global_half_widths": {
+        "80%": 6.3167,
+        "90%": 9.1371,
+        "95%": 12.9108
+      },
+      "calibration_counts_by_band": {
+        "G1-G2 (>=60)": {
+          "examples": 4516,
+          "patients": 2026
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 2385,
+          "patients": 1531
+        },
+        "G4-G5 (<30)": {
+          "examples": 10564,
+          "patients": 2262
+        }
+      }
+    },
+    "validation_benchmark_primary": {
+      "80%": {
+        "nominal_coverage": 0.8,
+        "examples": 3610,
+        "patients": 1051,
+        "empirical_coverage_visit_weighted": 0.8537,
+        "empirical_coverage_patient_balanced": 0.8072,
+        "empirical_coverage_patient_simultaneous": 0.6384,
+        "outside_interval_count": 528,
+        "mean_interval_width": 6.765,
+        "median_interval_width": 3.2926,
+        "patient_balanced_mean_interval_width": 8.3292,
+        "by_stage_band": {
+          "G1-G2 (>=60)": {
+            "examples": 997,
+            "patients": 435,
+            "coverage_visit_weighted": 0.8315,
+            "coverage_patient_balanced": 0.805,
+            "coverage_patient_simultaneous": 0.6782,
+            "outside_count": 168,
+            "mean_width": 12.1112,
+            "median_width": 12.1112
+          },
+          "G3a-G3b (30-59)": {
+            "examples": 513,
+            "patients": 334,
+            "coverage_visit_weighted": 0.8304,
+            "coverage_patient_balanced": 0.8066,
+            "coverage_patient_simultaneous": 0.7635,
+            "outside_count": 87,
+            "mean_width": 10.5892,
+            "median_width": 10.5892
+          },
+          "G4-G5 (<30)": {
+            "examples": 2100,
+            "patients": 474,
+            "coverage_visit_weighted": 0.87,
+            "coverage_patient_balanced": 0.7861,
+            "coverage_patient_simultaneous": 0.6055,
+            "outside_count": 273,
+            "mean_width": 3.2926,
+            "median_width": 3.2926
+          }
+        },
+        "by_latest_egfr_category": {
+          "G1": {
+            "examples": 413,
+            "patients": 189,
+            "coverage_patient_balanced": 0.797,
+            "outside_count": 67,
+            "mean_width": 12.1112
+          },
+          "G2": {
+            "examples": 584,
+            "patients": 288,
+            "coverage_patient_balanced": 0.7923,
+            "outside_count": 101,
+            "mean_width": 12.1112
+          },
+          "G3a": {
+            "examples": 139,
+            "patients": 116,
+            "coverage_patient_balanced": 0.8053,
+            "outside_count": 26,
+            "mean_width": 10.5892
+          },
+          "G3b": {
+            "examples": 374,
+            "patients": 259,
+            "coverage_patient_balanced": 0.8089,
+            "outside_count": 61,
+            "mean_width": 10.5892
+          },
+          "G4": {
+            "examples": 857,
+            "patients": 385,
+            "coverage_patient_balanced": 0.7038,
+            "outside_count": 236,
+            "mean_width": 3.2926
+          },
+          "G5": {
+            "examples": 1243,
+            "patients": 293,
+            "coverage_patient_balanced": 0.9445,
+            "outside_count": 37,
+            "mean_width": 3.2926
+          }
+        }
+      },
+      "90%": {
+        "nominal_coverage": 0.9,
+        "examples": 3610,
+        "patients": 1051,
+        "empirical_coverage_visit_weighted": 0.9352,
+        "empirical_coverage_patient_balanced": 0.9121,
+        "empirical_coverage_patient_simultaneous": 0.8192,
+        "outside_interval_count": 234,
+        "mean_interval_width": 10.442,
+        "median_interval_width": 5.3548,
+        "patient_balanced_mean_interval_width": 12.747,
+        "by_stage_band": {
+          "G1-G2 (>=60)": {
+            "examples": 997,
+            "patients": 435,
+            "coverage_visit_weighted": 0.9238,
+            "coverage_patient_balanced": 0.9105,
+            "coverage_patient_simultaneous": 0.8368,
+            "outside_count": 76,
+            "mean_width": 17.2308,
+            "median_width": 17.2308
+          },
+          "G3a-G3b (30-59)": {
+            "examples": 513,
+            "patients": 334,
+            "coverage_visit_weighted": 0.922,
+            "coverage_patient_balanced": 0.9122,
+            "coverage_patient_simultaneous": 0.8922,
+            "outside_count": 40,
+            "mean_width": 18.0728,
+            "median_width": 18.0728
+          },
+          "G4-G5 (<30)": {
+            "examples": 2100,
+            "patients": 474,
+            "coverage_visit_weighted": 0.9438,
+            "coverage_patient_balanced": 0.8952,
+            "coverage_patient_simultaneous": 0.8059,
+            "outside_count": 118,
+            "mean_width": 5.3548,
+            "median_width": 5.3548
+          }
+        },
+        "by_latest_egfr_category": {
+          "G1": {
+            "examples": 413,
+            "patients": 189,
+            "coverage_patient_balanced": 0.9094,
+            "outside_count": 29,
+            "mean_width": 17.2308
+          },
+          "G2": {
+            "examples": 584,
+            "patients": 288,
+            "coverage_patient_balanced": 0.8987,
+            "outside_count": 47,
+            "mean_width": 17.2308
+          },
+          "G3a": {
+            "examples": 139,
+            "patients": 116,
+            "coverage_patient_balanced": 0.931,
+            "outside_count": 9,
+            "mean_width": 18.0728
+          },
+          "G3b": {
+            "examples": 374,
+            "patients": 259,
+            "coverage_patient_balanced": 0.9028,
+            "outside_count": 31,
+            "mean_width": 18.0728
+          },
+          "G4": {
+            "examples": 857,
+            "patients": 385,
+            "coverage_patient_balanced": 0.8597,
+            "outside_count": 107,
+            "mean_width": 5.3548
+          },
+          "G5": {
+            "examples": 1243,
+            "patients": 293,
+            "coverage_patient_balanced": 0.9853,
+            "outside_count": 11,
+            "mean_width": 5.3548
+          }
+        }
+      },
+      "95%": {
+        "nominal_coverage": 0.95,
+        "examples": 3610,
+        "patients": 1051,
+        "empirical_coverage_visit_weighted": 0.9712,
+        "empirical_coverage_patient_balanced": 0.9579,
+        "empirical_coverage_patient_simultaneous": 0.9134,
+        "outside_interval_count": 104,
+        "mean_interval_width": 14.9234,
+        "median_interval_width": 8.1804,
+        "patient_balanced_mean_interval_width": 17.9862,
+        "by_stage_band": {
+          "G1-G2 (>=60)": {
+            "examples": 997,
+            "patients": 435,
+            "coverage_visit_weighted": 0.9629,
+            "coverage_patient_balanced": 0.9504,
+            "coverage_patient_simultaneous": 0.9149,
+            "outside_count": 37,
+            "mean_width": 23.3332,
+            "median_width": 23.3332
+          },
+          "G3a-G3b (30-59)": {
+            "examples": 513,
+            "patients": 334,
+            "coverage_visit_weighted": 0.9552,
+            "coverage_patient_balanced": 0.9536,
+            "coverage_patient_simultaneous": 0.9401,
+            "outside_count": 23,
+            "mean_width": 26.1818,
+            "median_width": 26.1818
+          },
+          "G4-G5 (<30)": {
+            "examples": 2100,
+            "patients": 474,
+            "coverage_visit_weighted": 0.979,
+            "coverage_patient_balanced": 0.9555,
+            "coverage_patient_simultaneous": 0.9198,
+            "outside_count": 44,
+            "mean_width": 8.1804,
+            "median_width": 8.1804
+          }
+        },
+        "by_latest_egfr_category": {
+          "G1": {
+            "examples": 413,
+            "patients": 189,
+            "coverage_patient_balanced": 0.9559,
+            "outside_count": 12,
+            "mean_width": 23.3332
+          },
+          "G2": {
+            "examples": 584,
+            "patients": 288,
+            "coverage_patient_balanced": 0.9447,
+            "outside_count": 25,
+            "mean_width": 23.3332
+          },
+          "G3a": {
+            "examples": 139,
+            "patients": 116,
+            "coverage_patient_balanced": 0.9569,
+            "outside_count": 6,
+            "mean_width": 26.1818
+          },
+          "G3b": {
+            "examples": 374,
+            "patients": 259,
+            "coverage_patient_balanced": 0.9498,
+            "outside_count": 17,
+            "mean_width": 26.1818
+          },
+          "G4": {
+            "examples": 857,
+            "patients": 385,
+            "coverage_patient_balanced": 0.94,
+            "outside_count": 44,
+            "mean_width": 8.1804
+          },
+          "G5": {
+            "examples": 1243,
+            "patients": 293,
+            "coverage_patient_balanced": 1.0,
+            "outside_count": 0,
+            "mean_width": 8.1804
+          }
+        }
+      }
+    }
+  },
+  "prediction_intervals_test_primary": {
+    "80%": {
+      "nominal_coverage": 0.8,
+      "examples": 3727,
+      "patients": 1053,
+      "empirical_coverage_visit_weighted": 0.8471,
+      "empirical_coverage_patient_balanced": 0.8144,
+      "empirical_coverage_patient_simultaneous": 0.6382,
+      "outside_interval_count": 570,
+      "mean_interval_width": 6.6136,
+      "median_interval_width": 3.2926,
+      "patient_balanced_mean_interval_width": 8.2217,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 989,
+          "patients": 439,
+          "coverage_visit_weighted": 0.8332,
+          "coverage_patient_balanced": 0.8072,
+          "coverage_patient_simultaneous": 0.6856,
+          "outside_count": 165,
+          "mean_width": 12.1112,
+          "median_width": 12.1112
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 501,
+          "patients": 320,
+          "coverage_visit_weighted": 0.8204,
+          "coverage_patient_balanced": 0.8072,
+          "coverage_patient_simultaneous": 0.7469,
+          "outside_count": 90,
+          "mean_width": 10.5892,
+          "median_width": 10.5892
+        },
+        "G4-G5 (<30)": {
+          "examples": 2237,
+          "patients": 479,
+          "coverage_visit_weighted": 0.8592,
+          "coverage_patient_balanced": 0.8051,
+          "coverage_patient_simultaneous": 0.5887,
+          "outside_count": 315,
+          "mean_width": 3.2926,
+          "median_width": 3.2926
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 383,
+          "patients": 182,
+          "coverage_patient_balanced": 0.7952,
+          "outside_count": 64,
+          "mean_width": 12.1112
+        },
+        "G2": {
+          "examples": 606,
+          "patients": 312,
+          "coverage_patient_balanced": 0.8056,
+          "outside_count": 101,
+          "mean_width": 12.1112
+        },
+        "G3a": {
+          "examples": 143,
+          "patients": 118,
+          "coverage_patient_balanced": 0.7281,
+          "outside_count": 37,
+          "mean_width": 10.5892
+        },
+        "G3b": {
+          "examples": 358,
+          "patients": 240,
+          "coverage_patient_balanced": 0.8358,
+          "outside_count": 53,
+          "mean_width": 10.5892
+        },
+        "G4": {
+          "examples": 917,
+          "patients": 384,
+          "coverage_patient_balanced": 0.7252,
+          "outside_count": 229,
+          "mean_width": 3.2926
+        },
+        "G5": {
+          "examples": 1320,
+          "patients": 307,
+          "coverage_patient_balanced": 0.9144,
+          "outside_count": 86,
+          "mean_width": 3.2926
+        }
+      }
+    },
+    "90%": {
+      "nominal_coverage": 0.9,
+      "examples": 3727,
+      "patients": 1053,
+      "empirical_coverage_visit_weighted": 0.9351,
+      "empirical_coverage_patient_balanced": 0.9124,
+      "empirical_coverage_patient_simultaneous": 0.8234,
+      "outside_interval_count": 242,
+      "mean_interval_width": 10.2158,
+      "median_interval_width": 5.3548,
+      "patient_balanced_mean_interval_width": 12.5752,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 989,
+          "patients": 439,
+          "coverage_visit_weighted": 0.9221,
+          "coverage_patient_balanced": 0.9054,
+          "coverage_patient_simultaneous": 0.8451,
+          "outside_count": 77,
+          "mean_width": 17.2308,
+          "median_width": 17.2308
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 501,
+          "patients": 320,
+          "coverage_visit_weighted": 0.9281,
+          "coverage_patient_balanced": 0.9193,
+          "coverage_patient_simultaneous": 0.8906,
+          "outside_count": 36,
+          "mean_width": 18.0728,
+          "median_width": 18.0728
+        },
+        "G4-G5 (<30)": {
+          "examples": 2237,
+          "patients": 479,
+          "coverage_visit_weighted": 0.9423,
+          "coverage_patient_balanced": 0.9005,
+          "coverage_patient_simultaneous": 0.7996,
+          "outside_count": 129,
+          "mean_width": 5.3548,
+          "median_width": 5.3548
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 383,
+          "patients": 182,
+          "coverage_patient_balanced": 0.9151,
+          "outside_count": 27,
+          "mean_width": 17.2308
+        },
+        "G2": {
+          "examples": 606,
+          "patients": 312,
+          "coverage_patient_balanced": 0.8953,
+          "outside_count": 50,
+          "mean_width": 17.2308
+        },
+        "G3a": {
+          "examples": 143,
+          "patients": 118,
+          "coverage_patient_balanced": 0.8686,
+          "outside_count": 17,
+          "mean_width": 18.0728
+        },
+        "G3b": {
+          "examples": 358,
+          "patients": 240,
+          "coverage_patient_balanced": 0.9389,
+          "outside_count": 19,
+          "mean_width": 18.0728
+        },
+        "G4": {
+          "examples": 917,
+          "patients": 384,
+          "coverage_patient_balanced": 0.8597,
+          "outside_count": 106,
+          "mean_width": 5.3548
+        },
+        "G5": {
+          "examples": 1320,
+          "patients": 307,
+          "coverage_patient_balanced": 0.9735,
+          "outside_count": 23,
+          "mean_width": 5.3548
+        }
+      }
+    },
+    "95%": {
+      "nominal_coverage": 0.95,
+      "examples": 3727,
+      "patients": 1053,
+      "empirical_coverage_visit_weighted": 0.9716,
+      "empirical_coverage_patient_balanced": 0.9589,
+      "empirical_coverage_patient_simultaneous": 0.9117,
+      "outside_interval_count": 106,
+      "mean_interval_width": 14.6212,
+      "median_interval_width": 8.1804,
+      "patient_balanced_mean_interval_width": 17.7504,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 989,
+          "patients": 439,
+          "coverage_visit_weighted": 0.9565,
+          "coverage_patient_balanced": 0.9466,
+          "coverage_patient_simultaneous": 0.9112,
+          "outside_count": 43,
+          "mean_width": 23.3332,
+          "median_width": 23.3332
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 501,
+          "patients": 320,
+          "coverage_visit_weighted": 0.9541,
+          "coverage_patient_balanced": 0.9469,
+          "coverage_patient_simultaneous": 0.9313,
+          "outside_count": 23,
+          "mean_width": 26.1818,
+          "median_width": 26.1818
+        },
+        "G4-G5 (<30)": {
+          "examples": 2237,
+          "patients": 479,
+          "coverage_visit_weighted": 0.9821,
+          "coverage_patient_balanced": 0.9654,
+          "coverage_patient_simultaneous": 0.9269,
+          "outside_count": 40,
+          "mean_width": 8.1804,
+          "median_width": 8.1804
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 383,
+          "patients": 182,
+          "coverage_patient_balanced": 0.9568,
+          "outside_count": 14,
+          "mean_width": 23.3332
+        },
+        "G2": {
+          "examples": 606,
+          "patients": 312,
+          "coverage_patient_balanced": 0.9388,
+          "outside_count": 29,
+          "mean_width": 23.3332
+        },
+        "G3a": {
+          "examples": 143,
+          "patients": 118,
+          "coverage_patient_balanced": 0.8983,
+          "outside_count": 13,
+          "mean_width": 26.1818
+        },
+        "G3b": {
+          "examples": 358,
+          "patients": 240,
+          "coverage_patient_balanced": 0.9667,
+          "outside_count": 10,
+          "mean_width": 26.1818
+        },
+        "G4": {
+          "examples": 917,
+          "patients": 384,
+          "coverage_patient_balanced": 0.9517,
+          "outside_count": 34,
+          "mean_width": 8.1804
+        },
+        "G5": {
+          "examples": 1320,
+          "patients": 307,
+          "coverage_patient_balanced": 0.9943,
+          "outside_count": 6,
+          "mean_width": 8.1804
+        }
+      }
+    }
+  },
+  "prediction_intervals_test_simultaneous": {
+    "80%": {
+      "nominal_coverage": 0.8,
+      "examples": 3727,
+      "patients": 1053,
+      "empirical_coverage_visit_weighted": 0.9225,
+      "empirical_coverage_patient_balanced": 0.8922,
+      "empirical_coverage_patient_simultaneous": 0.7958,
+      "outside_interval_count": 289,
+      "mean_interval_width": 9.2253,
+      "median_interval_width": 5.3548,
+      "patient_balanced_mean_interval_width": 11.0977,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 989,
+          "patients": 439,
+          "coverage_visit_weighted": 0.909,
+          "coverage_patient_balanced": 0.8905,
+          "coverage_patient_simultaneous": 0.8223,
+          "outside_count": 90,
+          "mean_width": 15.995,
+          "median_width": 15.995
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 501,
+          "patients": 320,
+          "coverage_visit_weighted": 0.8603,
+          "coverage_patient_balanced": 0.8455,
+          "coverage_patient_simultaneous": 0.8031,
+          "outside_count": 70,
+          "mean_width": 13.1436,
+          "median_width": 13.1436
+        },
+        "G4-G5 (<30)": {
+          "examples": 2237,
+          "patients": 479,
+          "coverage_visit_weighted": 0.9423,
+          "coverage_patient_balanced": 0.9005,
+          "coverage_patient_simultaneous": 0.7996,
+          "outside_count": 129,
+          "mean_width": 5.3548,
+          "median_width": 5.3548
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 383,
+          "patients": 182,
+          "coverage_patient_balanced": 0.9069,
+          "outside_count": 30,
+          "mean_width": 15.995
+        },
+        "G2": {
+          "examples": 606,
+          "patients": 312,
+          "coverage_patient_balanced": 0.8787,
+          "outside_count": 60,
+          "mean_width": 15.995
+        },
+        "G3a": {
+          "examples": 143,
+          "patients": 118,
+          "coverage_patient_balanced": 0.8008,
+          "outside_count": 26,
+          "mean_width": 13.1436
+        },
+        "G3b": {
+          "examples": 358,
+          "patients": 240,
+          "coverage_patient_balanced": 0.8642,
+          "outside_count": 44,
+          "mean_width": 13.1436
+        },
+        "G4": {
+          "examples": 917,
+          "patients": 384,
+          "coverage_patient_balanced": 0.8597,
+          "outside_count": 106,
+          "mean_width": 5.3548
+        },
+        "G5": {
+          "examples": 1320,
+          "patients": 307,
+          "coverage_patient_balanced": 0.9735,
+          "outside_count": 23,
+          "mean_width": 5.3548
+        }
+      }
+    },
+    "90%": {
+      "nominal_coverage": 0.9,
+      "examples": 3727,
+      "patients": 1053,
+      "empirical_coverage_visit_weighted": 0.9678,
+      "empirical_coverage_patient_balanced": 0.953,
+      "empirical_coverage_patient_simultaneous": 0.9003,
+      "outside_interval_count": 120,
+      "mean_interval_width": 13.6052,
+      "median_interval_width": 8.191,
+      "patient_balanced_mean_interval_width": 16.2317,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 989,
+          "patients": 439,
+          "coverage_visit_weighted": 0.9494,
+          "coverage_patient_balanced": 0.9376,
+          "coverage_patient_simultaneous": 0.8952,
+          "outside_count": 50,
+          "mean_width": 21.6674,
+          "median_width": 21.6674
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 501,
+          "patients": 320,
+          "coverage_visit_weighted": 0.9381,
+          "coverage_patient_balanced": 0.9307,
+          "coverage_patient_simultaneous": 0.9062,
+          "outside_count": 31,
+          "mean_width": 21.8646,
+          "median_width": 21.8646
+        },
+        "G4-G5 (<30)": {
+          "examples": 2237,
+          "patients": 479,
+          "coverage_visit_weighted": 0.9826,
+          "coverage_patient_balanced": 0.9664,
+          "coverage_patient_simultaneous": 0.929,
+          "outside_count": 39,
+          "mean_width": 8.191,
+          "median_width": 8.191
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 383,
+          "patients": 182,
+          "coverage_patient_balanced": 0.9568,
+          "outside_count": 14,
+          "mean_width": 21.6674
+        },
+        "G2": {
+          "examples": 606,
+          "patients": 312,
+          "coverage_patient_balanced": 0.9241,
+          "outside_count": 36,
+          "mean_width": 21.6674
+        },
+        "G3a": {
+          "examples": 143,
+          "patients": 118,
+          "coverage_patient_balanced": 0.8771,
+          "outside_count": 16,
+          "mean_width": 21.8646
+        },
+        "G3b": {
+          "examples": 358,
+          "patients": 240,
+          "coverage_patient_balanced": 0.9507,
+          "outside_count": 15,
+          "mean_width": 21.8646
+        },
+        "G4": {
+          "examples": 917,
+          "patients": 384,
+          "coverage_patient_balanced": 0.953,
+          "outside_count": 33,
+          "mean_width": 8.191
+        },
+        "G5": {
+          "examples": 1320,
+          "patients": 307,
+          "coverage_patient_balanced": 0.9943,
+          "outside_count": 6,
+          "mean_width": 8.191
+        }
+      }
+    },
+    "95%": {
+      "nominal_coverage": 0.95,
+      "examples": 3727,
+      "patients": 1053,
+      "empirical_coverage_visit_weighted": 0.9815,
+      "empirical_coverage_patient_balanced": 0.974,
+      "empirical_coverage_patient_simultaneous": 0.9402,
+      "outside_interval_count": 69,
+      "mean_interval_width": 18.128,
+      "median_interval_width": 10.8746,
+      "patient_balanced_mean_interval_width": 21.6473,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 989,
+          "patients": 439,
+          "coverage_visit_weighted": 0.9727,
+          "coverage_patient_balanced": 0.9668,
+          "coverage_patient_simultaneous": 0.9408,
+          "outside_count": 27,
+          "mean_width": 29.1298,
+          "median_width": 29.1298
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 501,
+          "patients": 320,
+          "coverage_visit_weighted": 0.9641,
+          "coverage_patient_balanced": 0.9594,
+          "coverage_patient_simultaneous": 0.9469,
+          "outside_count": 18,
+          "mean_width": 28.8092,
+          "median_width": 28.8092
+        },
+        "G4-G5 (<30)": {
+          "examples": 2237,
+          "patients": 479,
+          "coverage_visit_weighted": 0.9893,
+          "coverage_patient_balanced": 0.9764,
+          "coverage_patient_simultaneous": 0.952,
+          "outside_count": 24,
+          "mean_width": 10.8718,
+          "median_width": 10.8746
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 383,
+          "patients": 182,
+          "coverage_patient_balanced": 0.9652,
+          "outside_count": 9,
+          "mean_width": 29.1298
+        },
+        "G2": {
+          "examples": 606,
+          "patients": 312,
+          "coverage_patient_balanced": 0.9629,
+          "outside_count": 18,
+          "mean_width": 29.1298
+        },
+        "G3a": {
+          "examples": 143,
+          "patients": 118,
+          "coverage_patient_balanced": 0.9153,
+          "outside_count": 11,
+          "mean_width": 28.8092
+        },
+        "G3b": {
+          "examples": 358,
+          "patients": 240,
+          "coverage_patient_balanced": 0.975,
+          "outside_count": 7,
+          "mean_width": 28.8092
+        },
+        "G4": {
+          "examples": 917,
+          "patients": 384,
+          "coverage_patient_balanced": 0.9662,
+          "outside_count": 22,
+          "mean_width": 10.8746
+        },
+        "G5": {
+          "examples": 1320,
+          "patients": 307,
+          "coverage_patient_balanced": 0.9987,
+          "outside_count": 2,
+          "mean_width": 10.8699
+        }
+      }
+    }
+  },
+  "reliability_and_error_analysis": {
+    "split_distribution_comparison": {
+      "train": {
+        "examples": 17465,
+        "patients": 4910,
+        "latest_egfr_mean": 36.466,
+        "latest_egfr_std": 30.944,
+        "target_egfr_mean": 33.89,
+        "target_egfr_std": 31.119,
+        "prior_aki_pct": 2.256,
+        "prior_dip_recovery_pct": 13.324,
+        "extreme_change_gt30_pct": 0.132
+      },
+      "validation": {
+        "examples": 3610,
+        "patients": 1051,
+        "latest_egfr_mean": 38.131,
+        "latest_egfr_std": 32.177,
+        "target_egfr_mean": 35.509,
+        "target_egfr_std": 32.426,
+        "prior_aki_pct": 1.911,
+        "prior_dip_recovery_pct": 12.936,
+        "extreme_change_gt30_pct": 0.194
+      },
+      "test": {
+        "examples": 3727,
+        "patients": 1053,
+        "latest_egfr_mean": 37.18,
+        "latest_egfr_std": 31.678,
+        "target_egfr_mean": 34.673,
+        "target_egfr_std": 31.926,
+        "prior_aki_pct": 2.307,
+        "prior_dip_recovery_pct": 13.738,
+        "extreme_change_gt30_pct": 0.161
+      }
+    },
+    "clinical_subgroup_reliability": {
+      "index_in_aki_window": {
+        "mae_visit_weighted": 10.1807,
+        "rmse_visit_weighted": 15.6444,
+        "r2_visit_weighted": 0.4128,
+        "bias_visit_weighted": 5.1415,
+        "median_abs_error": 3.2225,
+        "p90_abs_error": 22.7638,
+        "p95_abs_error": 30.405,
+        "max_abs_error": 38.0463,
+        "abs_error_gt_10_count": 4,
+        "abs_error_gt_10_pct": 40.0,
+        "abs_error_gt_20_count": 2,
+        "abs_error_gt_20_pct": 20.0,
+        "pred_min": 6.4814,
+        "pred_max": 95.1833,
+        "pred_mean": 50.3915,
+        "mae_patient_balanced": 10.1807,
+        "rmse_patient_balanced": 15.6444,
+        "r2_patient_balanced": 0.4128,
+        "bias_patient_balanced": 5.1415,
+        "examples": 10,
+        "patients": 10
+      },
+      "target_in_aki_window": {
+        "mae_visit_weighted": 9.7627,
+        "rmse_visit_weighted": 13.5057,
+        "r2_visit_weighted": 0.7765,
+        "bias_visit_weighted": 7.8494,
+        "median_abs_error": 2.7653,
+        "p90_abs_error": 24.9628,
+        "p95_abs_error": 25.1306,
+        "max_abs_error": 25.2984,
+        "abs_error_gt_10_count": 4,
+        "abs_error_gt_10_pct": 44.444,
+        "abs_error_gt_20_count": 2,
+        "abs_error_gt_20_pct": 22.222,
+        "pred_min": 9.2435,
+        "pred_max": 103.5789,
+        "pred_mean": 54.6938,
+        "mae_patient_balanced": 10.7827,
+        "rmse_patient_balanced": 14.3106,
+        "r2_patient_balanced": 0.7137,
+        "bias_patient_balanced": 8.7247,
+        "examples": 9,
+        "patients": 8
+      },
+      "prior_aki_history": {
+        "mae_visit_weighted": 2.2787,
+        "rmse_visit_weighted": 3.6525,
+        "r2_visit_weighted": 0.9777,
+        "bias_visit_weighted": -0.8489,
+        "median_abs_error": 1.54,
+        "p90_abs_error": 4.5966,
+        "p95_abs_error": 6.2756,
+        "max_abs_error": 23.4446,
+        "abs_error_gt_10_count": 1,
+        "abs_error_gt_10_pct": 1.163,
+        "abs_error_gt_20_count": 1,
+        "abs_error_gt_20_pct": 1.163,
+        "pred_min": 6.4814,
+        "pred_max": 93.9404,
+        "pred_mean": 40.3918,
+        "mae_patient_balanced": 2.4406,
+        "rmse_patient_balanced": 4.1216,
+        "r2_patient_balanced": 0.9698,
+        "bias_patient_balanced": -0.9888,
+        "examples": 86,
+        "patients": 55
+      },
+      "prior_dip_recovery_pattern": {
+        "mae_visit_weighted": 1.4643,
+        "rmse_visit_weighted": 2.9756,
+        "r2_visit_weighted": 0.9773,
+        "bias_visit_weighted": 0.2372,
+        "median_abs_error": 0.7006,
+        "p90_abs_error": 3.276,
+        "p95_abs_error": 5.0895,
+        "max_abs_error": 25.1552,
+        "abs_error_gt_10_count": 11,
+        "abs_error_gt_10_pct": 2.148,
+        "abs_error_gt_20_count": 2,
+        "abs_error_gt_20_pct": 0.391,
+        "pred_min": 6.1114,
+        "pred_max": 103.049,
+        "pred_mean": 19.8165,
+        "mae_patient_balanced": 1.7169,
+        "rmse_patient_balanced": 3.4879,
+        "r2_patient_balanced": 0.9759,
+        "bias_patient_balanced": 0.3749,
+        "examples": 512,
+        "patients": 277
+      },
+      "extreme_change_gt30": {
+        "mae_visit_weighted": 33.3443,
+        "rmse_visit_weighted": 33.6574,
+        "r2_visit_weighted": -4.7017,
+        "bias_visit_weighted": 33.3443,
+        "median_abs_error": 33.0163,
+        "p90_abs_error": 38.5921,
+        "p95_abs_error": 38.8651,
+        "max_abs_error": 39.138,
+        "abs_error_gt_10_count": 6,
+        "abs_error_gt_10_pct": 100.0,
+        "abs_error_gt_20_count": 6,
+        "abs_error_gt_20_pct": 100.0,
+        "pred_min": 60.1552,
+        "pred_max": 104.6014,
+        "pred_mean": 86.4776,
+        "mae_patient_balanced": 33.3443,
+        "rmse_patient_balanced": 33.6574,
+        "r2_patient_balanced": -4.7017,
+        "bias_patient_balanced": 33.3443,
+        "examples": 6,
+        "patients": 6
+      },
+      "non_extreme_steady": {
+        "mae_visit_weighted": 1.9267,
+        "rmse_visit_weighted": 3.4369,
+        "r2_visit_weighted": 0.9884,
+        "bias_visit_weighted": 0.055,
+        "median_abs_error": 0.9188,
+        "p90_abs_error": 4.7594,
+        "p95_abs_error": 7.0843,
+        "max_abs_error": 29.8028,
+        "abs_error_gt_10_count": 85,
+        "abs_error_gt_10_pct": 2.29,
+        "abs_error_gt_20_count": 15,
+        "abs_error_gt_20_pct": 0.404,
+        "pred_min": 5.8827,
+        "pred_max": 118.2622,
+        "pred_mean": 34.6686,
+        "mae_patient_balanced": 2.5834,
+        "rmse_patient_balanced": 4.2237,
+        "r2_patient_balanced": 0.9837,
+        "bias_patient_balanced": 0.1138,
+        "examples": 3712,
+        "patients": 1048
+      }
+    },
+    "signed_error_percentiles": {
+      "p01": -8.4048,
+      "p05": -4.5572,
+      "p25": -0.9777,
+      "p50": -0.0256,
+      "p75": 0.8755,
+      "p95": 5.1644,
+      "p99": 13.3824
+    },
+    "outlier_counts": {
+      "abs_err_gt_5": 357,
+      "abs_err_gt_10": 95,
+      "abs_err_gt_15": 42,
+      "abs_err_gt_20": 23,
+      "overprediction_gt_10": 71,
+      "underprediction_gt_10": 24
+    },
+    "clipping_boundary_stats": {
+      "raw_below_min_1": 0,
+      "raw_above_max_150": 0,
+      "pred_at_floor_1": 0,
+      "pred_at_ceiling_150": 0
+    },
+    "top_10_largest_errors_pseudonymized": [
+      {
+        "example_id": "FC180_PAT001125_RES00418733",
+        "patient_ref": "PM-ADDB2DD257C4",
+        "latest_egfr": 96.9,
+        "target_egfr": 55.5,
+        "pred_egfr": 94.64,
+        "signed_error": 39.14,
+        "abs_error": 39.14,
+        "latest_egfr_category": "G1",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": true
+      },
+      {
+        "example_id": "FC180_PAT001574_RES00585842",
+        "patient_ref": "PM-4FA891E60457",
+        "latest_egfr": 93.2,
+        "target_egfr": 52.3,
+        "pred_egfr": 90.35,
+        "signed_error": 38.05,
+        "abs_error": 38.05,
+        "latest_egfr_category": "G1",
+        "target_in_aki_window": false,
+        "index_in_aki_window": true,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": true
+      },
+      {
+        "example_id": "FC180_PAT000247_RES00092386",
+        "patient_ref": "PM-95D96A714D82",
+        "latest_egfr": 70.3,
+        "target_egfr": 36.2,
+        "pred_egfr": 69.53,
+        "signed_error": 33.33,
+        "abs_error": 33.33,
+        "latest_egfr_category": "G2",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": true
+      },
+      {
+        "example_id": "FC180_PAT003020_RES01132393",
+        "patient_ref": "PM-09247A8661F8",
+        "latest_egfr": 110.6,
+        "target_egfr": 71.9,
+        "pred_egfr": 104.6,
+        "signed_error": 32.7,
+        "abs_error": 32.7,
+        "latest_egfr_category": "G1",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": true
+      },
+      {
+        "example_id": "FC180_PAT001621_RES00603486",
+        "patient_ref": "PM-1A616C64097F",
+        "latest_egfr": 102.1,
+        "target_egfr": 67.9,
+        "pred_egfr": 99.59,
+        "signed_error": 31.69,
+        "abs_error": 31.69,
+        "latest_egfr_category": "G1",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": true
+      },
+      {
+        "example_id": "FC180_PAT005182_RES01949948",
+        "patient_ref": "PM-BFEED3955BDB",
+        "latest_egfr": 77.5,
+        "target_egfr": 48.5,
+        "pred_egfr": 78.3,
+        "signed_error": 29.8,
+        "abs_error": 29.8,
+        "latest_egfr_category": "G2",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": false
+      },
+      {
+        "example_id": "FC180_PAT005362_RES02015239",
+        "patient_ref": "PM-876971215BE9",
+        "latest_egfr": 57.6,
+        "target_egfr": 85.8,
+        "pred_egfr": 57.83,
+        "signed_error": -27.97,
+        "abs_error": 27.97,
+        "latest_egfr_category": "G3a",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": false
+      },
+      {
+        "example_id": "FC180_PAT003334_RES01254434",
+        "patient_ref": "PM-B491136CB060",
+        "latest_egfr": 78.1,
+        "target_egfr": 49.1,
+        "pred_egfr": 77.05,
+        "signed_error": 27.95,
+        "abs_error": 27.95,
+        "latest_egfr_category": "G2",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": false
+      },
+      {
+        "example_id": "FC180_PAT003933_RES01480750",
+        "patient_ref": "PM-A8514F060B59",
+        "latest_egfr": 73.1,
+        "target_egfr": 44.3,
+        "pred_egfr": 70.62,
+        "signed_error": 26.32,
+        "abs_error": 26.32,
+        "latest_egfr_category": "G2",
+        "target_in_aki_window": false,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": false
+      },
+      {
+        "example_id": "FC180_PAT002361_RES00878070",
+        "patient_ref": "PM-99DCBEDE49BA",
+        "latest_egfr": 77.7,
+        "target_egfr": 52.2,
+        "pred_egfr": 77.5,
+        "signed_error": 25.3,
+        "abs_error": 25.3,
+        "latest_egfr_category": "G2",
+        "target_in_aki_window": true,
+        "index_in_aki_window": false,
+        "prior_dip_recovery_pattern": false,
+        "is_extreme_change_gt30": false
+      }
+    ],
+    "overall_patient_balanced_bias": 0.2372
+  }
+}

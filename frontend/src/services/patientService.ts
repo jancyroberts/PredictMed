@@ -7,6 +7,9 @@ import type {
   PatientListResponse,
 } from '../types/api'
 import { apiClient, toApiClientError } from './api'
+import { fetchOperationalCohortPatients } from './operationalCohortService'
+
+export { fetchOperationalCohortPatients }
 
 export interface PatientListParams {
   has_insurance?: boolean

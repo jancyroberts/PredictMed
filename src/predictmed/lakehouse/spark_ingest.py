@@ -117,6 +117,7 @@ DDL_STATEMENTS: dict[str, str] = {
             encounter_id STRING,
             observed_at TIMESTAMP_NTZ,
             observed_at_raw STRING,
+            report_datetime TIMESTAMP_NTZ,
             test_code STRING NOT NULL,
             test_name STRING NOT NULL,
             result_value DOUBLE,
@@ -223,6 +224,7 @@ KIDNEY_JSON_SCHEMA = StructType(
         StructField("encounter_id", StringType(), True),
         StructField("observed_at", StringType(), True),
         StructField("observed_at_raw", StringType(), True),
+        StructField("report_datetime", StringType(), True),
         StructField("test_code", StringType(), False),
         StructField("test_name", StringType(), False),
         StructField("result_value", DoubleType(), True),
@@ -244,6 +246,14 @@ def _ensure_tables(spark: SparkSession) -> None:
     spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {CATALOG_NAMESPACE}")
     for ddl in DDL_STATEMENTS.values():
         spark.sql(ddl)
+    existing_cols = {
+        field.name for field in spark.table(f"{CATALOG_NAMESPACE}.kidney_observations").schema.fields
+    }
+    if "report_datetime" not in existing_cols:
+        spark.sql(
+            f"ALTER TABLE {CATALOG_NAMESPACE}.kidney_observations "
+            "ADD COLUMNS (report_datetime TIMESTAMP_NTZ)"
+        )
 
 
 def _assert_no_conflicts(
@@ -363,19 +373,34 @@ def ingest_from_jsonl_dir(spark: SparkSession, input_dir: str | Path) -> dict[st
 
     # 4. kidney_observations
     ko_raw = spark.read.schema(KIDNEY_JSON_SCHEMA).json(str(base / "kidney_observations.jsonl"))
-    ko_df = ko_raw.withColumn(
-        "observed_at", F.col("observed_at").cast("timestamp_ntz")
-    ).withColumn("ingested_at", F.current_timestamp())
-    ko_count = _merge_insert_only(
-        spark,
-        f"{CATALOG_NAMESPACE}.kidney_observations",
-        ko_df,
-        "stg_kidney_observations",
-        "t.patient_id = s.patient_id AND t.result_id = s.result_id",
-        "NOT (t.result_value <=> s.result_value AND t.result_text <=> s.result_text "
-        "AND t.unit <=> s.unit AND t.observed_at_raw <=> s.observed_at_raw)",
-        "s.result_id",
+    ko_df = (
+        ko_raw.withColumn("observed_at", F.col("observed_at").cast("timestamp_ntz"))
+        .withColumn("report_datetime", F.col("report_datetime").cast("timestamp_ntz"))
+        .withColumn("ingested_at", F.current_timestamp())
     )
+    ko_df.createOrReplaceTempView("stg_kidney_observations")
+    _assert_no_conflicts(
+        spark=spark,
+        target_table=f"{CATALOG_NAMESPACE}.kidney_observations",
+        src_view="stg_kidney_observations",
+        join_condition="t.patient_id = s.patient_id AND t.result_id = s.result_id",
+        conflict_predicate=(
+            "NOT (t.result_value <=> s.result_value AND t.result_text <=> s.result_text "
+            "AND t.unit <=> s.unit AND t.observed_at_raw <=> s.observed_at_raw)"
+        ),
+        key_expr="s.result_id",
+    )
+    spark.sql(
+        f"""
+        MERGE INTO {CATALOG_NAMESPACE}.kidney_observations AS t
+        USING stg_kidney_observations AS s
+        ON t.patient_id = s.patient_id AND t.result_id = s.result_id
+        WHEN MATCHED AND t.report_datetime IS NULL AND s.report_datetime IS NOT NULL
+            THEN UPDATE SET t.report_datetime = s.report_datetime
+        WHEN NOT MATCHED THEN INSERT *
+        """
+    )
+    ko_count = spark.table(f"{CATALOG_NAMESPACE}.kidney_observations").count()
 
     return {
         "patient_timeline": pt_count,

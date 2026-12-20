@@ -1,0 +1,105 @@
+/* Overview-only animations and micro-interactions (Module 18.7.1) */
+
+@keyframes pmOvFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pmOvIconEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pm-ov-section {
+  animation: pmOvFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pm-ov-stagger-1 {
+  animation-delay: 0ms;
+}
+
+.pm-ov-stagger-2 {
+  animation-delay: 60ms;
+}
+
+.pm-ov-stagger-3 {
+  animation-delay: 120ms;
+}
+
+.pm-ov-stagger-4 {
+  animation-delay: 180ms;
+}
+
+.pm-ov-stagger-5 {
+  animation-delay: 240ms;
+}
+
+.pm-ov-icon-entrance {
+  animation: pmOvIconEntrance 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pm-ov-card-hover {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+}
+
+.pm-ov-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -8px rgb(15 23 42 / 0.12);
+}
+
+.pm-ov-card-hover:hover .pm-ov-hover-icon {
+  transform: scale(1.06);
+}
+
+.pm-ov-hover-icon {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-ov-nav-card:hover .pm-ov-arrow {
+  transform: translateX(3px);
+}
+
+.pm-ov-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-ov-bar-segment {
+  transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-ov-section,
+  .pm-ov-icon-entrance {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pm-ov-card-hover,
+  .pm-ov-hover-icon,
+  .pm-ov-arrow,
+  .pm-ov-bar-segment {
+    transition: none !important;
+  }
+
+  .pm-ov-card-hover:hover,
+  .pm-ov-card-hover:hover .pm-ov-hover-icon,
+  .pm-ov-nav-card:hover .pm-ov-arrow {
+    transform: none !important;
+  }
+}

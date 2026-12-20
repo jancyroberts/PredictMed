@@ -1,0 +1,7 @@
+horizon_days,horizon_role,model,is_selected,test_examples,test_patients,mae_patient_balanced,rmse_patient_balanced,r2_patient_balanced,mae_visit_weighted,rmse_visit_weighted,r2_visit_weighted,bias_patient_balanced,median_abs_error,p95_abs_error,max_abs_error,abs_error_gt_10_count,mae_pat_g1_g2,mae_pat_g3a_g3b,mae_pat_g4_g5,dir_acc_pat_balanced,dir_macro_f1,worsen_recall
+180,PRIMARY,hist_gradient_boosting,True,3727,1053,2.7011,4.6691,0.98,1.9962,3.7455,0.9862,0.2372,0.9216,7.2379,39.138,95,4.0701,3.5761,1.178,0.6866,0.5725,0.6962
+180,PRIMARY,ridge,False,3727,1053,3.1356,5.1183,0.976,2.3172,4.099,0.9835,-0.2661,1.1335,8.4814,42.142,133,4.4631,4.1805,1.5491,0.6134,0.4851,0.6949
+180,PRIMARY,persistence,False,3727,1053,3.9238,5.8904,0.9682,3.5014,5.2017,0.9734,2.38,2.4,11.07,41.4,228,5.0492,5.8877,2.7765,0.4931,0.2286,0.0
+90,SECONDARY,hist_gradient_boosting,True,4847,756,1.5925,3.0625,0.9713,1.054,1.9585,0.9768,0.0394,0.5788,3.3836,37.8502,24,5.7181,2.251,0.8937,0.6861,0.494,0.6265
+90,SECONDARY,ridge,False,4847,756,1.7615,3.0457,0.9716,1.1764,2.0173,0.9753,-0.1771,0.6762,3.8724,32.6855,23,5.736,2.5302,1.004,0.6523,0.4842,0.5941
+90,SECONDARY,persistence,False,4847,756,2.2181,3.8157,0.9554,1.7662,2.8018,0.9524,1.5028,1.2,5.4,43.6,42,8.4756,3.35,1.4516,0.535,0.2521,0.0

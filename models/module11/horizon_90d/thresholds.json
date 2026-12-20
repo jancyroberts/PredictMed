@@ -1,0 +1,152 @@
+{
+  "logistic_regression": {
+    "calibration_method": "platt",
+    "default_0_50": {
+      "threshold": 0.5,
+      "precision": 0.653061,
+      "recall": 0.176796,
+      "f1": 0.278261,
+      "sensitivity": 0.176796,
+      "specificity": 0.99681,
+      "positive_predicted_rate": 0.008893,
+      "confusion_matrix": {
+        "tn": 5312,
+        "fp": 17,
+        "fn": 149,
+        "tp": 32
+      }
+    },
+    "max_f1": {
+      "threshold": 0.240411,
+      "precision": 0.479798,
+      "recall": 0.524862,
+      "f1": 0.501319,
+      "sensitivity": 0.524862,
+      "specificity": 0.980672,
+      "positive_predicted_rate": 0.035935,
+      "confusion_matrix": {
+        "tn": 5226,
+        "fp": 103,
+        "fn": 86,
+        "tp": 95
+      }
+    },
+    "high_sensitivity_screening": {
+      "threshold": 0.107274,
+      "precision": 0.282398,
+      "recall": 0.80663,
+      "f1": 0.418338,
+      "sensitivity": 0.80663,
+      "specificity": 0.930381,
+      "positive_predicted_rate": 0.093829,
+      "confusion_matrix": {
+        "tn": 4958,
+        "fp": 371,
+        "fn": 35,
+        "tp": 146
+      },
+      "target_recall": 0.8,
+      "target_achieved": true
+    }
+  },
+  "random_forest": {
+    "calibration_method": "isotonic",
+    "default_0_50": {
+      "threshold": 0.5,
+      "precision": 0.666667,
+      "recall": 0.309392,
+      "f1": 0.422642,
+      "sensitivity": 0.309392,
+      "specificity": 0.994746,
+      "positive_predicted_rate": 0.015245,
+      "confusion_matrix": {
+        "tn": 5301,
+        "fp": 28,
+        "fn": 125,
+        "tp": 56
+      }
+    },
+    "max_f1": {
+      "threshold": 0.328413,
+      "precision": 0.478814,
+      "recall": 0.624309,
+      "f1": 0.541966,
+      "sensitivity": 0.624309,
+      "specificity": 0.976919,
+      "positive_predicted_rate": 0.042831,
+      "confusion_matrix": {
+        "tn": 5206,
+        "fp": 123,
+        "fn": 68,
+        "tp": 113
+      }
+    },
+    "high_sensitivity_screening": {
+      "threshold": 0.113014,
+      "precision": 0.313525,
+      "recall": 0.845304,
+      "f1": 0.457399,
+      "sensitivity": 0.845304,
+      "specificity": 0.937136,
+      "positive_predicted_rate": 0.088566,
+      "confusion_matrix": {
+        "tn": 4994,
+        "fp": 335,
+        "fn": 28,
+        "tp": 153
+      },
+      "target_recall": 0.8,
+      "target_achieved": true
+    }
+  },
+  "xgboost": {
+    "calibration_method": "platt",
+    "default_0_50": {
+      "threshold": 0.5,
+      "precision": 0.659341,
+      "recall": 0.331492,
+      "f1": 0.441176,
+      "sensitivity": 0.331492,
+      "specificity": 0.994183,
+      "positive_predicted_rate": 0.016515,
+      "confusion_matrix": {
+        "tn": 5298,
+        "fp": 31,
+        "fn": 121,
+        "tp": 60
+      }
+    },
+    "max_f1": {
+      "threshold": 0.240188,
+      "precision": 0.480916,
+      "recall": 0.696133,
+      "f1": 0.568849,
+      "sensitivity": 0.696133,
+      "specificity": 0.974479,
+      "positive_predicted_rate": 0.04755,
+      "confusion_matrix": {
+        "tn": 5193,
+        "fp": 136,
+        "fn": 55,
+        "tp": 126
+      }
+    },
+    "high_sensitivity_screening": {
+      "threshold": 0.123298,
+      "precision": 0.338785,
+      "recall": 0.801105,
+      "f1": 0.47619,
+      "sensitivity": 0.801105,
+      "specificity": 0.946894,
+      "positive_predicted_rate": 0.077677,
+      "confusion_matrix": {
+        "tn": 5046,
+        "fp": 283,
+        "fn": 36,
+        "tp": 145
+      },
+      "target_recall": 0.8,
+      "target_achieved": true
+    }
+  }
+}

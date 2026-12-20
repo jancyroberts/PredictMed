@@ -3,16 +3,43 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ApiSettings(BaseSettings):
-    """Configuration for read-only Iceberg REST Catalog and MinIO access."""
+    """Configuration for read-only Iceberg REST Catalog, MinIO, and durable workflow state."""
 
     app_name: str = "PredictMed Clinical Timeline API"
     app_version: str = "0.1.0"
+
+    workflow_store_backend: Literal["json", "memory"] = Field(
+        default="json",
+        validation_alias=AliasChoices("PREDICTMED_WORKFLOW_STORE_BACKEND", "WORKFLOW_STORE_BACKEND"),
+    )
+    workflow_storage_dir: str = Field(
+        default="data/orchestration/workflows",
+        validation_alias=AliasChoices("PREDICTMED_WORKFLOW_STORAGE_DIR", "WORKFLOW_STORAGE_DIR"),
+    )
+    experiment_storage_dir: str = Field(
+        default="data/orchestration/experiments",
+        validation_alias=AliasChoices("PREDICTMED_EXPERIMENT_STORAGE_DIR", "EXPERIMENT_STORAGE_DIR"),
+    )
+    care_management_cache_dir: str = Field(
+        default="data/care_management",
+        validation_alias=AliasChoices("PREDICTMED_CARE_MANAGEMENT_CACHE_DIR", "CARE_MANAGEMENT_CACHE_DIR"),
+    )
+    care_management_cache_ttl_seconds: int = Field(
+        default=3600,
+        ge=0,
+        validation_alias=AliasChoices("PREDICTMED_CARE_MANAGEMENT_CACHE_TTL", "CARE_MANAGEMENT_CACHE_TTL"),
+    )
+    mlflow_tracking_uri: str = Field(
+        default="http://127.0.0.1:5000",
+        validation_alias=AliasChoices("PREDICTMED_MLFLOW_TRACKING_URI", "MLFLOW_TRACKING_URI"),
+    )
 
     iceberg_rest_uri: str = Field(
         default="http://localhost:8181",

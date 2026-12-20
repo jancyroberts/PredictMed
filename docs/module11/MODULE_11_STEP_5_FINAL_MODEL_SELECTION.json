@@ -1,0 +1,206 @@
+{
+  "dataset_version": "PredictMed_Expanded_Longitudinal_CKD_Dataset_v1.1",
+  "is_synthetic": true,
+  "clinical_validation_status": "NOT_CLINICALLY_VALIDATED",
+  "deployment_status": "NOT_DEPLOYED",
+  "source_artifacts": {
+    "step1_verification": "docs/MODULE_11_STEP_1_DATASET_VERIFICATION.json",
+    "step2_training": "docs/MODULE_11_STEP_2_TRAINING_METRICS.json",
+    "step3_calibration": "docs/MODULE_11_STEP_3_CALIBRATION_METRICS.json",
+    "step4_test_evaluation": "docs/MODULE_11_STEP_4_FINAL_TEST_METRICS.json",
+    "step4_comparison_csv": "docs/MODULE_11_STEP_4_MODEL_COMPARISON.csv"
+  },
+  "test_dataset_sha256": {
+    "90d": "30ed86a78a2703146caf112d281fe8e6321d6f71bef27b49096234e6c704fd2f",
+    "180d": "b7eea1ef34a6a181a08825208ff33ad625edbd38a95f97a78cf1e1dbf44b6ff4"
+  },
+  "recommendations": {
+    "90d": {
+      "recommended_model": "xgboost",
+      "calibration_method": "platt",
+      "calibrated_artifact": "models/module11/horizon_90d/calibrated_xgboost.joblib",
+      "runner_up_model": "random_forest",
+      "runner_up_calibration": "isotonic",
+      "locked_test_metrics": {
+        "pr_auc": 0.550309,
+        "roc_auc": 0.971025,
+        "brier_score": 0.017558,
+        "ece": 0.004322,
+        "max_f1_threshold": {
+          "threshold": 0.240188,
+          "precision": 0.480392,
+          "recall": 0.624204,
+          "f1": 0.542936,
+          "sensitivity": 0.624204,
+          "specificity": 0.980611,
+          "positive_predicted_rate": 0.036273,
+          "confusion_matrix": {
+            "tn": 5361,
+            "fp": 106,
+            "fn": 59,
+            "tp": 98
+          },
+          "accuracy": 0.970661,
+          "false_positive_rate": 0.019389,
+          "false_negative_rate": 0.375796
+        },
+        "screening_80_threshold": {
+          "threshold": 0.123298,
+          "precision": 0.355301,
+          "recall": 0.789809,
+          "f1": 0.490119,
+          "sensitivity": 0.789809,
+          "specificity": 0.958844,
+          "positive_predicted_rate": 0.062055,
+          "confusion_matrix": {
+            "tn": 5242,
+            "fp": 225,
+            "fn": 33,
+            "tp": 124
+          },
+          "accuracy": 0.954125,
+          "false_positive_rate": 0.041156,
+          "false_negative_rate": 0.210191
+        }
+      },
+      "selection_rationale": "XGBoost + Platt achieved the highest 90-day CV (0.5474), validation (0.5738), and locked-test PR-AUC (0.5503) and ROC-AUC (0.9710), alongside lowest test Brier Score (0.0176) and Platt probability preservation without isotonic step-tie ranking degradation. Random Forest + Isotonic achieved slightly lower test ECE (0.0033 vs 0.0043) and marginal +0.0026 F1/+0.0020 screening precision on test at its single cutoff, making RF a strong lightweight runner-up."
+    },
+    "180d": {
+      "recommended_model": "xgboost",
+      "calibration_method": "platt",
+      "calibrated_artifact": "models/module11/horizon_180d/calibrated_xgboost.joblib",
+      "runner_up_model": "random_forest",
+      "runner_up_calibration": "isotonic",
+      "locked_test_metrics": {
+        "pr_auc": 0.792988,
+        "roc_auc": 0.967626,
+        "brier_score": 0.04043,
+        "ece": 0.010308,
+        "max_f1_threshold": {
+          "threshold": 0.432791,
+          "precision": 0.699491,
+          "recall": 0.755963,
+          "f1": 0.726631,
+          "sensitivity": 0.755963,
+          "specificity": 0.961362,
+          "positive_predicted_rate": 0.114904,
+          "confusion_matrix": {
+            "tn": 4404,
+            "fp": 177,
+            "fn": 133,
+            "tp": 412
+          },
+          "accuracy": 0.939524,
+          "false_positive_rate": 0.038638,
+          "false_negative_rate": 0.244037
+        },
+        "screening_80_threshold": {
+          "threshold": 0.391906,
+          "precision": 0.684295,
+          "recall": 0.783486,
+          "f1": 0.730539,
+          "sensitivity": 0.783486,
+          "specificity": 0.956996,
+          "positive_predicted_rate": 0.121732,
+          "confusion_matrix": {
+            "tn": 4384,
+            "fp": 197,
+            "fn": 118,
+            "tp": 427
+          },
+          "accuracy": 0.938549,
+          "false_positive_rate": 0.043004,
+          "false_negative_rate": 0.216514
+        }
+      },
+      "selection_rationale": "XGBoost + Platt delivered the top 180-day validation (0.8163) and locked-test PR-AUC (0.7930), highest ROC-AUC (0.9676), lowest Brier Score (0.0404), and higher screening sensitivity (0.7835 vs 0.7780 for RF) while remaining well-calibrated (ECE 0.0103). Random Forest + Isotonic achieved lower ECE (0.0062) and slightly higher F1 (0.7352 vs 0.7266) at Max-F1, remaining the secondary baseline."
+    }
+  },
+  "feature_group_importance_pct": {
+    "90d": {
+      "logistic_regression": {
+        "eGFR & Creatinine": 59.76,
+        "eGFR Trends & Rates": 2.41,
+        "UACR & Proteinuria": 3.48,
+        "Obs Frequency & Missingness": 5.03,
+        "CKD Stage & AKI History": 17.36,
+        "Diabetes & Hypertension": 0.7,
+        "Medication Indicators": 8.25,
+        "Electrolytes & Chemistry": 0.18,
+        "Hemoglobin": 0.06,
+        "Demographics & Vitals": 2.77
+      },
+      "random_forest": {
+        "eGFR & Creatinine": 39.37,
+        "eGFR Trends & Rates": 26.52,
+        "UACR & Proteinuria": 2.87,
+        "Obs Frequency & Missingness": 21.01,
+        "CKD Stage & AKI History": 2.17,
+        "Diabetes & Hypertension": 1.88,
+        "Medication Indicators": 0.52,
+        "Electrolytes & Chemistry": 3.29,
+        "Hemoglobin": 0.72,
+        "Demographics & Vitals": 1.65
+      },
+      "xgboost": {
+        "eGFR & Creatinine": 38.16,
+        "eGFR Trends & Rates": 16.38,
+        "UACR & Proteinuria": 5.43,
+        "Obs Frequency & Missingness": 16.37,
+        "CKD Stage & AKI History": 7.54,
+        "Diabetes & Hypertension": 3.24,
+        "Medication Indicators": 5.21,
+        "Electrolytes & Chemistry": 3.83,
+        "Hemoglobin": 0.62,
+        "Demographics & Vitals": 3.22
+      }
+    },
+    "180d": {
+      "logistic_regression": {
+        "eGFR & Creatinine": 48.13,
+        "eGFR Trends & Rates": 6.04,
+        "UACR & Proteinuria": 3.74,
+        "Obs Frequency & Missingness": 4.61,
+        "CKD Stage & AKI History": 27.6,
+        "Diabetes & Hypertension": 1.82,
+        "Medication Indicators": 5.0,
+        "Electrolytes & Chemistry": 0.43,
+        "Hemoglobin": 0.07,
+        "Demographics & Vitals": 2.56
+      },
+      "random_forest": {
+        "eGFR & Creatinine": 31.84,
+        "eGFR Trends & Rates": 37.51,
+        "UACR & Proteinuria": 6.3,
+        "Obs Frequency & Missingness": 17.11,
+        "CKD Stage & AKI History": 1.06,
+        "Diabetes & Hypertension": 1.67,
+        "Medication Indicators": 0.31,
+        "Electrolytes & Chemistry": 2.32,
+        "Hemoglobin": 0.59,
+        "Demographics & Vitals": 1.3
+      },
+      "xgboost": {
+        "eGFR & Creatinine": 22.04,
+        "eGFR Trends & Rates": 23.13,
+        "UACR & Proteinuria": 7.62,
+        "Obs Frequency & Missingness": 23.38,
+        "CKD Stage & AKI History": 10.16,
+        "Diabetes & Hypertension": 2.39,
+        "Medication Indicators": 4.34,
+        "Electrolytes & Chemistry": 3.18,
+        "Hemoglobin": 0.49,
+        "Demographics & Vitals": 3.28
+      }
+    }
+  },
+  "charts": {
+    "horizon_90d_model_comparison": "docs/plots/module11/horizon_90d_model_comparison.svg",
+    "horizon_180d_model_comparison": "docs/plots/module11/horizon_180d_model_comparison.svg",
+    "validation_vs_test_performance": "docs/plots/module11/validation_vs_test_performance.svg",
+    "calibration_comparison": "docs/plots/module11/calibration_comparison.svg",
+    "threshold_performance_comparison": "docs/plots/module11/threshold_performance_comparison.svg",
+    "feature_importance_comparison": "docs/plots/module11/feature_importance_comparison.svg",
+    "subgroup_performance_comparison": "docs/plots/module11/subgroup_performance_comparison.svg"
+  }
+}

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="282" viewBox="0 0 880 282" style="font-family:Arial,sans-serif;background:#ffffff;">
+<text x="440.0" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">PredictMed 180-Day Validation Probability Distributions (Raw vs. Calibrated)</text>
+<text x="176.0" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Logistic Regression (isotonic)</text>
+<rect x="72" y="80" width="208" height="134" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="73.0" y="126.5" width="8.7" height="87.5" fill="#94a3b8" opacity="0.75"/>
+<rect x="81.6" y="92.2" width="8.7" height="121.8" fill="#2563eb" opacity="0.85"/>
+<rect x="93.8" y="198.9" width="8.7" height="15.1" fill="#94a3b8" opacity="0.75"/>
+<rect x="102.4" y="209.2" width="8.7" height="4.8" fill="#2563eb" opacity="0.85"/>
+<rect x="114.6" y="206.8" width="8.7" height="7.2" fill="#94a3b8" opacity="0.75"/>
+<rect x="123.2" y="210.3" width="8.7" height="3.7" fill="#2563eb" opacity="0.85"/>
+<rect x="135.4" y="208.5" width="8.7" height="5.5" fill="#94a3b8" opacity="0.75"/>
+<rect x="144.0" y="209.6" width="8.7" height="4.4" fill="#2563eb" opacity="0.85"/>
+<rect x="156.2" y="209.6" width="8.7" height="4.4" fill="#94a3b8" opacity="0.75"/>
+<rect x="164.8" y="210.2" width="8.7" height="3.8" fill="#2563eb" opacity="0.85"/>
+<rect x="177.0" y="209.1" width="8.7" height="4.9" fill="#94a3b8" opacity="0.75"/>
+<rect x="185.6" y="209.4" width="8.7" height="4.6" fill="#2563eb" opacity="0.85"/>
+<rect x="197.8" y="209.0" width="8.7" height="5.0" fill="#94a3b8" opacity="0.75"/>
+<rect x="206.4" y="211.0" width="8.7" height="3.0" fill="#2563eb" opacity="0.85"/>
+<rect x="218.6" y="207.9" width="8.7" height="6.1" fill="#94a3b8" opacity="0.75"/>
+<rect x="227.2" y="205.8" width="8.7" height="8.2" fill="#2563eb" opacity="0.85"/>
+<rect x="239.4" y="204.8" width="8.7" height="9.2" fill="#94a3b8" opacity="0.75"/>
+<rect x="248.0" y="212.1" width="8.7" height="1.9" fill="#2563eb" opacity="0.85"/>
+<rect x="260.2" y="202.7" width="8.7" height="11.3" fill="#94a3b8" opacity="0.75"/>
+<rect x="268.8" y="214.0" width="8.7" height="0.0" fill="#2563eb" opacity="0.85"/>
+<text x="72.0" y="228" text-anchor="middle" font-size="9" fill="#475569">0.0</text>
+<text x="176.0" y="228" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+<text x="280.0" y="228" text-anchor="middle" font-size="9" fill="#475569">1.0</text>
+<text x="67" y="88" text-anchor="end" font-size="9" fill="#475569">86%</text>
+<text x="67" y="214" text-anchor="end" font-size="9" fill="#475569">0%</text>
+<text x="176.0" y="243" text-anchor="middle" font-size="10" fill="#334155">Predicted Probability Bin</text>
+<text x="456.0" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Random Forest (isotonic)</text>
+<rect x="352" y="80" width="208" height="134" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="353.0" y="101.9" width="8.7" height="112.1" fill="#94a3b8" opacity="0.75"/>
+<rect x="361.6" y="92.2" width="8.7" height="121.8" fill="#2563eb" opacity="0.85"/>
+<rect x="373.8" y="206.0" width="8.7" height="8.0" fill="#94a3b8" opacity="0.75"/>
+<rect x="382.4" y="209.1" width="8.7" height="4.9" fill="#2563eb" opacity="0.85"/>
+<rect x="394.6" y="210.1" width="8.7" height="3.9" fill="#94a3b8" opacity="0.75"/>
+<rect x="403.2" y="210.7" width="8.7" height="3.3" fill="#2563eb" opacity="0.85"/>
+<rect x="415.4" y="210.1" width="8.7" height="3.9" fill="#94a3b8" opacity="0.75"/>
+<rect x="424.0" y="210.9" width="8.7" height="3.1" fill="#2563eb" opacity="0.85"/>
+<rect x="436.2" y="211.3" width="8.7" height="2.7" fill="#94a3b8" opacity="0.75"/>
+<rect x="444.8" y="211.4" width="8.7" height="2.6" fill="#2563eb" opacity="0.85"/>
+<rect x="457.0" y="211.1" width="8.7" height="2.9" fill="#94a3b8" opacity="0.75"/>
+<rect x="465.6" y="209.7" width="8.7" height="4.3" fill="#2563eb" opacity="0.85"/>
+<rect x="477.8" y="211.5" width="8.7" height="2.5" fill="#94a3b8" opacity="0.75"/>
+<rect x="486.4" y="212.5" width="8.7" height="1.5" fill="#2563eb" opacity="0.85"/>
+<rect x="498.6" y="210.4" width="8.7" height="3.6" fill="#94a3b8" opacity="0.75"/>
+<rect x="507.2" y="209.3" width="8.7" height="4.7" fill="#2563eb" opacity="0.85"/>
+<rect x="519.4" y="209.3" width="8.7" height="4.7" fill="#94a3b8" opacity="0.75"/>
+<rect x="528.0" y="209.6" width="8.7" height="4.4" fill="#2563eb" opacity="0.85"/>
+<rect x="540.2" y="203.7" width="8.7" height="10.3" fill="#94a3b8" opacity="0.75"/>
+<rect x="548.8" y="209.9" width="8.7" height="4.1" fill="#2563eb" opacity="0.85"/>
+<text x="352.0" y="228" text-anchor="middle" font-size="9" fill="#475569">0.0</text>
+<text x="456.0" y="228" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+<text x="560.0" y="228" text-anchor="middle" font-size="9" fill="#475569">1.0</text>
+<text x="347" y="88" text-anchor="end" font-size="9" fill="#475569">87%</text>
+<text x="347" y="214" text-anchor="end" font-size="9" fill="#475569">0%</text>
+<text x="456.0" y="243" text-anchor="middle" font-size="10" fill="#334155">Predicted Probability Bin</text>
+<text x="736.0" y="54" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Xgboost (platt)</text>
+<rect x="632" y="80" width="208" height="134" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect x="633.0" y="109.4" width="8.7" height="104.6" fill="#94a3b8" opacity="0.75"/>
+<rect x="641.6" y="92.2" width="8.7" height="121.8" fill="#2563eb" opacity="0.85"/>
+<rect x="653.8" y="203.0" width="8.7" height="11.0" fill="#94a3b8" opacity="0.75"/>
+<rect x="662.4" y="208.9" width="8.7" height="5.1" fill="#2563eb" opacity="0.85"/>
+<rect x="674.6" y="209.9" width="8.7" height="4.1" fill="#94a3b8" opacity="0.75"/>
+<rect x="683.2" y="211.0" width="8.7" height="3.0" fill="#2563eb" opacity="0.85"/>
+<rect x="695.4" y="211.4" width="8.7" height="2.6" fill="#94a3b8" opacity="0.75"/>
+<rect x="704.0" y="211.3" width="8.7" height="2.7" fill="#2563eb" opacity="0.85"/>
+<rect x="716.2" y="210.9" width="8.7" height="3.1" fill="#94a3b8" opacity="0.75"/>
+<rect x="724.8" y="211.5" width="8.7" height="2.5" fill="#2563eb" opacity="0.85"/>
+<rect x="737.0" y="211.6" width="8.7" height="2.4" fill="#94a3b8" opacity="0.75"/>
+<rect x="745.6" y="211.1" width="8.7" height="2.9" fill="#2563eb" opacity="0.85"/>
+<rect x="757.8" y="211.6" width="8.7" height="2.4" fill="#94a3b8" opacity="0.75"/>
+<rect x="766.4" y="210.3" width="8.7" height="3.7" fill="#2563eb" opacity="0.85"/>
+<rect x="778.6" y="210.8" width="8.7" height="3.2" fill="#94a3b8" opacity="0.75"/>
+<rect x="787.2" y="209.6" width="8.7" height="4.4" fill="#2563eb" opacity="0.85"/>
+<rect x="799.4" y="207.5" width="8.7" height="6.5" fill="#94a3b8" opacity="0.75"/>
+<rect x="808.0" y="207.2" width="8.7" height="6.8" fill="#2563eb" opacity="0.85"/>
+<rect x="820.2" y="199.7" width="8.7" height="14.3" fill="#94a3b8" opacity="0.75"/>
+<rect x="828.8" y="212.5" width="8.7" height="1.5" fill="#2563eb" opacity="0.85"/>
+<text x="632.0" y="228" text-anchor="middle" font-size="9" fill="#475569">0.0</text>
+<text x="736.0" y="228" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+<text x="840.0" y="228" text-anchor="middle" font-size="9" fill="#475569">1.0</text>
+<text x="627" y="88" text-anchor="end" font-size="9" fill="#475569">87%</text>
+<text x="627" y="214" text-anchor="end" font-size="9" fill="#475569">0%</text>
+<text x="736.0" y="243" text-anchor="middle" font-size="10" fill="#334155">Predicted Probability Bin</text>
+<rect x="320.0" y="260" width="12" height="10" fill="#94a3b8" opacity="0.75"/>
+<text x="336.0" y="270" font-size="11" fill="#1e293b">Raw</text>
+<rect x="450.0" y="260" width="12" height="10" fill="#2563eb" opacity="0.85"/>
+<text x="466.0" y="270" font-size="11" fill="#1e293b">Selected Calibrated</text>
+</svg>

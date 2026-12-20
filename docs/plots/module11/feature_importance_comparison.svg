@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="410" viewBox="0 0 760 410" style="font-family:Arial,sans-serif;background:#ffffff;">
+<text x="380.0" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Predictor Domain Share (%) Across Models & Horizons (Read-Only From Frozen Weights)</text>
+<rect x="205" y="52" width="510" height="295" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="205.0" y1="52" x2="205.0" y2="347" stroke="#e2e8f0"/>
+<text x="205.0" y="362" text-anchor="middle" font-size="9.5" fill="#475569">0%</text>
+<line x1="332.5" y1="52" x2="332.5" y2="347" stroke="#e2e8f0"/>
+<text x="332.5" y="362" text-anchor="middle" font-size="9.5" fill="#475569">15%</text>
+<line x1="460.0" y1="52" x2="460.0" y2="347" stroke="#e2e8f0"/>
+<text x="460.0" y="362" text-anchor="middle" font-size="9.5" fill="#475569">30%</text>
+<line x1="587.5" y1="52" x2="587.5" y2="347" stroke="#e2e8f0"/>
+<text x="587.5" y="362" text-anchor="middle" font-size="9.5" fill="#475569">45%</text>
+<line x1="715.0" y1="52" x2="715.0" y2="347" stroke="#e2e8f0"/>
+<text x="715.0" y="362" text-anchor="middle" font-size="9.5" fill="#475569">60%</text>
+<text x="197" y="70.0" text-anchor="end" font-size="10" fill="#1e293b">eGFR & Creatinine</text>
+<rect x="205" y="56.0" width="324.4" height="4.4" fill="#2563eb"/>
+<rect x="205" y="61.2" width="334.6" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="66.4" width="187.3" height="4.4" fill="#16a34a"/>
+<rect x="205" y="71.6" width="270.6" height="4.4" fill="#86efac"/>
+<text x="197" y="99.5" text-anchor="end" font-size="10" fill="#1e293b">eGFR Trends & Rates</text>
+<rect x="205" y="85.5" width="139.2" height="4.4" fill="#2563eb"/>
+<rect x="205" y="90.7" width="225.4" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="95.9" width="196.6" height="4.4" fill="#16a34a"/>
+<rect x="205" y="101.1" width="318.8" height="4.4" fill="#86efac"/>
+<text x="197" y="129.0" text-anchor="end" font-size="10" fill="#1e293b">UACR & Proteinuria</text>
+<rect x="205" y="115.0" width="46.2" height="4.4" fill="#2563eb"/>
+<rect x="205" y="120.2" width="24.4" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="125.4" width="64.8" height="4.4" fill="#16a34a"/>
+<rect x="205" y="130.6" width="53.5" height="4.4" fill="#86efac"/>
+<text x="197" y="158.5" text-anchor="end" font-size="10" fill="#1e293b">Obs Frequency & Missingness</text>
+<rect x="205" y="144.5" width="139.1" height="4.4" fill="#2563eb"/>
+<rect x="205" y="149.7" width="178.6" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="154.9" width="198.7" height="4.4" fill="#16a34a"/>
+<rect x="205" y="160.1" width="145.4" height="4.4" fill="#86efac"/>
+<text x="197" y="188.0" text-anchor="end" font-size="10" fill="#1e293b">CKD Stage & AKI History</text>
+<rect x="205" y="174.0" width="64.1" height="4.4" fill="#2563eb"/>
+<rect x="205" y="179.2" width="18.4" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="184.4" width="86.4" height="4.4" fill="#16a34a"/>
+<rect x="205" y="189.6" width="9.0" height="4.4" fill="#86efac"/>
+<text x="197" y="217.5" text-anchor="end" font-size="10" fill="#1e293b">Diabetes & Hypertension</text>
+<rect x="205" y="203.5" width="27.5" height="4.4" fill="#2563eb"/>
+<rect x="205" y="208.7" width="16.0" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="213.9" width="20.3" height="4.4" fill="#16a34a"/>
+<rect x="205" y="219.1" width="14.2" height="4.4" fill="#86efac"/>
+<text x="197" y="247.0" text-anchor="end" font-size="10" fill="#1e293b">Medication Indicators</text>
+<rect x="205" y="233.0" width="44.3" height="4.4" fill="#2563eb"/>
+<rect x="205" y="238.2" width="4.4" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="243.4" width="36.9" height="4.4" fill="#16a34a"/>
+<rect x="205" y="248.6" width="2.6" height="4.4" fill="#86efac"/>
+<text x="197" y="276.5" text-anchor="end" font-size="10" fill="#1e293b">Electrolytes & Chemistry</text>
+<rect x="205" y="262.5" width="32.6" height="4.4" fill="#2563eb"/>
+<rect x="205" y="267.7" width="28.0" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="272.9" width="27.0" height="4.4" fill="#16a34a"/>
+<rect x="205" y="278.1" width="19.7" height="4.4" fill="#86efac"/>
+<text x="197" y="306.0" text-anchor="end" font-size="10" fill="#1e293b">Hemoglobin</text>
+<rect x="205" y="292.0" width="5.3" height="4.4" fill="#2563eb"/>
+<rect x="205" y="297.2" width="6.1" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="302.4" width="4.2" height="4.4" fill="#16a34a"/>
+<rect x="205" y="307.6" width="5.0" height="4.4" fill="#86efac"/>
+<text x="197" y="335.5" text-anchor="end" font-size="10" fill="#1e293b">Demographics & Vitals</text>
+<rect x="205" y="321.5" width="27.4" height="4.4" fill="#2563eb"/>
+<rect x="205" y="326.7" width="14.0" height="4.4" fill="#60a5fa"/>
+<rect x="205" y="331.9" width="27.9" height="4.4" fill="#16a34a"/>
+<rect x="205" y="337.1" width="11.1" height="4.4" fill="#86efac"/>
+<rect x="185" y="386" width="11" height="10" fill="#2563eb"/>
+<text x="200" y="396" font-size="10.5" fill="#1e293b">90d XGB</text>
+<rect x="315" y="386" width="11" height="10" fill="#60a5fa"/>
+<text x="330" y="396" font-size="10.5" fill="#1e293b">90d RF</text>
+<rect x="445" y="386" width="11" height="10" fill="#16a34a"/>
+<text x="460" y="396" font-size="10.5" fill="#1e293b">180d XGB</text>
+<rect x="575" y="386" width="11" height="10" fill="#86efac"/>
+<text x="590" y="396" font-size="10.5" fill="#1e293b">180d RF</text>
+</svg>

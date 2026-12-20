@@ -10,6 +10,7 @@ from fastapi import Request
 from predictmed.api.errors import InvalidQueryParameterError, PatientNotFoundError
 from predictmed.api.repository import PatientLakehouseRepository
 from predictmed.api.schemas import PaginationMeta
+from predictmed.care_management.operational_data import OperationalV11PatientDataStore
 
 T = TypeVar("T")
 
@@ -17,6 +18,11 @@ T = TypeVar("T")
 def get_repository(request: Request) -> PatientLakehouseRepository:
     """Retrieve the configured read-only lakehouse repository from app state."""
     return request.app.state.repository
+
+
+def get_operational_store(request: Request) -> OperationalV11PatientDataStore | None:
+    """Retrieve the 100-member Dataset v1.1 operational store from app state."""
+    return getattr(request.app.state, "operational_patient_store", None)
 
 
 def require_existing_patient(
@@ -33,10 +39,34 @@ def require_existing_patient(
     return patient_row
 
 
-def normalize_naive_utc(value: datetime | None) -> datetime | None:
-    """Convert timezone-aware datetimes to naive UTC for timestamp_ntz comparisons."""
+def resolve_patient_source(
+    repo: PatientLakehouseRepository,
+    op_store: OperationalV11PatientDataStore | None,
+    patient_id: str,
+) -> tuple[dict[str, object], PatientLakehouseRepository | OperationalV11PatientDataStore]:
+    """Resolve canonical operational cohort members (PAT...) or legacy HP patients safely."""
+    normalized_id = patient_id.strip()
+    if not normalized_id:
+        raise PatientNotFoundError(patient_id)
+    if op_store is not None and op_store.is_operational_patient(normalized_id):
+        op_row = op_store.get_patient(normalized_id)
+        if op_row is not None:
+            return op_row, op_store
+    patient_row = repo.get_patient(normalized_id)
+    if patient_row is None:
+        raise PatientNotFoundError(normalized_id)
+    return patient_row, repo
+
+
+def normalize_naive_utc(value: datetime | str | None) -> datetime | None:
+    """Convert datetime or ISO-8601 string timestamps to naive UTC for comparisons."""
     if value is None:
         return None
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped:
+            return None
+        value = datetime.fromisoformat(stripped.replace(" ", "T").replace("Z", "+00:00"))
     if value.tzinfo is not None:
         return value.astimezone(timezone.utc).replace(tzinfo=None)
     return value
@@ -63,8 +93,6 @@ def matches_date_window(
 ) -> bool:
     """Check whether a row timestamp falls within optional date bounds."""
     if event_dt is None:
-        if from_dt is not None or to_dt is not None:
-            return False
         return include_undated
 
     norm_event = normalize_naive_utc(event_dt)

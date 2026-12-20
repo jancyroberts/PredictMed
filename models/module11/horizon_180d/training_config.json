@@ -1,0 +1,16 @@
+{
+  "horizon_days": 180,
+  "random_seed": 42,
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5, group=patient_id)",
+  "primary_selection_metric": "validation.pr_auc",
+  "train_examples": 24785,
+  "train_patients": 6756,
+  "train_positives": 3273,
+  "train_negatives": 21512,
+  "validation_examples": 5062,
+  "validation_patients": 1439,
+  "validation_positives": 643,
+  "feature_count": 55,
+  "selected_model": "xgboost",
+  "test_parquet_sha256_locked": "b7eea1ef34a6a181a08825208ff33ad625edbd38a95f97a78cf1e1dbf44b6ff4"
+}

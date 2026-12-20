@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { AppRoutes } from '../App'
 import { CohortProvider } from '../hooks/useCohort'
+import * as careManagementService from '../services/careManagementService'
 import * as patientService from '../services/patientService'
 
 vi.mock('../services/patientService', () => ({
@@ -13,6 +14,32 @@ vi.mock('../services/patientService', () => ({
   fetchClinicalTimeline: vi.fn(),
   fetchKidneyObservations: vi.fn(),
   fetchInsurance: vi.fn(),
+}))
+
+vi.mock('../services/operationalCohortService', () => ({
+  fetchOperationalCohortPatients: vi.fn(async () => ({
+    total: 0,
+    pagination: { total: 0, limit: 100, offset: 0, returned: 0 },
+    patients: [],
+  })),
+}))
+
+vi.mock('../services/careManagementService', () => ({
+  fetchCareManagementSummary: vi.fn(),
+  fetchCareManagementMembers: vi.fn(),
+  fetchAssignments: vi.fn(),
+  fetchFollowUps: vi.fn(),
+  fetchMemberReview: vi.fn(),
+  fetchMemberReviewHistory: vi.fn(),
+  fetchMemberExplainability: vi.fn(),
+  assignMemberCareManager: vi.fn(),
+  startMemberReview: vi.fn(),
+  saveMemberReviewNotes: vi.fn(),
+  completeMemberReview: vi.fn(),
+  reopenMemberReview: vi.fn(),
+  createFollowUp: vi.fn(),
+  completeFollowUp: vi.fn(),
+  cancelFollowUp: vi.fn(),
 }))
 
 const MOCK_PATIENTS = [
@@ -208,28 +235,78 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('PredictMed Frontend Stage 1', () => {
-  it('renders PREDICTMED branding and all 8 sidebar navigation items', async () => {
+  it('renders PredictMed branding and all Module 18.7 sidebar navigation items', async () => {
     seedDefaultMocks()
+    vi.mocked(careManagementService.fetchCareManagementSummary).mockResolvedValue({
+      schema_version: '1.1.0',
+      total_non_test_cohort_members: 100,
+      total_eligible_members_assessed: 100,
+      ineligible_or_unavailable_count: 0,
+      high_risk_count: 19,
+      medium_risk_count: 1,
+      low_risk_count: 80,
+      review_tracking_initialized: true,
+      review_tracking_status: 'INITIALIZED',
+      members_requiring_review_count: 100,
+      members_under_review_count: 0,
+      completed_reviews_count: 0,
+      review_status_note: '100-member scope',
+      priority_rule_description: 'HIGH -> MEDIUM -> LOW',
+      model_version: 'module11-v1.1.0',
+      calibration_method: 'platt',
+      dataset_version: 'v1.1',
+      operating_mode: 'screening',
+      thresholds: { screening: 0.1233 },
+      freshness: {
+        cache_hit: true,
+        assessment_source: 'cache',
+        generated_at_utc: '2026-12-19T00:00:00Z',
+        cache_age_seconds: 5,
+        ttl_seconds: 3600,
+        stale: false,
+        storage_backend: 'json_disk_plus_memory',
+        cache_path: null,
+      },
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
+      deployment_status: 'NOT_APPROVED_FOR_CLINICAL_USE',
+      disclaimer: 'Synthetic only',
+    })
     renderRoute('/')
 
-    expect(screen.getByText('PREDICTMED')).toBeInTheDocument()
-    expect(screen.getByText('Agentic AI for CKD Deterioration Detection')).toBeInTheDocument()
+    expect(screen.getByText('PredictMed')).toBeInTheDocument()
+    expect(screen.getByText('CKD Decision Support')).toBeInTheDocument()
 
     for (const label of [
       'Overview',
-      'Patient Directory',
-      'Patient Timeline',
-      'Kidney Monitoring',
-      'Clinical Alerts',
+      'Patients',
+      'Kidney Health',
+      'Timeline',
       'Insurance',
-      'Care Manager Reviews',
-      'Settings',
+      'CKD Risk & Insights',
+      'Alerts',
     ]) {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument()
     }
+    expect(screen.queryByRole('link', { name: 'Risk Assessment' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'AI Insights' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Agent Activity' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'About PredictMed' })).not.toBeInTheDocument()
 
     await waitFor(() => {
-      expect(screen.getByText('Kumar Balaji')).toBeInTheDocument()
+      expect(screen.getByText('Member Health Overview')).toBeInTheDocument()
+      expect(screen.getByText('Total Monitored CKD Members')).toBeInTheDocument()
+    })
+  })
+
+  it('renders new Module 18.2 bridge routes without 404', async () => {
+    seedDefaultMocks()
+    renderRoute('/about')
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Validation & Non-Clinical Boundary'),
+      ).toBeInTheDocument()
     })
   })
 
@@ -257,18 +334,161 @@ describe('PredictMed Frontend Stage 1', () => {
     expect(screen.getAllByText('NA').length).toBeGreaterThan(0)
   })
 
-  it('keeps Clinical Alerts and Care Manager Reviews free of fake risk scores or assignments', async () => {
+  it('keeps redesigned Alerts free of legacy notices and Care Manager Reviews free of fake risk scores or assignments', async () => {
     seedDefaultMocks()
-    renderRoute('/alerts')
 
-    await waitFor(() => {
-      expect(screen.getByText('Future AI Functionality • Not Yet Implemented')).toBeInTheDocument()
+    vi.mocked(careManagementService.fetchCareManagementSummary).mockResolvedValue({
+      schema_version: '1.0.0',
+      total_non_test_cohort_members: 100,
+      total_eligible_members_assessed: 100,
+      ineligible_or_unavailable_count: 0,
+      high_risk_count: 0,
+      medium_risk_count: 0,
+      low_risk_count: 100,
+      review_tracking_initialized: true,
+      review_tracking_status: 'INITIALIZED',
+      members_requiring_review_count: 100,
+      members_under_review_count: 0,
+      completed_reviews_count: 0,
+      review_status_note: '100-member operational cohort',
+      priority_rule_description: '180d probability',
+      model_version: 'module11-v1.1.0',
+      calibration_method: 'platt',
+      dataset_version: 'v1.1',
+      operating_mode: 'screening',
+      thresholds: { screening: 0.1233 },
+      freshness: {
+        cache_hit: true,
+        assessment_source: 'cache',
+        generated_at_utc: '2026-12-19T00:00:00Z',
+        cache_age_seconds: 5,
+        ttl_seconds: 3600,
+        stale: false,
+        storage_backend: 'json_file',
+        cache_path: null,
+      },
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
+      deployment_status: 'NOT_APPROVED_FOR_CLINICAL_USE',
+      disclaimer: 'Synthetic only',
     })
-    expect(screen.getByText('0 (Disabled in Stage 1)')).toBeInTheDocument()
+    vi.mocked(careManagementService.fetchCareManagementMembers).mockResolvedValue({
+      schema_version: '1.0.0',
+      total: 1,
+      limit: 100,
+      offset: 0,
+      returned: 1,
+      applied_filters: {},
+      priority_rule_description: '180d probability',
+      members: [
+        {
+          member_ref: 'PAT000010',
+          patient_id: 'PAT000010',
+          patient_name: null,
+          split: 'validation',
+          index_datetime: '2024-05-01T09:00:00',
+          prediction_available: true,
+          ineligibility_reasons: [],
+          queue_priority_rank: 1,
+          risk_category: 'LOW',
+          horizon_90d_probability: 0.05,
+          horizon_90d_risk_category: 'LOW',
+          horizon_90d_operational_tier: 'BASELINE_ROUTINE_MONITORING',
+          horizon_180d_probability: 0.08,
+          horizon_180d_risk_category: 'LOW',
+          horizon_180d_operational_tier: 'BASELINE_ROUTINE_MONITORING',
+          confirmed_ckd_stage: 'G3a',
+          latest_egfr: 41.2,
+          latest_egfr_category: 'G3b',
+          latest_uacr: 112.5,
+          latest_uacr_category: 'A2',
+          review_status: 'PENDING_REVIEW',
+          review_status_note: 'Awaiting initial review',
+          care_manager_prompt: 'Standard monitoring',
+          prediction_timestamp: '2026-12-19T00:00:00Z',
+          unavailable_fields: [],
+        },
+      ],
+      freshness: {
+        cache_hit: true,
+        assessment_source: 'cache',
+        generated_at_utc: '2026-12-19T00:00:00Z',
+        cache_age_seconds: 5,
+        ttl_seconds: 3600,
+        stale: false,
+        storage_backend: 'json_file',
+        cache_path: null,
+      },
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
+      deployment_status: 'NOT_APPROVED_FOR_CLINICAL_USE',
+      disclaimer: 'Synthetic only',
+    })
+    vi.mocked(careManagementService.fetchAssignments).mockResolvedValue({
+      schema_version: '1.0.0',
+      total: 0,
+      assignments: [],
+      persistence_limitation: 'JSON local store',
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      disclaimer: 'Synthetic only',
+    })
+    vi.mocked(careManagementService.fetchFollowUps).mockResolvedValue({
+      schema_version: '1.0.0',
+      total: 0,
+      limit: 200,
+      offset: 0,
+      returned: 0,
+      follow_ups: [],
+      persistence_limitation: 'JSON local store',
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      disclaimer: 'Synthetic only',
+    })
+    vi.mocked(careManagementService.fetchMemberReview).mockResolvedValue({
+      schema_version: '1.0.0',
+      review: {
+        member_ref: 'PAT000010',
+        review_status: 'PENDING_REVIEW',
+        review_notes: null,
+        follow_up_recommendation: null,
+        started_by: null,
+        started_at_utc: null,
+        completed_by: null,
+        completed_at_utc: null,
+        reopened_count: 0,
+        updated_at_utc: '2026-12-19T00:00:00Z',
+        last_actor: null,
+        history: [],
+      },
+      persistence_limitation: 'JSON local store',
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      disclaimer: 'Synthetic only',
+    })
+    vi.mocked(careManagementService.fetchMemberReviewHistory).mockResolvedValue({
+      schema_version: '1.0.0',
+      member_ref: 'PAT000010',
+      current_status: 'PENDING_REVIEW',
+      event_count: 0,
+      history: [],
+      persistence_limitation: 'JSON local store',
+      status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
+      disclaimer: 'Synthetic only',
+    })
+    vi.mocked(careManagementService.fetchMemberExplainability).mockRejectedValue(
+      new Error('Not requested'),
+    )
+
+    renderRoute('/alerts')
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'CKD Risk Alerts' })).toBeInTheDocument()
+      expect(screen.getByText('Member Risk Overview')).toBeInTheDocument()
+    })
+    expect(screen.queryByText('Data Quality Notices')).not.toBeInTheDocument()
+    expect(screen.queryByText('Planned Capabilities')).not.toBeInTheDocument()
 
     renderRoute('/reviews')
     await waitFor(() => {
-      expect(screen.getByText('No Review History Available')).toBeInTheDocument()
+      expect(screen.getByText('No review history recorded yet')).toBeInTheDocument()
+      expect(screen.getByText('Assigned CM: Unassigned')).toBeInTheDocument()
     })
   })
 })

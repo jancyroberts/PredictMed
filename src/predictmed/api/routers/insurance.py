@@ -7,10 +7,11 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, Query
 
 from predictmed.api.dependencies import (
+    get_operational_store,
     get_repository,
     matches_date_window,
     paginate_items,
-    require_existing_patient,
+    resolve_patient_source,
     validate_date_range,
 )
 from predictmed.api.repository import PatientLakehouseRepository
@@ -19,6 +20,7 @@ from predictmed.api.schemas import (
     InsuranceEventItem,
     InsuranceResponse,
 )
+from predictmed.care_management.operational_data import OperationalV11PatientDataStore
 
 router = APIRouter(prefix="/patients", tags=["Insurance"])
 
@@ -44,13 +46,14 @@ def get_patient_insurance(
     limit: int = Query(default=200, ge=1, le=1000),
     offset: int = Query(default=0, ge=0),
     repo: PatientLakehouseRepository = Depends(get_repository),
+    op_store: OperationalV11PatientDataStore | None = Depends(get_operational_store),
 ) -> InsuranceResponse:
     """Return insurance records decoupled from clinical encounters (empty list if unlinked)."""
-    patient_row = require_existing_patient(repo, patient_id)
+    patient_row, source = resolve_patient_source(repo, op_store, patient_id)
     verified_pid = str(patient_row["patient_id"])
     norm_from, norm_to = validate_date_range(from_date, to_date)
 
-    rows = repo.get_insurance_events(verified_pid)
+    rows = source.get_insurance_events(verified_pid)
 
     filtered = [
         row

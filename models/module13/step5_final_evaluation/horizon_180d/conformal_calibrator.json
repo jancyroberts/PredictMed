@@ -1,0 +1,371 @@
+{
+  "horizon_days": 180,
+  "calibration_source": "training_only_5fold_groupkfold_oof_residuals",
+  "oof_examples": 17465,
+  "oof_patients": 4910,
+  "oof_residuals_sha256": "399889f515da1929b4834489cf741ebf8c94270e070fb3554acdf21ff17a80f0",
+  "primary_strategy": {
+    "horizon_days": 180,
+    "strategy": "mondrian_patient_weighted_marginal",
+    "nominal_levels": [
+      80,
+      90,
+      95
+    ],
+    "clip_bounds": [
+      1.0,
+      150.0
+    ],
+    "half_widths_by_band": {
+      "G1-G2 (>=60)": {
+        "80%": 6.0556,
+        "90%": 8.6154,
+        "95%": 11.6666
+      },
+      "G3a-G3b (30-59)": {
+        "80%": 5.2946,
+        "90%": 9.0364,
+        "95%": 13.0909
+      },
+      "G4-G5 (<30)": {
+        "80%": 1.6463,
+        "90%": 2.6774,
+        "95%": 4.0902
+      }
+    },
+    "global_half_widths": {
+      "80%": 4.2393,
+      "90%": 6.627,
+      "95%": 9.3978
+    },
+    "calibration_counts_by_band": {
+      "G1-G2 (>=60)": {
+        "examples": 4516,
+        "patients": 2026
+      },
+      "G3a-G3b (30-59)": {
+        "examples": 2385,
+        "patients": 1531
+      },
+      "G4-G5 (<30)": {
+        "examples": 10564,
+        "patients": 2262
+      }
+    }
+  },
+  "simultaneous_strategy": {
+    "horizon_days": 180,
+    "strategy": "mondrian_patient_max_simultaneous",
+    "nominal_levels": [
+      80,
+      90,
+      95
+    ],
+    "clip_bounds": [
+      1.0,
+      150.0
+    ],
+    "half_widths_by_band": {
+      "G1-G2 (>=60)": {
+        "80%": 7.9975,
+        "90%": 10.8337,
+        "95%": 14.5649
+      },
+      "G3a-G3b (30-59)": {
+        "80%": 6.5718,
+        "90%": 10.9323,
+        "95%": 14.4046
+      },
+      "G4-G5 (<30)": {
+        "80%": 2.6774,
+        "90%": 4.0955,
+        "95%": 5.4373
+      }
+    },
+    "global_half_widths": {
+      "80%": 6.3167,
+      "90%": 9.1371,
+      "95%": 12.9108
+    },
+    "calibration_counts_by_band": {
+      "G1-G2 (>=60)": {
+        "examples": 4516,
+        "patients": 2026
+      },
+      "G3a-G3b (30-59)": {
+        "examples": 2385,
+        "patients": 1531
+      },
+      "G4-G5 (<30)": {
+        "examples": 10564,
+        "patients": 2262
+      }
+    }
+  },
+  "validation_benchmark_primary": {
+    "80%": {
+      "nominal_coverage": 0.8,
+      "examples": 3610,
+      "patients": 1051,
+      "empirical_coverage_visit_weighted": 0.8537,
+      "empirical_coverage_patient_balanced": 0.8072,
+      "empirical_coverage_patient_simultaneous": 0.6384,
+      "outside_interval_count": 528,
+      "mean_interval_width": 6.765,
+      "median_interval_width": 3.2926,
+      "patient_balanced_mean_interval_width": 8.3292,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 997,
+          "patients": 435,
+          "coverage_visit_weighted": 0.8315,
+          "coverage_patient_balanced": 0.805,
+          "coverage_patient_simultaneous": 0.6782,
+          "outside_count": 168,
+          "mean_width": 12.1112,
+          "median_width": 12.1112
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 513,
+          "patients": 334,
+          "coverage_visit_weighted": 0.8304,
+          "coverage_patient_balanced": 0.8066,
+          "coverage_patient_simultaneous": 0.7635,
+          "outside_count": 87,
+          "mean_width": 10.5892,
+          "median_width": 10.5892
+        },
+        "G4-G5 (<30)": {
+          "examples": 2100,
+          "patients": 474,
+          "coverage_visit_weighted": 0.87,
+          "coverage_patient_balanced": 0.7861,
+          "coverage_patient_simultaneous": 0.6055,
+          "outside_count": 273,
+          "mean_width": 3.2926,
+          "median_width": 3.2926
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 413,
+          "patients": 189,
+          "coverage_patient_balanced": 0.797,
+          "outside_count": 67,
+          "mean_width": 12.1112
+        },
+        "G2": {
+          "examples": 584,
+          "patients": 288,
+          "coverage_patient_balanced": 0.7923,
+          "outside_count": 101,
+          "mean_width": 12.1112
+        },
+        "G3a": {
+          "examples": 139,
+          "patients": 116,
+          "coverage_patient_balanced": 0.8053,
+          "outside_count": 26,
+          "mean_width": 10.5892
+        },
+        "G3b": {
+          "examples": 374,
+          "patients": 259,
+          "coverage_patient_balanced": 0.8089,
+          "outside_count": 61,
+          "mean_width": 10.5892
+        },
+        "G4": {
+          "examples": 857,
+          "patients": 385,
+          "coverage_patient_balanced": 0.7038,
+          "outside_count": 236,
+          "mean_width": 3.2926
+        },
+        "G5": {
+          "examples": 1243,
+          "patients": 293,
+          "coverage_patient_balanced": 0.9445,
+          "outside_count": 37,
+          "mean_width": 3.2926
+        }
+      }
+    },
+    "90%": {
+      "nominal_coverage": 0.9,
+      "examples": 3610,
+      "patients": 1051,
+      "empirical_coverage_visit_weighted": 0.9352,
+      "empirical_coverage_patient_balanced": 0.9121,
+      "empirical_coverage_patient_simultaneous": 0.8192,
+      "outside_interval_count": 234,
+      "mean_interval_width": 10.442,
+      "median_interval_width": 5.3548,
+      "patient_balanced_mean_interval_width": 12.747,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 997,
+          "patients": 435,
+          "coverage_visit_weighted": 0.9238,
+          "coverage_patient_balanced": 0.9105,
+          "coverage_patient_simultaneous": 0.8368,
+          "outside_count": 76,
+          "mean_width": 17.2308,
+          "median_width": 17.2308
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 513,
+          "patients": 334,
+          "coverage_visit_weighted": 0.922,
+          "coverage_patient_balanced": 0.9122,
+          "coverage_patient_simultaneous": 0.8922,
+          "outside_count": 40,
+          "mean_width": 18.0728,
+          "median_width": 18.0728
+        },
+        "G4-G5 (<30)": {
+          "examples": 2100,
+          "patients": 474,
+          "coverage_visit_weighted": 0.9438,
+          "coverage_patient_balanced": 0.8952,
+          "coverage_patient_simultaneous": 0.8059,
+          "outside_count": 118,
+          "mean_width": 5.3548,
+          "median_width": 5.3548
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 413,
+          "patients": 189,
+          "coverage_patient_balanced": 0.9094,
+          "outside_count": 29,
+          "mean_width": 17.2308
+        },
+        "G2": {
+          "examples": 584,
+          "patients": 288,
+          "coverage_patient_balanced": 0.8987,
+          "outside_count": 47,
+          "mean_width": 17.2308
+        },
+        "G3a": {
+          "examples": 139,
+          "patients": 116,
+          "coverage_patient_balanced": 0.931,
+          "outside_count": 9,
+          "mean_width": 18.0728
+        },
+        "G3b": {
+          "examples": 374,
+          "patients": 259,
+          "coverage_patient_balanced": 0.9028,
+          "outside_count": 31,
+          "mean_width": 18.0728
+        },
+        "G4": {
+          "examples": 857,
+          "patients": 385,
+          "coverage_patient_balanced": 0.8597,
+          "outside_count": 107,
+          "mean_width": 5.3548
+        },
+        "G5": {
+          "examples": 1243,
+          "patients": 293,
+          "coverage_patient_balanced": 0.9853,
+          "outside_count": 11,
+          "mean_width": 5.3548
+        }
+      }
+    },
+    "95%": {
+      "nominal_coverage": 0.95,
+      "examples": 3610,
+      "patients": 1051,
+      "empirical_coverage_visit_weighted": 0.9712,
+      "empirical_coverage_patient_balanced": 0.9579,
+      "empirical_coverage_patient_simultaneous": 0.9134,
+      "outside_interval_count": 104,
+      "mean_interval_width": 14.9234,
+      "median_interval_width": 8.1804,
+      "patient_balanced_mean_interval_width": 17.9862,
+      "by_stage_band": {
+        "G1-G2 (>=60)": {
+          "examples": 997,
+          "patients": 435,
+          "coverage_visit_weighted": 0.9629,
+          "coverage_patient_balanced": 0.9504,
+          "coverage_patient_simultaneous": 0.9149,
+          "outside_count": 37,
+          "mean_width": 23.3332,
+          "median_width": 23.3332
+        },
+        "G3a-G3b (30-59)": {
+          "examples": 513,
+          "patients": 334,
+          "coverage_visit_weighted": 0.9552,
+          "coverage_patient_balanced": 0.9536,
+          "coverage_patient_simultaneous": 0.9401,
+          "outside_count": 23,
+          "mean_width": 26.1818,
+          "median_width": 26.1818
+        },
+        "G4-G5 (<30)": {
+          "examples": 2100,
+          "patients": 474,
+          "coverage_visit_weighted": 0.979,
+          "coverage_patient_balanced": 0.9555,
+          "coverage_patient_simultaneous": 0.9198,
+          "outside_count": 44,
+          "mean_width": 8.1804,
+          "median_width": 8.1804
+        }
+      },
+      "by_latest_egfr_category": {
+        "G1": {
+          "examples": 413,
+          "patients": 189,
+          "coverage_patient_balanced": 0.9559,
+          "outside_count": 12,
+          "mean_width": 23.3332
+        },
+        "G2": {
+          "examples": 584,
+          "patients": 288,
+          "coverage_patient_balanced": 0.9447,
+          "outside_count": 25,
+          "mean_width": 23.3332
+        },
+        "G3a": {
+          "examples": 139,
+          "patients": 116,
+          "coverage_patient_balanced": 0.9569,
+          "outside_count": 6,
+          "mean_width": 26.1818
+        },
+        "G3b": {
+          "examples": 374,
+          "patients": 259,
+          "coverage_patient_balanced": 0.9498,
+          "outside_count": 17,
+          "mean_width": 26.1818
+        },
+        "G4": {
+          "examples": 857,
+          "patients": 385,
+          "coverage_patient_balanced": 0.94,
+          "outside_count": 44,
+          "mean_width": 8.1804
+        },
+        "G5": {
+          "examples": 1243,
+          "patients": 293,
+          "coverage_patient_balanced": 1.0,
+          "outside_count": 0,
+          "mean_width": 8.1804
+        }
+      }
+    }
+  }
+}
