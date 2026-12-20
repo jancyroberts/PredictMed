@@ -3,7 +3,7 @@
 **Agentic AI for Chronic Kidney Disease (CKD) Deterioration Detection**  
 Virtusa Season 6 Hackathon · Team `ANONYMOUS` · HIL Use Case 2 – Payer Context
 
-> **Prototype & Clinical Disclaimer:** PredictMed is a software-engineering prototype populated with synthetic longitudinal development datasets (including the initial 20-patient Lakehouse development cohort and synthetic Dataset v1.1 / 100-member operational payer cohort). It is **`SYNTHETIC_DATA_VALIDATION_ONLY`**, **`NOT_CLINICALLY_VALIDATED`**, and **`NOT_APPROVED_FOR_CLINICAL_USE`**. Missing laboratory values are never imputed as normal, confirmed CKD stages remain separated from single-reading eGFR categories, and clinical timelines remain strictly separated from payer/insurance records.
+> **Prototype & Clinical Disclaimer:** PredictMed is a software-engineering prototype populated with synthetic longitudinal development datasets (including the 100-member operational payer cohort). It is **`SYNTHETIC_DATA_VALIDATION_ONLY`**, **`NOT_CLINICALLY_VALIDATED`**, and **`NOT_APPROVED_FOR_CLINICAL_USE`**. Missing laboratory values are never imputed as normal, confirmed CKD stages remain separated from single-reading eGFR categories, and clinical timelines remain strictly separated from payer/insurance records.
 
 ---
 
