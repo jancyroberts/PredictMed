@@ -10,6 +10,8 @@ from typing import Any
 import pandas as pd
 
 from predictmed.data.loader import DEFAULT_DATASET_DIR, TABLE_SPECS, DatasetBundle, load_predictmed_dataset
+from predictmed.features.generator import generate_all_patient_features
+from predictmed.features.units import normalize_unit_text
 from predictmed.timeline.builder import _temporal_sort_key, build_all_patient_timelines
 from predictmed.timeline.kidney import extract_all_kidney_observations
 from predictmed.timeline.schema import PatientTimeline, TimelineEvent
@@ -63,9 +65,7 @@ def _serialize_decimal_str(val: Any) -> str | None:
 
 
 def _normalize_unit(unit: str | None) -> str | None:
-    if unit is None:
-        return None
-    return " ".join(unit.strip().replace("²", "2").split()).lower()
+    return normalize_unit_text(unit)
 
 
 def _write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
@@ -198,6 +198,7 @@ def export_phase3_to_jsonl(
                     "encounter_id": obs.encounter_id,
                     "observed_at": _format_event_date_iso(obs.observed_at),
                     "observed_at_raw": obs.observed_at_raw,
+                    "report_datetime": _format_event_date_iso(obs.report_datetime),
                     "test_code": obs.test_code,
                     "test_name": obs.test_name,
                     "result_value": obs.result_value,
@@ -225,3 +226,35 @@ def export_phase3_to_jsonl(
         "insurance_events": len(insurance_rows),
         "kidney_observations": len(kidney_rows),
     }
+
+
+def export_patient_lab_features_to_jsonl(
+    output_path: str | Path,
+    *,
+    dataset_dir: str | Path = DEFAULT_DATASET_DIR,
+    lookback_days: int = 365,
+    computed_at: datetime | None = None,
+    ingestion_source: str = "phase6_feature_engine",
+) -> int:
+    """Export deterministic point-in-time feature rows to a JSONL file for Spark."""
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    dataset = load_predictmed_dataset(dataset_dir)
+    timelines = build_all_patient_timelines(dataset)
+    rows = generate_all_patient_features(
+        timelines,
+        lookback_days=lookback_days,
+        computed_at=computed_at,
+        ingestion_source=ingestion_source,
+    )
+
+    serialized: list[dict[str, Any]] = []
+    for row in rows:
+        dumped = row.model_dump()
+        for dt_key in ("index_date", "lookback_start", "computed_at"):
+            dumped[dt_key] = _format_event_date_iso(dumped[dt_key])
+        serialized.append(dumped)
+
+    _write_jsonl(target, serialized)
+    return len(serialized)

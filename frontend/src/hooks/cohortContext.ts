@@ -7,6 +7,9 @@ export interface CohortContextValue {
   patients: PatientSummary[]
   patientsLoading: boolean
   patientsError: ApiClientError | null
+  operationalPatients: PatientSummary[]
+  operationalLoading: boolean
+  operationalError: ApiClientError | null
   health: HealthResponse | null
   healthLoading: boolean
   selectedPatientId: string

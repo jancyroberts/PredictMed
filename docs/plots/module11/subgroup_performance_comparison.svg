@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" style="font-family:Arial,sans-serif;background:#ffffff;">
+<text x="380.0" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Locked Test Subgroup Screening Sensitivity (XGBoost + Platt, Sufficient Subgroups)</text>
+<text x="207.5" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">By Confirmed CKD Stage</text>
+<rect x="65" y="58" width="285" height="220" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="65" y1="278.0" x2="350" y2="278.0" stroke="#e2e8f0"/>
+<text x="59" y="281.0" text-anchor="end" font-size="9" fill="#475569">0%</text>
+<line x1="65" y1="223.0" x2="350" y2="223.0" stroke="#e2e8f0"/>
+<text x="59" y="226.0" text-anchor="end" font-size="9" fill="#475569">25%</text>
+<line x1="65" y1="168.0" x2="350" y2="168.0" stroke="#e2e8f0"/>
+<text x="59" y="171.0" text-anchor="end" font-size="9" fill="#475569">50%</text>
+<line x1="65" y1="113.0" x2="350" y2="113.0" stroke="#e2e8f0"/>
+<text x="59" y="116.0" text-anchor="end" font-size="9" fill="#475569">75%</text>
+<line x1="65" y1="58.0" x2="350" y2="58.0" stroke="#e2e8f0"/>
+<text x="59" y="61.0" text-anchor="end" font-size="9" fill="#475569">100%</text>
+<text x="84.0" y="272.0" text-anchor="middle" font-size="7.5" fill="#94a3b8">N/A</text>
+<rect x="96.0" y="177.2" width="18" height="100.8" fill="#16a34a"/>
+<text x="105.0" y="174.2" text-anchor="middle" font-size="8" fill="#1e293b">46</text>
+<text x="93.0" y="293" text-anchor="middle" font-size="9" fill="#1e293b">G2</text>
+<text x="141.0" y="272.0" text-anchor="middle" font-size="7.5" fill="#94a3b8">N/A</text>
+<rect x="153.0" y="106.3" width="18" height="171.7" fill="#16a34a"/>
+<text x="162.0" y="103.3" text-anchor="middle" font-size="8" fill="#1e293b">78</text>
+<text x="150.0" y="293" text-anchor="middle" font-size="9" fill="#1e293b">G3a</text>
+<rect x="189.0" y="94.7" width="18" height="183.3" fill="#2563eb"/>
+<text x="198.0" y="91.7" text-anchor="middle" font-size="8" fill="#1e293b">83</text>
+<rect x="210.0" y="112.5" width="18" height="165.5" fill="#16a34a"/>
+<text x="219.0" y="109.5" text-anchor="middle" font-size="8" fill="#1e293b">75</text>
+<text x="207.0" y="293" text-anchor="middle" font-size="9" fill="#1e293b">G3b</text>
+<rect x="246.0" y="103.7" width="18" height="174.3" fill="#2563eb"/>
+<text x="255.0" y="100.7" text-anchor="middle" font-size="8" fill="#1e293b">79</text>
+<rect x="267.0" y="98.4" width="18" height="179.6" fill="#16a34a"/>
+<text x="276.0" y="95.4" text-anchor="middle" font-size="8" fill="#1e293b">82</text>
+<text x="264.0" y="293" text-anchor="middle" font-size="9" fill="#1e293b">G4</text>
+<rect x="303.0" y="97.7" width="18" height="180.3" fill="#2563eb"/>
+<text x="312.0" y="94.7" text-anchor="middle" font-size="8" fill="#1e293b">82</text>
+<rect x="324.0" y="96.7" width="18" height="181.3" fill="#16a34a"/>
+<text x="333.0" y="93.7" text-anchor="middle" font-size="8" fill="#1e293b">82</text>
+<text x="321.0" y="293" text-anchor="middle" font-size="9" fill="#1e293b">G5</text>
+<text x="567.5" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">By Outcome Subtype</text>
+<rect x="425" y="58" width="285" height="220" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="425" y1="278.0" x2="710" y2="278.0" stroke="#e2e8f0"/>
+<text x="419" y="281.0" text-anchor="end" font-size="9" fill="#475569">0%</text>
+<line x1="425" y1="223.0" x2="710" y2="223.0" stroke="#e2e8f0"/>
+<text x="419" y="226.0" text-anchor="end" font-size="9" fill="#475569">25%</text>
+<line x1="425" y1="168.0" x2="710" y2="168.0" stroke="#e2e8f0"/>
+<text x="419" y="171.0" text-anchor="end" font-size="9" fill="#475569">50%</text>
+<line x1="425" y1="113.0" x2="710" y2="113.0" stroke="#e2e8f0"/>
+<text x="419" y="116.0" text-anchor="end" font-size="9" fill="#475569">75%</text>
+<line x1="425" y1="58.0" x2="710" y2="58.0" stroke="#e2e8f0"/>
+<text x="419" y="61.0" text-anchor="end" font-size="9" fill="#475569">100%</text>
+<rect x="435.0" y="82.4" width="18" height="195.6" fill="#2563eb"/>
+<text x="444.0" y="79.4" text-anchor="middle" font-size="8" fill="#1e293b">89</text>
+<rect x="456.0" y="91.6" width="18" height="186.4" fill="#16a34a"/>
+<text x="465.0" y="88.6" text-anchor="middle" font-size="8" fill="#1e293b">85</text>
+<text x="453.0" y="293" text-anchor="middle" font-size="9" fill="#1e293b">KidFail</text>
+<rect x="506.2" y="98.3" width="18" height="179.7" fill="#2563eb"/>
+<text x="515.2" y="95.3" text-anchor="middle" font-size="8" fill="#1e293b">82</text>
+<rect x="527.2" y="102.0" width="18" height="176.0" fill="#16a34a"/>
+<text x="536.2" y="99.0" text-anchor="middle" font-size="8" fill="#1e293b">80</text>
+<text x="524.2" y="293" text-anchor="middle" font-size="9" fill="#1e293b">Dialysis</text>
+<rect x="577.5" y="109.8" width="18" height="168.2" fill="#2563eb"/>
+<text x="586.5" y="106.8" text-anchor="middle" font-size="8" fill="#1e293b">76</text>
+<rect x="598.5" y="107.5" width="18" height="170.5" fill="#16a34a"/>
+<text x="607.5" y="104.5" text-anchor="middle" font-size="8" fill="#1e293b">78</text>
+<text x="595.5" y="293" text-anchor="middle" font-size="9" fill="#1e293b">CatWorse</text>
+<rect x="648.8" y="139.5" width="18" height="138.5" fill="#2563eb"/>
+<text x="657.8" y="136.5" text-anchor="middle" font-size="8" fill="#1e293b">63</text>
+<rect x="669.8" y="119.0" width="18" height="159.0" fill="#16a34a"/>
+<text x="678.8" y="116.0" text-anchor="middle" font-size="8" fill="#1e293b">72</text>
+<text x="666.8" y="293" text-anchor="middle" font-size="9" fill="#1e293b">eGFR>=30%</text>
+<rect x="255.0" y="336" width="11" height="10" fill="#2563eb"/>
+<text x="270.0" y="346" font-size="10.5" fill="#1e293b">90d Screening Sens.</text>
+<rect x="405.0" y="336" width="11" height="10" fill="#16a34a"/>
+<text x="420.0" y="346" font-size="10.5" fill="#1e293b">180d Screening Sens. (N/A = &lt;10 pos)</text>
+</svg>

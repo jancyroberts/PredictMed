@@ -1,0 +1,15 @@
+{
+  "horizon_days": 90,
+  "random_seed": 42,
+  "calibration_fit_strategy": "5-fold patient-grouped out-of-fold probabilities on train.parquet only",
+  "calibration_selection_split": "validation.parquet",
+  "selected_final_model": "xgboost",
+  "selected_calibration_per_model": {
+    "logistic_regression": "platt",
+    "random_forest": "isotonic",
+    "xgboost": "platt"
+  },
+  "reliability_plot": "docs/plots/horizon_90d_reliability.svg",
+  "probability_distribution_plot": "docs/plots/horizon_90d_prob_dist.svg",
+  "test_parquet_sha256_locked": "30ed86a78a2703146caf112d281fe8e6321d6f71bef27b49096234e6c704fd2f"
+}

@@ -35,12 +35,13 @@ def test_live_health_and_all_20_patients(live_client: TestClient) -> None:
     h_json = health.json()
     assert h_json["status"] == "ok"
     assert h_json["catalog_reachable"] is True
-    assert set(h_json["tables_available"]) == {
+    assert {
         "patient_timeline",
         "clinical_events",
         "insurance_events",
         "kidney_observations",
-    }
+        "patient_lab_features",
+    }.issubset(set(h_json["tables_available"]))
 
     patients = live_client.get("/patients")
     assert patients.status_code == 200

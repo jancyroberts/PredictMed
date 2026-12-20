@@ -64,6 +64,143 @@ class LakehouseUnavailableError(PredictMedApiError):
         super().__init__(message)
 
 
+class ModelArtifactUnavailableError(PredictMedApiError):
+    """Raised when frozen ML artifacts or manifest integrity checks fail."""
+
+    status_code = 503
+    code = "ML_MODEL_UNAVAILABLE"
+
+    def __init__(
+        self,
+        message: str = "CKD deterioration prediction model artifacts are currently unavailable.",
+    ) -> None:
+        super().__init__(message)
+
+
+class ForecastModelUnavailableError(PredictMedApiError):
+    """Raised when Module 13 forecasting artifacts or checksums fail integrity checks."""
+
+    status_code = 503
+    code = "FORECAST_MODEL_UNAVAILABLE"
+
+    def __init__(
+        self,
+        message: str = "eGFR forecasting model artifacts are currently unavailable.",
+    ) -> None:
+        super().__init__(message)
+
+
+class ForecastEligibilityError(PredictMedApiError):
+    """Raised for cohort, dialysis, insufficient-history, or feature validation blocks."""
+
+    def __init__(
+        self,
+        *,
+        status_code: int = 422,
+        code: str,
+        message: str,
+        patient_id: str | None = None,
+    ) -> None:
+        self.status_code = status_code
+        self.code = code
+        super().__init__(message, patient_id=patient_id)
+
+
+class CareManagementDomainError(PredictMedApiError):
+    """Raised for care-management lookup, validation, or sanitized internal errors."""
+
+    def __init__(
+        self,
+        *,
+        status_code: int = 422,
+        code: str,
+        message: str,
+        patient_id: str | None = None,
+    ) -> None:
+        self.status_code = status_code
+        self.code = code
+        super().__init__(message, patient_id=patient_id)
+
+
+class WorkflowNotFoundApiError(PredictMedApiError):
+    """Raised when an orchestrated agent workflow_id is absent from the store."""
+
+    status_code = 404
+    code = "WORKFLOW_NOT_FOUND"
+
+    def __init__(self, workflow_id: str) -> None:
+        super().__init__(f"Workflow '{workflow_id}' was not found.", patient_id=None)
+
+
+class WorkflowConflictApiError(PredictMedApiError):
+    """Raised when attempting to reuse an already registered workflow_id."""
+
+    status_code = 409
+    code = "WORKFLOW_CONFLICT"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, patient_id=None)
+
+
+class WorkflowIdempotencyConflictApiError(PredictMedApiError):
+    """Raised when an idempotency key is reused with different parameters."""
+
+    status_code = 409
+    code = "WORKFLOW_IDEMPOTENCY_CONFLICT"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, patient_id=None)
+
+
+class WorkflowResumeRejectedApiError(PredictMedApiError):
+    """Raised when resume eligibility or safety checks reject resuming a workflow."""
+
+    status_code = 409
+    code = "WORKFLOW_RESUME_REJECTED"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, patient_id=None)
+
+
+class WorkflowStorageUnavailableApiError(PredictMedApiError):
+    """Raised when configured persistent workflow storage fails without silent fallback."""
+
+    status_code = 503
+    code = "WORKFLOW_STORAGE_UNAVAILABLE"
+
+    def __init__(self, message: str = "Persistent workflow storage is unavailable.") -> None:
+        super().__init__(message, patient_id=None)
+
+
+class ExperimentNotFoundApiError(PredictMedApiError):
+    """Raised when an experiment_id or referenced workflow_id is absent."""
+
+    status_code = 404
+    code = "EXPERIMENT_NOT_FOUND"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, patient_id=None)
+
+
+class ExperimentAuthorizationApiError(PredictMedApiError):
+    """Raised when an experiment violates explicit human approval, hash, or safety gates."""
+
+    def __init__(self, *, status_code: int = 403, code: str, message: str) -> None:
+        self.status_code = status_code
+        self.code = code
+        super().__init__(message, patient_id=None)
+
+
+class ExperimentConflictApiError(PredictMedApiError):
+    """Raised when attempting to reuse an existing experiment_id."""
+
+    status_code = 409
+    code = "EXPERIMENT_CONFLICT"
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message, patient_id=None)
+
+
 def register_exception_handlers(app: FastAPI) -> None:
     """Register unified sanitized JSON exception handlers on a FastAPI app."""
 

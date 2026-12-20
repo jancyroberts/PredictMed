@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="350" viewBox="0 0 760 350" style="font-family:Arial,sans-serif;background:#ffffff;">
+<text x="380.0" y="26" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Operating Threshold Trade-Offs (Selected XGBoost + Platt on Locked Test)</text>
+<text x="215.0" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">90D XGBoost + Platt</text>
+<rect x="65" y="58" width="300" height="215" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="65" y1="273.0" x2="365" y2="273.0" stroke="#e2e8f0"/>
+<text x="59" y="276.0" text-anchor="end" font-size="9" fill="#475569">0.00</text>
+<line x1="65" y1="219.2" x2="365" y2="219.2" stroke="#e2e8f0"/>
+<text x="59" y="222.2" text-anchor="end" font-size="9" fill="#475569">0.25</text>
+<line x1="65" y1="165.5" x2="365" y2="165.5" stroke="#e2e8f0"/>
+<text x="59" y="168.5" text-anchor="end" font-size="9" fill="#475569">0.50</text>
+<line x1="65" y1="111.8" x2="365" y2="111.8" stroke="#e2e8f0"/>
+<text x="59" y="114.8" text-anchor="end" font-size="9" fill="#475569">0.75</text>
+<line x1="65" y1="58.0" x2="365" y2="58.0" stroke="#e2e8f0"/>
+<text x="59" y="61.0" text-anchor="end" font-size="9" fill="#475569">1.00</text>
+<rect x="79.0" y="215.5" width="17" height="57.5" fill="#2563eb"/>
+<rect x="98.0" y="125.0" width="17" height="148.0" fill="#16a34a"/>
+<rect x="117.0" y="58.7" width="17" height="214.3" fill="#8b5cf6"/>
+<rect x="136.0" y="270.7" width="17" height="2.3" fill="#f59e0b"/>
+<text x="115.0" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Default 0.50</text>
+<rect x="179.0" y="138.8" width="17" height="134.2" fill="#2563eb"/>
+<rect x="198.0" y="169.7" width="17" height="103.3" fill="#16a34a"/>
+<rect x="217.0" y="62.2" width="17" height="210.8" fill="#8b5cf6"/>
+<rect x="236.0" y="265.2" width="17" height="7.8" fill="#f59e0b"/>
+<text x="215.0" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Frozen Max-F1</text>
+<rect x="279.0" y="103.2" width="17" height="169.8" fill="#2563eb"/>
+<rect x="298.0" y="196.6" width="17" height="76.4" fill="#16a34a"/>
+<rect x="317.0" y="66.8" width="17" height="206.2" fill="#8b5cf6"/>
+<rect x="336.0" y="259.7" width="17" height="13.3" fill="#f59e0b"/>
+<text x="315.0" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Screening 80%</text>
+<text x="575.0" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">180D XGBoost + Platt</text>
+<rect x="425" y="58" width="300" height="215" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="425" y1="273.0" x2="725" y2="273.0" stroke="#e2e8f0"/>
+<text x="419" y="276.0" text-anchor="end" font-size="9" fill="#475569">0.00</text>
+<line x1="425" y1="219.2" x2="725" y2="219.2" stroke="#e2e8f0"/>
+<text x="419" y="222.2" text-anchor="end" font-size="9" fill="#475569">0.25</text>
+<line x1="425" y1="165.5" x2="725" y2="165.5" stroke="#e2e8f0"/>
+<text x="419" y="168.5" text-anchor="end" font-size="9" fill="#475569">0.50</text>
+<line x1="425" y1="111.8" x2="725" y2="111.8" stroke="#e2e8f0"/>
+<text x="419" y="114.8" text-anchor="end" font-size="9" fill="#475569">0.75</text>
+<line x1="425" y1="58.0" x2="725" y2="58.0" stroke="#e2e8f0"/>
+<text x="419" y="61.0" text-anchor="end" font-size="9" fill="#475569">1.00</text>
+<rect x="439.0" y="119.5" width="17" height="153.5" fill="#2563eb"/>
+<rect x="458.0" y="117.5" width="17" height="155.5" fill="#16a34a"/>
+<rect x="477.0" y="65.0" width="17" height="208.0" fill="#8b5cf6"/>
+<rect x="496.0" y="250.4" width="17" height="22.6" fill="#f59e0b"/>
+<text x="475.0" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Default 0.50</text>
+<rect x="539.0" y="110.5" width="17" height="162.5" fill="#2563eb"/>
+<rect x="558.0" y="122.6" width="17" height="150.4" fill="#16a34a"/>
+<rect x="577.0" y="66.3" width="17" height="206.7" fill="#8b5cf6"/>
+<rect x="596.0" y="248.3" width="17" height="24.7" fill="#f59e0b"/>
+<text x="575.0" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Frozen Max-F1</text>
+<rect x="639.0" y="104.6" width="17" height="168.4" fill="#2563eb"/>
+<rect x="658.0" y="125.9" width="17" height="147.1" fill="#16a34a"/>
+<rect x="677.0" y="67.2" width="17" height="205.8" fill="#8b5cf6"/>
+<rect x="696.0" y="246.8" width="17" height="26.2" fill="#f59e0b"/>
+<text x="675.0" y="288" text-anchor="middle" font-size="9.5" fill="#1e293b">Screening 80%</text>
+<rect x="120" y="326" width="11" height="10" fill="#2563eb"/>
+<text x="135" y="336" font-size="10.5" fill="#1e293b">Recall/Sens.</text>
+<rect x="265" y="326" width="11" height="10" fill="#16a34a"/>
+<text x="280" y="336" font-size="10.5" fill="#1e293b">Precision</text>
+<rect x="410" y="326" width="11" height="10" fill="#8b5cf6"/>
+<text x="425" y="336" font-size="10.5" fill="#1e293b">Specificity</text>
+<rect x="555" y="326" width="11" height="10" fill="#f59e0b"/>
+<text x="570" y="336" font-size="10.5" fill="#1e293b">Alert Rate</text>
+</svg>

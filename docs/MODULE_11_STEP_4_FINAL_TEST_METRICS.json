@@ -1,0 +1,4026 @@
+{
+  "90d": {
+    "horizon_days": 90,
+    "test_examples": 5624,
+    "test_patients": 1436,
+    "test_positives": 157,
+    "test_negatives": 5467,
+    "test_prevalence_pct": 2.7916,
+    "integrity_verified": {
+      "horizon_days": 90,
+      "test_parquet_path": "data/processed/v1.1/ml_datasets/horizon_90d/test.parquet",
+      "test_parquet_sha256": "30ed86a78a2703146caf112d281fe8e6321d6f71bef27b49096234e6c704fd2f",
+      "manifest_sha256_match": true,
+      "config_locks_match": true,
+      "artifact_sha256": {
+        "logistic_regression.joblib": "6fad0df694ff0e7c112841bbef148fec0a645589dd75e4ed9d15e504bb60bc4b",
+        "calibrated_logistic_regression.joblib": "630f86afc2396e31d6f77db48090ae43a31e867c4c63b962ba7ae8a409012947",
+        "random_forest.joblib": "46a7d2f2031091d3422ecf3abcb68741c823ffee988a1ce5c73362e31055cf43",
+        "calibrated_random_forest.joblib": "de32c814975f2c43ad094cbfa3705a5eaec498432d1accf0621446edca5c55b2",
+        "xgboost.joblib": "74a9aa15bc68a2c091a256e4165aaeb9535ffcbd14281d78125a9c3fa52d00cd",
+        "calibrated_xgboost.joblib": "8a77bfa1572c3d1fc6be7126bd321152181d1db53012edb447b9d8478f797146"
+      }
+    },
+    "selected_model_prior": "xgboost",
+    "test_rankings": {
+      "best_pr_auc_model": "xgboost",
+      "best_calibrated_brier_model": "xgboost",
+      "best_screening_precision_model": "random_forest"
+    },
+    "models": {
+      "logistic_regression": {
+        "calibration_method": "platt",
+        "calibrated_artifact_path": "models/module11/horizon_90d/calibrated_logistic_regression.joblib",
+        "pr_auc": 0.403656,
+        "roc_auc": 0.960545,
+        "brier_score": 0.020534,
+        "ece": 0.006954,
+        "calibration_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 5177,
+            "mean_prob": 0.007561,
+            "empirical_rate": 0.006181
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 267,
+            "mean_prob": 0.14197,
+            "empirical_rate": 0.164794
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 88,
+            "mean_prob": 0.244494,
+            "empirical_rate": 0.386364
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 35,
+            "mean_prob": 0.344841,
+            "empirical_rate": 0.485714
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 22,
+            "mean_prob": 0.433886,
+            "empirical_rate": 0.545455
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 14,
+            "mean_prob": 0.546132,
+            "empirical_rate": 0.5
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 8,
+            "mean_prob": 0.636588,
+            "empirical_rate": 0.5
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 5,
+            "mean_prob": 0.747402,
+            "empirical_rate": 0.8
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 5,
+            "mean_prob": 0.839485,
+            "empirical_rate": 0.4
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 3,
+            "mean_prob": 0.934392,
+            "empirical_rate": 0.333333
+          }
+        ],
+        "thresholds": {
+          "default_0_50": {
+            "threshold": 0.5,
+            "precision": 0.514286,
+            "recall": 0.11465,
+            "f1": 0.1875,
+            "sensitivity": 0.11465,
+            "specificity": 0.99689,
+            "positive_predicted_rate": 0.006223,
+            "confusion_matrix": {
+              "tn": 5450,
+              "fp": 17,
+              "fn": 139,
+              "tp": 18
+            },
+            "accuracy": 0.972262,
+            "false_positive_rate": 0.00311,
+            "false_negative_rate": 0.88535
+          },
+          "max_f1": {
+            "threshold": 0.240411,
+            "precision": 0.47482,
+            "recall": 0.420382,
+            "f1": 0.445946,
+            "sensitivity": 0.420382,
+            "specificity": 0.986647,
+            "positive_predicted_rate": 0.024716,
+            "confusion_matrix": {
+              "tn": 5394,
+              "fp": 73,
+              "fn": 91,
+              "tp": 66
+            },
+            "accuracy": 0.970839,
+            "false_positive_rate": 0.013353,
+            "false_negative_rate": 0.579618
+          },
+          "high_sensitivity_screening": {
+            "threshold": 0.107274,
+            "precision": 0.293839,
+            "recall": 0.789809,
+            "f1": 0.428325,
+            "sensitivity": 0.789809,
+            "specificity": 0.945491,
+            "positive_predicted_rate": 0.075036,
+            "confusion_matrix": {
+              "tn": 5169,
+              "fp": 298,
+              "fn": 33,
+              "tp": 124
+            },
+            "accuracy": 0.941145,
+            "false_positive_rate": 0.054509,
+            "false_negative_rate": 0.210191
+          }
+        },
+        "validation_vs_test": {
+          "validation_pr_auc": 0.449667,
+          "test_pr_auc": 0.403656,
+          "pr_auc_delta": -0.046011,
+          "validation_roc_auc": 0.955427,
+          "test_roc_auc": 0.960545,
+          "roc_auc_delta": 0.005118,
+          "validation_brier": 0.022895,
+          "test_brier": 0.020534,
+          "brier_delta": -0.002361,
+          "validation_ece": 0.004649,
+          "test_ece": 0.006954,
+          "ece_delta": 0.002305,
+          "validation_f1_at_max_f1": 0.501319,
+          "test_f1_at_frozen_max_f1": 0.445946,
+          "validation_recall_at_screening": 0.80663,
+          "test_recall_at_frozen_screening": 0.789809
+        },
+        "subgroups": {
+          "confirmed_ckd_stage": {
+            "G1": {
+              "count": 207,
+              "positives": 0,
+              "negatives": 207,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            },
+            "G2": {
+              "count": 572,
+              "positives": 1,
+              "negatives": 571,
+              "positive_rate_pct": 0.175,
+              "sufficient_sample": false,
+              "pr_auc": 0.022222,
+              "roc_auc": 0.922942,
+              "brier_score": 0.003623,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 0.994746,
+                "positive_predicted_rate": 0.005245,
+                "confusion_matrix": {
+                  "tn": 568,
+                  "fp": 3,
+                  "fn": 1,
+                  "tp": 0
+                },
+                "accuracy": 0.993007,
+                "false_positive_rate": 0.005254,
+                "false_negative_rate": 1.0
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 0.985989,
+                "positive_predicted_rate": 0.013986,
+                "confusion_matrix": {
+                  "tn": 563,
+                  "fp": 8,
+                  "fn": 1,
+                  "tp": 0
+                },
+                "accuracy": 0.984266,
+                "false_positive_rate": 0.014011,
+                "false_negative_rate": 1.0
+              }
+            },
+            "G3a": {
+              "count": 682,
+              "positives": 6,
+              "negatives": 676,
+              "positive_rate_pct": 0.88,
+              "sufficient_sample": false,
+              "pr_auc": 0.377899,
+              "roc_auc": 0.987919,
+              "brier_score": 0.007776,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.428571,
+                "recall": 0.5,
+                "f1": 0.461538,
+                "sensitivity": 0.5,
+                "specificity": 0.994083,
+                "positive_predicted_rate": 0.010264,
+                "confusion_matrix": {
+                  "tn": 672,
+                  "fp": 4,
+                  "fn": 3,
+                  "tp": 3
+                },
+                "accuracy": 0.989736,
+                "false_positive_rate": 0.005917,
+                "false_negative_rate": 0.5
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.285714,
+                "recall": 0.666667,
+                "f1": 0.4,
+                "sensitivity": 0.666667,
+                "specificity": 0.985207,
+                "positive_predicted_rate": 0.020528,
+                "confusion_matrix": {
+                  "tn": 666,
+                  "fp": 10,
+                  "fn": 2,
+                  "tp": 4
+                },
+                "accuracy": 0.982405,
+                "false_positive_rate": 0.014793,
+                "false_negative_rate": 0.333333
+              }
+            },
+            "G3b": {
+              "count": 1017,
+              "positives": 36,
+              "negatives": 981,
+              "positive_rate_pct": 3.54,
+              "sufficient_sample": true,
+              "pr_auc": 0.538033,
+              "roc_auc": 0.959565,
+              "brier_score": 0.021801,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.48,
+                "recall": 0.666667,
+                "f1": 0.55814,
+                "sensitivity": 0.666667,
+                "specificity": 0.973496,
+                "positive_predicted_rate": 0.049164,
+                "confusion_matrix": {
+                  "tn": 955,
+                  "fp": 26,
+                  "fn": 12,
+                  "tp": 24
+                },
+                "accuracy": 0.962635,
+                "false_positive_rate": 0.026504,
+                "false_negative_rate": 0.333333
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.375,
+                "recall": 0.833333,
+                "f1": 0.517241,
+                "sensitivity": 0.833333,
+                "specificity": 0.949032,
+                "positive_predicted_rate": 0.078663,
+                "confusion_matrix": {
+                  "tn": 931,
+                  "fp": 50,
+                  "fn": 6,
+                  "tp": 30
+                },
+                "accuracy": 0.944936,
+                "false_positive_rate": 0.050968,
+                "false_negative_rate": 0.166667
+              }
+            },
+            "G4": {
+              "count": 852,
+              "positives": 53,
+              "negatives": 799,
+              "positive_rate_pct": 6.221,
+              "sufficient_sample": true,
+              "pr_auc": 0.385539,
+              "roc_auc": 0.912154,
+              "brier_score": 0.046859,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.459459,
+                "recall": 0.320755,
+                "f1": 0.377778,
+                "sensitivity": 0.320755,
+                "specificity": 0.974969,
+                "positive_predicted_rate": 0.043427,
+                "confusion_matrix": {
+                  "tn": 779,
+                  "fp": 20,
+                  "fn": 36,
+                  "tp": 17
+                },
+                "accuracy": 0.934272,
+                "false_positive_rate": 0.025031,
+                "false_negative_rate": 0.679245
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.308271,
+                "recall": 0.773585,
+                "f1": 0.44086,
+                "sensitivity": 0.773585,
+                "specificity": 0.884856,
+                "positive_predicted_rate": 0.156103,
+                "confusion_matrix": {
+                  "tn": 707,
+                  "fp": 92,
+                  "fn": 12,
+                  "tp": 41
+                },
+                "accuracy": 0.877934,
+                "false_positive_rate": 0.115144,
+                "false_negative_rate": 0.226415
+              }
+            },
+            "G5": {
+              "count": 529,
+              "positives": 61,
+              "negatives": 468,
+              "positive_rate_pct": 11.531,
+              "sufficient_sample": true,
+              "pr_auc": 0.450279,
+              "roc_auc": 0.821003,
+              "brier_score": 0.085302,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.55,
+                "recall": 0.360656,
+                "f1": 0.435644,
+                "sensitivity": 0.360656,
+                "specificity": 0.961538,
+                "positive_predicted_rate": 0.075614,
+                "confusion_matrix": {
+                  "tn": 450,
+                  "fp": 18,
+                  "fn": 39,
+                  "tp": 22
+                },
+                "accuracy": 0.89225,
+                "false_positive_rate": 0.038462,
+                "false_negative_rate": 0.639344
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.264865,
+                "recall": 0.803279,
+                "f1": 0.398374,
+                "sensitivity": 0.803279,
+                "specificity": 0.709402,
+                "positive_predicted_rate": 0.349716,
+                "confusion_matrix": {
+                  "tn": 332,
+                  "fp": 136,
+                  "fn": 12,
+                  "tp": 49
+                },
+                "accuracy": 0.720227,
+                "false_positive_rate": 0.290598,
+                "false_negative_rate": 0.196721
+              }
+            },
+            "UNCONFIRMED": {
+              "count": 1765,
+              "positives": 0,
+              "negatives": 1765,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            }
+          },
+          "diabetes_status": {
+            "non_diabetic": {
+              "count": 3305,
+              "positives": 78,
+              "negatives": 3227,
+              "positive_rate_pct": 2.36,
+              "sufficient_sample": true,
+              "pr_auc": 0.396201,
+              "roc_auc": 0.967434,
+              "brier_score": 0.017634,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.46875,
+                "recall": 0.384615,
+                "f1": 0.422535,
+                "sensitivity": 0.384615,
+                "specificity": 0.989464,
+                "positive_predicted_rate": 0.019365,
+                "confusion_matrix": {
+                  "tn": 3193,
+                  "fp": 34,
+                  "fn": 48,
+                  "tp": 30
+                },
+                "accuracy": 0.975189,
+                "false_positive_rate": 0.010536,
+                "false_negative_rate": 0.615385
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.308081,
+                "recall": 0.782051,
+                "f1": 0.442029,
+                "sensitivity": 0.782051,
+                "specificity": 0.957546,
+                "positive_predicted_rate": 0.059909,
+                "confusion_matrix": {
+                  "tn": 3090,
+                  "fp": 137,
+                  "fn": 17,
+                  "tp": 61
+                },
+                "accuracy": 0.953404,
+                "false_positive_rate": 0.042454,
+                "false_negative_rate": 0.217949
+              }
+            },
+            "diabetic": {
+              "count": 2319,
+              "positives": 79,
+              "negatives": 2240,
+              "positive_rate_pct": 3.407,
+              "sufficient_sample": true,
+              "pr_auc": 0.425359,
+              "roc_auc": 0.951294,
+              "brier_score": 0.024669,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.48,
+                "recall": 0.455696,
+                "f1": 0.467532,
+                "sensitivity": 0.455696,
+                "specificity": 0.982589,
+                "positive_predicted_rate": 0.032342,
+                "confusion_matrix": {
+                  "tn": 2201,
+                  "fp": 39,
+                  "fn": 43,
+                  "tp": 36
+                },
+                "accuracy": 0.96464,
+                "false_positive_rate": 0.017411,
+                "false_negative_rate": 0.544304
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.28125,
+                "recall": 0.797468,
+                "f1": 0.415842,
+                "sensitivity": 0.797468,
+                "specificity": 0.928125,
+                "positive_predicted_rate": 0.096593,
+                "confusion_matrix": {
+                  "tn": 2079,
+                  "fp": 161,
+                  "fn": 16,
+                  "tp": 63
+                },
+                "accuracy": 0.923674,
+                "false_positive_rate": 0.071875,
+                "false_negative_rate": 0.202532
+              }
+            }
+          },
+          "hypertension_status": {
+            "normotensive": {
+              "count": 1982,
+              "positives": 38,
+              "negatives": 1944,
+              "positive_rate_pct": 1.917,
+              "sufficient_sample": true,
+              "pr_auc": 0.40254,
+              "roc_auc": 0.970733,
+              "brier_score": 0.014309,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.515152,
+                "recall": 0.447368,
+                "f1": 0.478873,
+                "sensitivity": 0.447368,
+                "specificity": 0.99177,
+                "positive_predicted_rate": 0.01665,
+                "confusion_matrix": {
+                  "tn": 1928,
+                  "fp": 16,
+                  "fn": 21,
+                  "tp": 17
+                },
+                "accuracy": 0.981332,
+                "false_positive_rate": 0.00823,
+                "false_negative_rate": 0.552632
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.320513,
+                "recall": 0.657895,
+                "f1": 0.431034,
+                "sensitivity": 0.657895,
+                "specificity": 0.972737,
+                "positive_predicted_rate": 0.039354,
+                "confusion_matrix": {
+                  "tn": 1891,
+                  "fp": 53,
+                  "fn": 13,
+                  "tp": 25
+                },
+                "accuracy": 0.9667,
+                "false_positive_rate": 0.027263,
+                "false_negative_rate": 0.342105
+              }
+            },
+            "hypertensive": {
+              "count": 3642,
+              "positives": 119,
+              "negatives": 3523,
+              "positive_rate_pct": 3.267,
+              "sufficient_sample": true,
+              "pr_auc": 0.405252,
+              "roc_auc": 0.955219,
+              "brier_score": 0.023923,
+              "at_max_f1": {
+                "threshold": 0.240411,
+                "precision": 0.462264,
+                "recall": 0.411765,
+                "f1": 0.435556,
+                "sensitivity": 0.411765,
+                "specificity": 0.983821,
+                "positive_predicted_rate": 0.029105,
+                "confusion_matrix": {
+                  "tn": 3466,
+                  "fp": 57,
+                  "fn": 70,
+                  "tp": 49
+                },
+                "accuracy": 0.965129,
+                "false_positive_rate": 0.016179,
+                "false_negative_rate": 0.588235
+              },
+              "at_screening_80": {
+                "threshold": 0.107274,
+                "precision": 0.287791,
+                "recall": 0.831933,
+                "f1": 0.427646,
+                "sensitivity": 0.831933,
+                "specificity": 0.930457,
+                "positive_predicted_rate": 0.094454,
+                "confusion_matrix": {
+                  "tn": 3278,
+                  "fp": 245,
+                  "fn": 20,
+                  "tp": 99
+                },
+                "accuracy": 0.927238,
+                "false_positive_rate": 0.069543,
+                "false_negative_rate": 0.168067
+              }
+            }
+          },
+          "outcome_subtype": {
+            "dialysis_initiation": {
+              "positives": 60,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.204271,
+              "median_predicted_prob": 0.197927,
+              "sensitivity_at_max_f1": 0.366667,
+              "sensitivity_at_screening_80": 0.8,
+              "sensitivity_at_0_50": 0.0,
+              "vs_all_negatives_pr_auc": 0.173441,
+              "vs_all_negatives_roc_auc": 0.962484
+            },
+            "kidney_failure": {
+              "positives": 36,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.237815,
+              "median_predicted_prob": 0.20298,
+              "sensitivity_at_max_f1": 0.388889,
+              "sensitivity_at_screening_80": 0.833333,
+              "sensitivity_at_0_50": 0.111111,
+              "vs_all_negatives_pr_auc": 0.133362,
+              "vs_all_negatives_roc_auc": 0.963849
+            },
+            "ckd_category_worsening_25": {
+              "positives": 34,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.264057,
+              "median_predicted_prob": 0.195312,
+              "sensitivity_at_max_f1": 0.470588,
+              "sensitivity_at_screening_80": 0.794118,
+              "sensitivity_at_0_50": 0.147059,
+              "vs_all_negatives_pr_auc": 0.158261,
+              "vs_all_negatives_roc_auc": 0.961529
+            },
+            "sustained_egfr_decline_30": {
+              "positives": 27,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.361985,
+              "median_predicted_prob": 0.322074,
+              "sensitivity_at_max_f1": 0.518519,
+              "sensitivity_at_screening_80": 0.703704,
+              "sensitivity_at_0_50": 0.333333,
+              "vs_all_negatives_pr_auc": 0.256884,
+              "vs_all_negatives_roc_auc": 0.950592
+            }
+          }
+        }
+      },
+      "random_forest": {
+        "calibration_method": "isotonic",
+        "calibrated_artifact_path": "models/module11/horizon_90d/calibrated_random_forest.joblib",
+        "pr_auc": 0.52012,
+        "roc_auc": 0.970227,
+        "brier_score": 0.017584,
+        "ece": 0.003273,
+        "calibration_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 5222,
+            "mean_prob": 0.004338,
+            "empirical_rate": 0.005362
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 161,
+            "mean_prob": 0.125687,
+            "empirical_rate": 0.130435
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 46,
+            "mean_prob": 0.227201,
+            "empirical_rate": 0.26087
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 111,
+            "mean_prob": 0.352631,
+            "empirical_rate": 0.369369
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 29,
+            "mean_prob": 0.439457,
+            "empirical_rate": 0.62069
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 16,
+            "mean_prob": 0.548915,
+            "empirical_rate": 0.4375
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 16,
+            "mean_prob": 0.661296,
+            "empirical_rate": 0.6875
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 13,
+            "mean_prob": 0.73913,
+            "empirical_rate": 0.769231
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1,
+            "mean_prob": 0.833333,
+            "empirical_rate": 1.0
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 9,
+            "mean_prob": 0.986111,
+            "empirical_rate": 0.888889
+          }
+        ],
+        "thresholds": {
+          "default_0_50": {
+            "threshold": 0.5,
+            "precision": 0.672727,
+            "recall": 0.235669,
+            "f1": 0.349057,
+            "sensitivity": 0.235669,
+            "specificity": 0.996708,
+            "positive_predicted_rate": 0.00978,
+            "confusion_matrix": {
+              "tn": 5449,
+              "fp": 18,
+              "fn": 120,
+              "tp": 37
+            },
+            "accuracy": 0.975462,
+            "false_positive_rate": 0.003292,
+            "false_negative_rate": 0.764331
+          },
+          "max_f1": {
+            "threshold": 0.328413,
+            "precision": 0.492308,
+            "recall": 0.611465,
+            "f1": 0.545455,
+            "sensitivity": 0.611465,
+            "specificity": 0.981891,
+            "positive_predicted_rate": 0.034673,
+            "confusion_matrix": {
+              "tn": 5368,
+              "fp": 99,
+              "fn": 61,
+              "tp": 96
+            },
+            "accuracy": 0.97155,
+            "false_positive_rate": 0.018109,
+            "false_negative_rate": 0.388535
+          },
+          "high_sensitivity_screening": {
+            "threshold": 0.113014,
+            "precision": 0.357349,
+            "recall": 0.789809,
+            "f1": 0.492063,
+            "sensitivity": 0.789809,
+            "specificity": 0.95921,
+            "positive_predicted_rate": 0.0617,
+            "confusion_matrix": {
+              "tn": 5244,
+              "fp": 223,
+              "fn": 33,
+              "tp": 124
+            },
+            "accuracy": 0.954481,
+            "false_positive_rate": 0.04079,
+            "false_negative_rate": 0.210191
+          }
+        },
+        "validation_vs_test": {
+          "validation_pr_auc": 0.517247,
+          "test_pr_auc": 0.52012,
+          "pr_auc_delta": 0.002873,
+          "validation_roc_auc": 0.967235,
+          "test_roc_auc": 0.970227,
+          "roc_auc_delta": 0.002992,
+          "validation_brier": 0.020761,
+          "test_brier": 0.017584,
+          "brier_delta": -0.003177,
+          "validation_ece": 0.004991,
+          "test_ece": 0.003273,
+          "ece_delta": -0.001718,
+          "validation_f1_at_max_f1": 0.541966,
+          "test_f1_at_frozen_max_f1": 0.545455,
+          "validation_recall_at_screening": 0.845304,
+          "test_recall_at_frozen_screening": 0.789809
+        },
+        "subgroups": {
+          "confirmed_ckd_stage": {
+            "G1": {
+              "count": 207,
+              "positives": 0,
+              "negatives": 207,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            },
+            "G2": {
+              "count": 572,
+              "positives": 1,
+              "negatives": 571,
+              "positive_rate_pct": 0.175,
+              "sufficient_sample": false,
+              "pr_auc": 0.020408,
+              "roc_auc": 0.926445,
+              "brier_score": 0.001979,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "positive_predicted_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 571,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 0
+                },
+                "accuracy": 0.998252,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 0.996497,
+                "positive_predicted_rate": 0.003497,
+                "confusion_matrix": {
+                  "tn": 569,
+                  "fp": 2,
+                  "fn": 1,
+                  "tp": 0
+                },
+                "accuracy": 0.994755,
+                "false_positive_rate": 0.003503,
+                "false_negative_rate": 1.0
+              }
+            },
+            "G3a": {
+              "count": 682,
+              "positives": 6,
+              "negatives": 676,
+              "positive_rate_pct": 0.88,
+              "sufficient_sample": false,
+              "pr_auc": 0.501099,
+              "roc_auc": 0.987796,
+              "brier_score": 0.006359,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.6,
+                "recall": 0.5,
+                "f1": 0.545455,
+                "sensitivity": 0.5,
+                "specificity": 0.997041,
+                "positive_predicted_rate": 0.007331,
+                "confusion_matrix": {
+                  "tn": 674,
+                  "fp": 2,
+                  "fn": 3,
+                  "tp": 3
+                },
+                "accuracy": 0.992669,
+                "false_positive_rate": 0.002959,
+                "false_negative_rate": 0.5
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.307692,
+                "recall": 0.666667,
+                "f1": 0.421053,
+                "sensitivity": 0.666667,
+                "specificity": 0.986686,
+                "positive_predicted_rate": 0.019062,
+                "confusion_matrix": {
+                  "tn": 667,
+                  "fp": 9,
+                  "fn": 2,
+                  "tp": 4
+                },
+                "accuracy": 0.983871,
+                "false_positive_rate": 0.013314,
+                "false_negative_rate": 0.333333
+              }
+            },
+            "G3b": {
+              "count": 1017,
+              "positives": 36,
+              "negatives": 981,
+              "positive_rate_pct": 3.54,
+              "sufficient_sample": true,
+              "pr_auc": 0.497427,
+              "roc_auc": 0.948692,
+              "brier_score": 0.022834,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.477273,
+                "recall": 0.583333,
+                "f1": 0.525,
+                "sensitivity": 0.583333,
+                "specificity": 0.976555,
+                "positive_predicted_rate": 0.043265,
+                "confusion_matrix": {
+                  "tn": 958,
+                  "fp": 23,
+                  "fn": 15,
+                  "tp": 21
+                },
+                "accuracy": 0.962635,
+                "false_positive_rate": 0.023445,
+                "false_negative_rate": 0.416667
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.378378,
+                "recall": 0.777778,
+                "f1": 0.509091,
+                "sensitivity": 0.777778,
+                "specificity": 0.953109,
+                "positive_predicted_rate": 0.072763,
+                "confusion_matrix": {
+                  "tn": 935,
+                  "fp": 46,
+                  "fn": 8,
+                  "tp": 28
+                },
+                "accuracy": 0.946903,
+                "false_positive_rate": 0.046891,
+                "false_negative_rate": 0.222222
+              }
+            },
+            "G4": {
+              "count": 852,
+              "positives": 53,
+              "negatives": 799,
+              "positive_rate_pct": 6.221,
+              "sufficient_sample": true,
+              "pr_auc": 0.448127,
+              "roc_auc": 0.928177,
+              "brier_score": 0.041836,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.450704,
+                "recall": 0.603774,
+                "f1": 0.516129,
+                "sensitivity": 0.603774,
+                "specificity": 0.951189,
+                "positive_predicted_rate": 0.083333,
+                "confusion_matrix": {
+                  "tn": 760,
+                  "fp": 39,
+                  "fn": 21,
+                  "tp": 32
+                },
+                "accuracy": 0.929577,
+                "false_positive_rate": 0.048811,
+                "false_negative_rate": 0.396226
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.320611,
+                "recall": 0.792453,
+                "f1": 0.456522,
+                "sensitivity": 0.792453,
+                "specificity": 0.888611,
+                "positive_predicted_rate": 0.153756,
+                "confusion_matrix": {
+                  "tn": 710,
+                  "fp": 89,
+                  "fn": 11,
+                  "tp": 42
+                },
+                "accuracy": 0.882629,
+                "false_positive_rate": 0.111389,
+                "false_negative_rate": 0.207547
+              }
+            },
+            "G5": {
+              "count": 529,
+              "positives": 61,
+              "negatives": 468,
+              "positive_rate_pct": 11.531,
+              "sufficient_sample": true,
+              "pr_auc": 0.605481,
+              "roc_auc": 0.909241,
+              "brier_score": 0.065322,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.533333,
+                "recall": 0.655738,
+                "f1": 0.588235,
+                "sensitivity": 0.655738,
+                "specificity": 0.925214,
+                "positive_predicted_rate": 0.141777,
+                "confusion_matrix": {
+                  "tn": 433,
+                  "fp": 35,
+                  "fn": 21,
+                  "tp": 40
+                },
+                "accuracy": 0.89414,
+                "false_positive_rate": 0.074786,
+                "false_negative_rate": 0.344262
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.393701,
+                "recall": 0.819672,
+                "f1": 0.531915,
+                "sensitivity": 0.819672,
+                "specificity": 0.83547,
+                "positive_predicted_rate": 0.240076,
+                "confusion_matrix": {
+                  "tn": 391,
+                  "fp": 77,
+                  "fn": 11,
+                  "tp": 50
+                },
+                "accuracy": 0.833648,
+                "false_positive_rate": 0.16453,
+                "false_negative_rate": 0.180328
+              }
+            },
+            "UNCONFIRMED": {
+              "count": 1765,
+              "positives": 0,
+              "negatives": 1765,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            }
+          },
+          "diabetes_status": {
+            "non_diabetic": {
+              "count": 3305,
+              "positives": 78,
+              "negatives": 3227,
+              "positive_rate_pct": 2.36,
+              "sufficient_sample": true,
+              "pr_auc": 0.458746,
+              "roc_auc": 0.970865,
+              "brier_score": 0.015857,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.478723,
+                "recall": 0.576923,
+                "f1": 0.523256,
+                "sensitivity": 0.576923,
+                "specificity": 0.984816,
+                "positive_predicted_rate": 0.028442,
+                "confusion_matrix": {
+                  "tn": 3178,
+                  "fp": 49,
+                  "fn": 33,
+                  "tp": 45
+                },
+                "accuracy": 0.975189,
+                "false_positive_rate": 0.015184,
+                "false_negative_rate": 0.423077
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.344828,
+                "recall": 0.769231,
+                "f1": 0.47619,
+                "sensitivity": 0.769231,
+                "specificity": 0.964673,
+                "positive_predicted_rate": 0.052648,
+                "confusion_matrix": {
+                  "tn": 3113,
+                  "fp": 114,
+                  "fn": 18,
+                  "tp": 60
+                },
+                "accuracy": 0.960061,
+                "false_positive_rate": 0.035327,
+                "false_negative_rate": 0.230769
+              }
+            },
+            "diabetic": {
+              "count": 2319,
+              "positives": 79,
+              "negatives": 2240,
+              "positive_rate_pct": 3.407,
+              "sufficient_sample": true,
+              "pr_auc": 0.578834,
+              "roc_auc": 0.968801,
+              "brier_score": 0.020045,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.50495,
+                "recall": 0.64557,
+                "f1": 0.566667,
+                "sensitivity": 0.64557,
+                "specificity": 0.977679,
+                "positive_predicted_rate": 0.043553,
+                "confusion_matrix": {
+                  "tn": 2190,
+                  "fp": 50,
+                  "fn": 28,
+                  "tp": 51
+                },
+                "accuracy": 0.966365,
+                "false_positive_rate": 0.022321,
+                "false_negative_rate": 0.35443
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.369942,
+                "recall": 0.810127,
+                "f1": 0.507937,
+                "sensitivity": 0.810127,
+                "specificity": 0.951339,
+                "positive_predicted_rate": 0.074601,
+                "confusion_matrix": {
+                  "tn": 2131,
+                  "fp": 109,
+                  "fn": 15,
+                  "tp": 64
+                },
+                "accuracy": 0.946529,
+                "false_positive_rate": 0.048661,
+                "false_negative_rate": 0.189873
+              }
+            }
+          },
+          "hypertension_status": {
+            "normotensive": {
+              "count": 1982,
+              "positives": 38,
+              "negatives": 1944,
+              "positive_rate_pct": 1.917,
+              "sufficient_sample": true,
+              "pr_auc": 0.580936,
+              "roc_auc": 0.975349,
+              "brier_score": 0.011779,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.575758,
+                "recall": 0.5,
+                "f1": 0.535211,
+                "sensitivity": 0.5,
+                "specificity": 0.992798,
+                "positive_predicted_rate": 0.01665,
+                "confusion_matrix": {
+                  "tn": 1930,
+                  "fp": 14,
+                  "fn": 19,
+                  "tp": 19
+                },
+                "accuracy": 0.98335,
+                "false_positive_rate": 0.007202,
+                "false_negative_rate": 0.5
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.394366,
+                "recall": 0.736842,
+                "f1": 0.513761,
+                "sensitivity": 0.736842,
+                "specificity": 0.977881,
+                "positive_predicted_rate": 0.035822,
+                "confusion_matrix": {
+                  "tn": 1901,
+                  "fp": 43,
+                  "fn": 10,
+                  "tp": 28
+                },
+                "accuracy": 0.973259,
+                "false_positive_rate": 0.022119,
+                "false_negative_rate": 0.263158
+              }
+            },
+            "hypertensive": {
+              "count": 3642,
+              "positives": 119,
+              "negatives": 3523,
+              "positive_rate_pct": 3.267,
+              "sufficient_sample": true,
+              "pr_auc": 0.505205,
+              "roc_auc": 0.967372,
+              "brier_score": 0.020743,
+              "at_max_f1": {
+                "threshold": 0.328413,
+                "precision": 0.475309,
+                "recall": 0.647059,
+                "f1": 0.548043,
+                "sensitivity": 0.647059,
+                "specificity": 0.975873,
+                "positive_predicted_rate": 0.044481,
+                "confusion_matrix": {
+                  "tn": 3438,
+                  "fp": 85,
+                  "fn": 42,
+                  "tp": 77
+                },
+                "accuracy": 0.965129,
+                "false_positive_rate": 0.024127,
+                "false_negative_rate": 0.352941
+              },
+              "at_screening_80": {
+                "threshold": 0.113014,
+                "precision": 0.347826,
+                "recall": 0.806723,
+                "f1": 0.486076,
+                "sensitivity": 0.806723,
+                "specificity": 0.948907,
+                "positive_predicted_rate": 0.075783,
+                "confusion_matrix": {
+                  "tn": 3343,
+                  "fp": 180,
+                  "fn": 23,
+                  "tp": 96
+                },
+                "accuracy": 0.944261,
+                "false_positive_rate": 0.051093,
+                "false_negative_rate": 0.193277
+              }
+            }
+          },
+          "outcome_subtype": {
+            "dialysis_initiation": {
+              "positives": 60,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.438449,
+              "median_predicted_prob": 0.368932,
+              "sensitivity_at_max_f1": 0.65,
+              "sensitivity_at_screening_80": 0.816667,
+              "sensitivity_at_0_50": 0.383333,
+              "vs_all_negatives_pr_auc": 0.448044,
+              "vs_all_negatives_roc_auc": 0.978925
+            },
+            "kidney_failure": {
+              "positives": 36,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.381911,
+              "median_predicted_prob": 0.389831,
+              "sensitivity_at_max_f1": 0.694444,
+              "sensitivity_at_screening_80": 0.833333,
+              "sensitivity_at_0_50": 0.277778,
+              "vs_all_negatives_pr_auc": 0.288175,
+              "vs_all_negatives_roc_auc": 0.976439
+            },
+            "ckd_category_worsening_25": {
+              "positives": 34,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.276008,
+              "median_predicted_prob": 0.328413,
+              "sensitivity_at_max_f1": 0.558824,
+              "sensitivity_at_screening_80": 0.823529,
+              "sensitivity_at_0_50": 0.058824,
+              "vs_all_negatives_pr_auc": 0.135312,
+              "vs_all_negatives_roc_auc": 0.968444
+            },
+            "sustained_egfr_decline_30": {
+              "positives": 27,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.243769,
+              "median_predicted_prob": 0.285714,
+              "sensitivity_at_max_f1": 0.481481,
+              "sensitivity_at_screening_80": 0.62963,
+              "sensitivity_at_0_50": 0.074074,
+              "vs_all_negatives_pr_auc": 0.092852,
+              "vs_all_negatives_roc_auc": 0.944861
+            }
+          }
+        }
+      },
+      "xgboost": {
+        "calibration_method": "platt",
+        "calibrated_artifact_path": "models/module11/horizon_90d/calibrated_xgboost.joblib",
+        "pr_auc": 0.550309,
+        "roc_auc": 0.971025,
+        "brier_score": 0.017558,
+        "ece": 0.004322,
+        "calibration_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 5225,
+            "mean_prob": 0.004555,
+            "empirical_rate": 0.005167
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 156,
+            "mean_prob": 0.141491,
+            "empirical_rate": 0.153846
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 66,
+            "mean_prob": 0.240526,
+            "empirical_rate": 0.272727
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 65,
+            "mean_prob": 0.343851,
+            "empirical_rate": 0.415385
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 51,
+            "mean_prob": 0.447769,
+            "empirical_rate": 0.372549
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 23,
+            "mean_prob": 0.5478,
+            "empirical_rate": 0.652174
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 21,
+            "mean_prob": 0.650579,
+            "empirical_rate": 0.52381
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 16,
+            "mean_prob": 0.730975,
+            "empirical_rate": 0.9375
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 1,
+            "mean_prob": 0.801077,
+            "empirical_rate": 1.0
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 0,
+            "mean_prob": null,
+            "empirical_rate": null
+          }
+        ],
+        "thresholds": {
+          "default_0_50": {
+            "threshold": 0.5,
+            "precision": 0.688525,
+            "recall": 0.267516,
+            "f1": 0.385321,
+            "sensitivity": 0.267516,
+            "specificity": 0.996525,
+            "positive_predicted_rate": 0.010846,
+            "confusion_matrix": {
+              "tn": 5448,
+              "fp": 19,
+              "fn": 115,
+              "tp": 42
+            },
+            "accuracy": 0.976174,
+            "false_positive_rate": 0.003475,
+            "false_negative_rate": 0.732484
+          },
+          "max_f1": {
+            "threshold": 0.240188,
+            "precision": 0.480392,
+            "recall": 0.624204,
+            "f1": 0.542936,
+            "sensitivity": 0.624204,
+            "specificity": 0.980611,
+            "positive_predicted_rate": 0.036273,
+            "confusion_matrix": {
+              "tn": 5361,
+              "fp": 106,
+              "fn": 59,
+              "tp": 98
+            },
+            "accuracy": 0.970661,
+            "false_positive_rate": 0.019389,
+            "false_negative_rate": 0.375796
+          },
+          "high_sensitivity_screening": {
+            "threshold": 0.123298,
+            "precision": 0.355301,
+            "recall": 0.789809,
+            "f1": 0.490119,
+            "sensitivity": 0.789809,
+            "specificity": 0.958844,
+            "positive_predicted_rate": 0.062055,
+            "confusion_matrix": {
+              "tn": 5242,
+              "fp": 225,
+              "fn": 33,
+              "tp": 124
+            },
+            "accuracy": 0.954125,
+            "false_positive_rate": 0.041156,
+            "false_negative_rate": 0.210191
+          }
+        },
+        "validation_vs_test": {
+          "validation_pr_auc": 0.573782,
+          "test_pr_auc": 0.550309,
+          "pr_auc_delta": -0.023473,
+          "validation_roc_auc": 0.968875,
+          "test_roc_auc": 0.971025,
+          "roc_auc_delta": 0.00215,
+          "validation_brier": 0.02009,
+          "test_brier": 0.017558,
+          "brier_delta": -0.002532,
+          "validation_ece": 0.003602,
+          "test_ece": 0.004322,
+          "ece_delta": 0.00072,
+          "validation_f1_at_max_f1": 0.568849,
+          "test_f1_at_frozen_max_f1": 0.542936,
+          "validation_recall_at_screening": 0.801105,
+          "test_recall_at_frozen_screening": 0.789809
+        },
+        "subgroups": {
+          "confirmed_ckd_stage": {
+            "G1": {
+              "count": 207,
+              "positives": 0,
+              "negatives": 207,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            },
+            "G2": {
+              "count": 572,
+              "positives": 1,
+              "negatives": 571,
+              "positive_rate_pct": 0.175,
+              "sufficient_sample": false,
+              "pr_auc": 0.025641,
+              "roc_auc": 0.93345,
+              "brier_score": 0.001867,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "positive_predicted_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 571,
+                  "fp": 0,
+                  "fn": 1,
+                  "tp": 0
+                },
+                "accuracy": 0.998252,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 0.998249,
+                "positive_predicted_rate": 0.001748,
+                "confusion_matrix": {
+                  "tn": 570,
+                  "fp": 1,
+                  "fn": 1,
+                  "tp": 0
+                },
+                "accuracy": 0.996503,
+                "false_positive_rate": 0.001751,
+                "false_negative_rate": 1.0
+              }
+            },
+            "G3a": {
+              "count": 682,
+              "positives": 6,
+              "negatives": 676,
+              "positive_rate_pct": 0.88,
+              "sufficient_sample": false,
+              "pr_auc": 0.433331,
+              "roc_auc": 0.987179,
+              "brier_score": 0.007143,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.4,
+                "recall": 0.333333,
+                "f1": 0.363636,
+                "sensitivity": 0.333333,
+                "specificity": 0.995562,
+                "positive_predicted_rate": 0.007331,
+                "confusion_matrix": {
+                  "tn": 673,
+                  "fp": 3,
+                  "fn": 4,
+                  "tp": 2
+                },
+                "accuracy": 0.989736,
+                "false_positive_rate": 0.004438,
+                "false_negative_rate": 0.666667
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.2,
+                "recall": 0.333333,
+                "f1": 0.25,
+                "sensitivity": 0.333333,
+                "specificity": 0.988166,
+                "positive_predicted_rate": 0.014663,
+                "confusion_matrix": {
+                  "tn": 668,
+                  "fp": 8,
+                  "fn": 4,
+                  "tp": 2
+                },
+                "accuracy": 0.982405,
+                "false_positive_rate": 0.011834,
+                "false_negative_rate": 0.666667
+              }
+            },
+            "G3b": {
+              "count": 1017,
+              "positives": 36,
+              "negatives": 981,
+              "positive_rate_pct": 3.54,
+              "sufficient_sample": true,
+              "pr_auc": 0.508778,
+              "roc_auc": 0.94855,
+              "brier_score": 0.022927,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.425532,
+                "recall": 0.555556,
+                "f1": 0.481928,
+                "sensitivity": 0.555556,
+                "specificity": 0.972477,
+                "positive_predicted_rate": 0.046214,
+                "confusion_matrix": {
+                  "tn": 954,
+                  "fp": 27,
+                  "fn": 16,
+                  "tp": 20
+                },
+                "accuracy": 0.957719,
+                "false_positive_rate": 0.027523,
+                "false_negative_rate": 0.444444
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.405405,
+                "recall": 0.833333,
+                "f1": 0.545455,
+                "sensitivity": 0.833333,
+                "specificity": 0.955148,
+                "positive_predicted_rate": 0.072763,
+                "confusion_matrix": {
+                  "tn": 937,
+                  "fp": 44,
+                  "fn": 6,
+                  "tp": 30
+                },
+                "accuracy": 0.950836,
+                "false_positive_rate": 0.044852,
+                "false_negative_rate": 0.166667
+              }
+            },
+            "G4": {
+              "count": 852,
+              "positives": 53,
+              "negatives": 799,
+              "positive_rate_pct": 6.221,
+              "sufficient_sample": true,
+              "pr_auc": 0.469316,
+              "roc_auc": 0.931542,
+              "brier_score": 0.042154,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.466667,
+                "recall": 0.660377,
+                "f1": 0.546875,
+                "sensitivity": 0.660377,
+                "specificity": 0.949937,
+                "positive_predicted_rate": 0.088028,
+                "confusion_matrix": {
+                  "tn": 759,
+                  "fp": 40,
+                  "fn": 18,
+                  "tp": 35
+                },
+                "accuracy": 0.931925,
+                "false_positive_rate": 0.050063,
+                "false_negative_rate": 0.339623
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.311111,
+                "recall": 0.792453,
+                "f1": 0.446809,
+                "sensitivity": 0.792453,
+                "specificity": 0.883605,
+                "positive_predicted_rate": 0.158451,
+                "confusion_matrix": {
+                  "tn": 706,
+                  "fp": 93,
+                  "fn": 11,
+                  "tp": 42
+                },
+                "accuracy": 0.877934,
+                "false_positive_rate": 0.116395,
+                "false_negative_rate": 0.207547
+              }
+            },
+            "G5": {
+              "count": 529,
+              "positives": 61,
+              "negatives": 468,
+              "positive_rate_pct": 11.531,
+              "sufficient_sample": true,
+              "pr_auc": 0.66255,
+              "roc_auc": 0.912358,
+              "brier_score": 0.063471,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.532468,
+                "recall": 0.672131,
+                "f1": 0.594203,
+                "sensitivity": 0.672131,
+                "specificity": 0.923077,
+                "positive_predicted_rate": 0.145558,
+                "confusion_matrix": {
+                  "tn": 432,
+                  "fp": 36,
+                  "fn": 20,
+                  "tp": 41
+                },
+                "accuracy": 0.89414,
+                "false_positive_rate": 0.076923,
+                "false_negative_rate": 0.327869
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.387597,
+                "recall": 0.819672,
+                "f1": 0.526316,
+                "sensitivity": 0.819672,
+                "specificity": 0.831197,
+                "positive_predicted_rate": 0.243856,
+                "confusion_matrix": {
+                  "tn": 389,
+                  "fp": 79,
+                  "fn": 11,
+                  "tp": 50
+                },
+                "accuracy": 0.829868,
+                "false_positive_rate": 0.168803,
+                "false_negative_rate": 0.180328
+              }
+            },
+            "UNCONFIRMED": {
+              "count": 1765,
+              "positives": 0,
+              "negatives": 1765,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            }
+          },
+          "diabetes_status": {
+            "non_diabetic": {
+              "count": 3305,
+              "positives": 78,
+              "negatives": 3227,
+              "positive_rate_pct": 2.36,
+              "sufficient_sample": true,
+              "pr_auc": 0.487577,
+              "roc_auc": 0.971765,
+              "brier_score": 0.015781,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.460784,
+                "recall": 0.602564,
+                "f1": 0.522222,
+                "sensitivity": 0.602564,
+                "specificity": 0.982956,
+                "positive_predicted_rate": 0.030862,
+                "confusion_matrix": {
+                  "tn": 3172,
+                  "fp": 55,
+                  "fn": 31,
+                  "tp": 47
+                },
+                "accuracy": 0.973979,
+                "false_positive_rate": 0.017044,
+                "false_negative_rate": 0.397436
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.350575,
+                "recall": 0.782051,
+                "f1": 0.484127,
+                "sensitivity": 0.782051,
+                "specificity": 0.964983,
+                "positive_predicted_rate": 0.052648,
+                "confusion_matrix": {
+                  "tn": 3114,
+                  "fp": 113,
+                  "fn": 17,
+                  "tp": 61
+                },
+                "accuracy": 0.960666,
+                "false_positive_rate": 0.035017,
+                "false_negative_rate": 0.217949
+              }
+            },
+            "diabetic": {
+              "count": 2319,
+              "positives": 79,
+              "negatives": 2240,
+              "positive_rate_pct": 3.407,
+              "sufficient_sample": true,
+              "pr_auc": 0.614137,
+              "roc_auc": 0.969558,
+              "brier_score": 0.020091,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.5,
+                "recall": 0.64557,
+                "f1": 0.563536,
+                "sensitivity": 0.64557,
+                "specificity": 0.977232,
+                "positive_predicted_rate": 0.043984,
+                "confusion_matrix": {
+                  "tn": 2189,
+                  "fp": 51,
+                  "fn": 28,
+                  "tp": 51
+                },
+                "accuracy": 0.965934,
+                "false_positive_rate": 0.022768,
+                "false_negative_rate": 0.35443
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.36,
+                "recall": 0.797468,
+                "f1": 0.496063,
+                "sensitivity": 0.797468,
+                "specificity": 0.95,
+                "positive_predicted_rate": 0.075464,
+                "confusion_matrix": {
+                  "tn": 2128,
+                  "fp": 112,
+                  "fn": 16,
+                  "tp": 63
+                },
+                "accuracy": 0.944804,
+                "false_positive_rate": 0.05,
+                "false_negative_rate": 0.202532
+              }
+            }
+          },
+          "hypertension_status": {
+            "normotensive": {
+              "count": 1982,
+              "positives": 38,
+              "negatives": 1944,
+              "positive_rate_pct": 1.917,
+              "sufficient_sample": true,
+              "pr_auc": 0.593499,
+              "roc_auc": 0.979072,
+              "brier_score": 0.011818,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.52381,
+                "recall": 0.578947,
+                "f1": 0.55,
+                "sensitivity": 0.578947,
+                "specificity": 0.989712,
+                "positive_predicted_rate": 0.021191,
+                "confusion_matrix": {
+                  "tn": 1924,
+                  "fp": 20,
+                  "fn": 16,
+                  "tp": 22
+                },
+                "accuracy": 0.981837,
+                "false_positive_rate": 0.010288,
+                "false_negative_rate": 0.421053
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.383562,
+                "recall": 0.736842,
+                "f1": 0.504505,
+                "sensitivity": 0.736842,
+                "specificity": 0.976852,
+                "positive_predicted_rate": 0.036831,
+                "confusion_matrix": {
+                  "tn": 1899,
+                  "fp": 45,
+                  "fn": 10,
+                  "tp": 28
+                },
+                "accuracy": 0.97225,
+                "false_positive_rate": 0.023148,
+                "false_negative_rate": 0.263158
+              }
+            },
+            "hypertensive": {
+              "count": 3642,
+              "positives": 119,
+              "negatives": 3523,
+              "positive_rate_pct": 3.267,
+              "sufficient_sample": true,
+              "pr_auc": 0.537728,
+              "roc_auc": 0.967011,
+              "brier_score": 0.020682,
+              "at_max_f1": {
+                "threshold": 0.240188,
+                "precision": 0.469136,
+                "recall": 0.638655,
+                "f1": 0.540925,
+                "sensitivity": 0.638655,
+                "specificity": 0.975589,
+                "positive_predicted_rate": 0.044481,
+                "confusion_matrix": {
+                  "tn": 3437,
+                  "fp": 86,
+                  "fn": 43,
+                  "tp": 76
+                },
+                "accuracy": 0.96458,
+                "false_positive_rate": 0.024411,
+                "false_negative_rate": 0.361345
+              },
+              "at_screening_80": {
+                "threshold": 0.123298,
+                "precision": 0.347826,
+                "recall": 0.806723,
+                "f1": 0.486076,
+                "sensitivity": 0.806723,
+                "specificity": 0.948907,
+                "positive_predicted_rate": 0.075783,
+                "confusion_matrix": {
+                  "tn": 3343,
+                  "fp": 180,
+                  "fn": 23,
+                  "tp": 96
+                },
+                "accuracy": 0.944261,
+                "false_positive_rate": 0.051093,
+                "false_negative_rate": 0.193277
+              }
+            }
+          },
+          "outcome_subtype": {
+            "dialysis_initiation": {
+              "positives": 60,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.40176,
+              "median_predicted_prob": 0.354801,
+              "sensitivity_at_max_f1": 0.666667,
+              "sensitivity_at_screening_80": 0.816667,
+              "sensitivity_at_0_50": 0.366667,
+              "vs_all_negatives_pr_auc": 0.487001,
+              "vs_all_negatives_roc_auc": 0.978925
+            },
+            "kidney_failure": {
+              "positives": 36,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.403856,
+              "median_predicted_prob": 0.425406,
+              "sensitivity_at_max_f1": 0.777778,
+              "sensitivity_at_screening_80": 0.888889,
+              "sensitivity_at_0_50": 0.333333,
+              "vs_all_negatives_pr_auc": 0.342408,
+              "vs_all_negatives_roc_auc": 0.97993
+            },
+            "ckd_category_worsening_25": {
+              "positives": 34,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.28127,
+              "median_predicted_prob": 0.285491,
+              "sensitivity_at_max_f1": 0.529412,
+              "sensitivity_at_screening_80": 0.764706,
+              "sensitivity_at_0_50": 0.117647,
+              "vs_all_negatives_pr_auc": 0.137812,
+              "vs_all_negatives_roc_auc": 0.969684
+            },
+            "sustained_egfr_decline_30": {
+              "positives": 27,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.241957,
+              "median_predicted_prob": 0.177286,
+              "sensitivity_at_max_f1": 0.444444,
+              "sensitivity_at_screening_80": 0.62963,
+              "sensitivity_at_0_50": 0.148148,
+              "vs_all_negatives_pr_auc": 0.095828,
+              "vs_all_negatives_roc_auc": 0.943283
+            }
+          }
+        }
+      }
+    },
+    "plots": {
+      "confusion_matrices": "docs/plots/horizon_90d_test_confusion_matrices.svg",
+      "reliability_diagram": "docs/plots/horizon_90d_test_reliability.svg",
+      "pr_roc_curves": "docs/plots/horizon_90d_test_pr_roc_curves.svg"
+    }
+  },
+  "180d": {
+    "horizon_days": 180,
+    "test_examples": 5126,
+    "test_patients": 1441,
+    "test_positives": 545,
+    "test_negatives": 4581,
+    "test_prevalence_pct": 10.6321,
+    "integrity_verified": {
+      "horizon_days": 180,
+      "test_parquet_path": "data/processed/v1.1/ml_datasets/horizon_180d/test.parquet",
+      "test_parquet_sha256": "b7eea1ef34a6a181a08825208ff33ad625edbd38a95f97a78cf1e1dbf44b6ff4",
+      "manifest_sha256_match": true,
+      "config_locks_match": true,
+      "artifact_sha256": {
+        "logistic_regression.joblib": "f03c878bdab4c1ac9ea49d059656062f2ecfcfc5b172a4ce3eea2c0e6717fb31",
+        "calibrated_logistic_regression.joblib": "5509e5f670e3629865d163cbe533def8aab6f71dc34e7cba01870dd3b5bb5eae",
+        "random_forest.joblib": "987721d634dca3b8569b1d5a5767f914fe65ea328edde36acc7eea7396372860",
+        "calibrated_random_forest.joblib": "9052ef22f7b5a74984f2706f60f35c2b1e21fa29987637cd54c12a29e36a88d3",
+        "xgboost.joblib": "15d888c15bbf80c55c46f9afde7594c78a12cd9ff3acfe39705fdaa8f7603d50",
+        "calibrated_xgboost.joblib": "f2f1a87a7977d2f85ac05702eb2f92caa3e95264aaad7bb5310d6c1bae227d24"
+      }
+    },
+    "selected_model_prior": "xgboost",
+    "test_rankings": {
+      "best_pr_auc_model": "xgboost",
+      "best_calibrated_brier_model": "xgboost",
+      "best_screening_precision_model": "random_forest"
+    },
+    "models": {
+      "logistic_regression": {
+        "calibration_method": "isotonic",
+        "calibrated_artifact_path": "models/module11/horizon_180d/calibrated_logistic_regression.joblib",
+        "pr_auc": 0.661836,
+        "roc_auc": 0.948753,
+        "brier_score": 0.049536,
+        "ece": 0.006857,
+        "calibration_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 4122,
+            "mean_prob": 0.016646,
+            "empirical_rate": 0.015041
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 151,
+            "mean_prob": 0.154284,
+            "empirical_rate": 0.152318
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 119,
+            "mean_prob": 0.252831,
+            "empirical_rate": 0.159664
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 141,
+            "mean_prob": 0.350974,
+            "empirical_rate": 0.382979
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 95,
+            "mean_prob": 0.45488,
+            "empirical_rate": 0.431579
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 121,
+            "mean_prob": 0.552468,
+            "empirical_rate": 0.578512
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 97,
+            "mean_prob": 0.637995,
+            "empirical_rate": 0.639175
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 237,
+            "mean_prob": 0.758698,
+            "empirical_rate": 0.772152
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 43,
+            "mean_prob": 0.813234,
+            "empirical_rate": 0.72093
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 0,
+            "mean_prob": null,
+            "empirical_rate": null
+          }
+        ],
+        "thresholds": {
+          "default_0_50": {
+            "threshold": 0.5,
+            "precision": 0.694779,
+            "recall": 0.634862,
+            "f1": 0.663471,
+            "sensitivity": 0.634862,
+            "specificity": 0.966819,
+            "positive_predicted_rate": 0.097152,
+            "confusion_matrix": {
+              "tn": 4429,
+              "fp": 152,
+              "fn": 199,
+              "tp": 346
+            },
+            "accuracy": 0.931526,
+            "false_positive_rate": 0.033181,
+            "false_negative_rate": 0.365138
+          },
+          "max_f1": {
+            "threshold": 0.427711,
+            "precision": 0.672101,
+            "recall": 0.680734,
+            "f1": 0.67639,
+            "sensitivity": 0.680734,
+            "specificity": 0.960489,
+            "positive_predicted_rate": 0.107686,
+            "confusion_matrix": {
+              "tn": 4400,
+              "fp": 181,
+              "fn": 174,
+              "tp": 371
+            },
+            "accuracy": 0.930745,
+            "false_positive_rate": 0.039511,
+            "false_negative_rate": 0.319266
+          },
+          "high_sensitivity_screening": {
+            "threshold": 0.269663,
+            "precision": 0.600817,
+            "recall": 0.809174,
+            "f1": 0.689601,
+            "sensitivity": 0.809174,
+            "specificity": 0.93604,
+            "positive_predicted_rate": 0.143192,
+            "confusion_matrix": {
+              "tn": 4288,
+              "fp": 293,
+              "fn": 104,
+              "tp": 441
+            },
+            "accuracy": 0.922552,
+            "false_positive_rate": 0.06396,
+            "false_negative_rate": 0.190826
+          }
+        },
+        "validation_vs_test": {
+          "validation_pr_auc": 0.690353,
+          "test_pr_auc": 0.661836,
+          "pr_auc_delta": -0.028517,
+          "validation_roc_auc": 0.946502,
+          "test_roc_auc": 0.948753,
+          "roc_auc_delta": 0.002251,
+          "validation_brier": 0.05739,
+          "test_brier": 0.049536,
+          "brier_delta": -0.007854,
+          "validation_ece": 0.009096,
+          "test_ece": 0.006857,
+          "ece_delta": -0.002239,
+          "validation_f1_at_max_f1": 0.685116,
+          "test_f1_at_frozen_max_f1": 0.67639,
+          "validation_recall_at_screening": 0.804044,
+          "test_recall_at_frozen_screening": 0.809174
+        },
+        "subgroups": {
+          "confirmed_ckd_stage": {
+            "G1": {
+              "count": 195,
+              "positives": 3,
+              "negatives": 192,
+              "positive_rate_pct": 1.538,
+              "sufficient_sample": false,
+              "pr_auc": 0.212963,
+              "roc_auc": 0.927951,
+              "brier_score": 0.018889,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 0.989583,
+                "positive_predicted_rate": 0.010256,
+                "confusion_matrix": {
+                  "tn": 190,
+                  "fp": 2,
+                  "fn": 3,
+                  "tp": 0
+                },
+                "accuracy": 0.974359,
+                "false_positive_rate": 0.010417,
+                "false_negative_rate": 1.0
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.333333,
+                "recall": 0.333333,
+                "f1": 0.333333,
+                "sensitivity": 0.333333,
+                "specificity": 0.989583,
+                "positive_predicted_rate": 0.015385,
+                "confusion_matrix": {
+                  "tn": 190,
+                  "fp": 2,
+                  "fn": 2,
+                  "tp": 1
+                },
+                "accuracy": 0.979487,
+                "false_positive_rate": 0.010417,
+                "false_negative_rate": 0.666667
+              }
+            },
+            "G2": {
+              "count": 526,
+              "positives": 24,
+              "negatives": 502,
+              "positive_rate_pct": 4.563,
+              "sufficient_sample": true,
+              "pr_auc": 0.426683,
+              "roc_auc": 0.856034,
+              "brier_score": 0.036893,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.346154,
+                "recall": 0.375,
+                "f1": 0.36,
+                "sensitivity": 0.375,
+                "specificity": 0.966135,
+                "positive_predicted_rate": 0.04943,
+                "confusion_matrix": {
+                  "tn": 485,
+                  "fp": 17,
+                  "fn": 15,
+                  "tp": 9
+                },
+                "accuracy": 0.939163,
+                "false_positive_rate": 0.033865,
+                "false_negative_rate": 0.625
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.4,
+                "recall": 0.5,
+                "f1": 0.444444,
+                "sensitivity": 0.5,
+                "specificity": 0.964143,
+                "positive_predicted_rate": 0.057034,
+                "confusion_matrix": {
+                  "tn": 484,
+                  "fp": 18,
+                  "fn": 12,
+                  "tp": 12
+                },
+                "accuracy": 0.942966,
+                "false_positive_rate": 0.035857,
+                "false_negative_rate": 0.5
+              }
+            },
+            "G3a": {
+              "count": 639,
+              "positives": 41,
+              "negatives": 598,
+              "positive_rate_pct": 6.416,
+              "sufficient_sample": true,
+              "pr_auc": 0.626897,
+              "roc_auc": 0.918896,
+              "brier_score": 0.032924,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.617021,
+                "recall": 0.707317,
+                "f1": 0.659091,
+                "sensitivity": 0.707317,
+                "specificity": 0.9699,
+                "positive_predicted_rate": 0.073552,
+                "confusion_matrix": {
+                  "tn": 580,
+                  "fp": 18,
+                  "fn": 12,
+                  "tp": 29
+                },
+                "accuracy": 0.953052,
+                "false_positive_rate": 0.0301,
+                "false_negative_rate": 0.292683
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.589286,
+                "recall": 0.804878,
+                "f1": 0.680412,
+                "sensitivity": 0.804878,
+                "specificity": 0.961538,
+                "positive_predicted_rate": 0.087637,
+                "confusion_matrix": {
+                  "tn": 575,
+                  "fp": 23,
+                  "fn": 8,
+                  "tp": 33
+                },
+                "accuracy": 0.951487,
+                "false_positive_rate": 0.038462,
+                "false_negative_rate": 0.195122
+              }
+            },
+            "G3b": {
+              "count": 921,
+              "positives": 117,
+              "negatives": 804,
+              "positive_rate_pct": 12.704,
+              "sufficient_sample": true,
+              "pr_auc": 0.681784,
+              "roc_auc": 0.929631,
+              "brier_score": 0.057093,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.720721,
+                "recall": 0.683761,
+                "f1": 0.701754,
+                "sensitivity": 0.683761,
+                "specificity": 0.961443,
+                "positive_predicted_rate": 0.120521,
+                "confusion_matrix": {
+                  "tn": 773,
+                  "fp": 31,
+                  "fn": 37,
+                  "tp": 80
+                },
+                "accuracy": 0.926167,
+                "false_positive_rate": 0.038557,
+                "false_negative_rate": 0.316239
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.649254,
+                "recall": 0.74359,
+                "f1": 0.693227,
+                "sensitivity": 0.74359,
+                "specificity": 0.941542,
+                "positive_predicted_rate": 0.145494,
+                "confusion_matrix": {
+                  "tn": 757,
+                  "fp": 47,
+                  "fn": 30,
+                  "tp": 87
+                },
+                "accuracy": 0.916395,
+                "false_positive_rate": 0.058458,
+                "false_negative_rate": 0.25641
+              }
+            },
+            "G4": {
+              "count": 766,
+              "positives": 218,
+              "negatives": 548,
+              "positive_rate_pct": 28.46,
+              "sufficient_sample": true,
+              "pr_auc": 0.755757,
+              "roc_auc": 0.905913,
+              "brier_score": 0.108377,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.739336,
+                "recall": 0.715596,
+                "f1": 0.727273,
+                "sensitivity": 0.715596,
+                "specificity": 0.899635,
+                "positive_predicted_rate": 0.275457,
+                "confusion_matrix": {
+                  "tn": 493,
+                  "fp": 55,
+                  "fn": 62,
+                  "tp": 156
+                },
+                "accuracy": 0.847258,
+                "false_positive_rate": 0.100365,
+                "false_negative_rate": 0.284404
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.667857,
+                "recall": 0.857798,
+                "f1": 0.751004,
+                "sensitivity": 0.857798,
+                "specificity": 0.830292,
+                "positive_predicted_rate": 0.365535,
+                "confusion_matrix": {
+                  "tn": 455,
+                  "fp": 93,
+                  "fn": 31,
+                  "tp": 187
+                },
+                "accuracy": 0.83812,
+                "false_positive_rate": 0.169708,
+                "false_negative_rate": 0.142202
+              }
+            },
+            "G5": {
+              "count": 463,
+              "positives": 142,
+              "negatives": 321,
+              "positive_rate_pct": 30.67,
+              "sufficient_sample": true,
+              "pr_auc": 0.617683,
+              "roc_auc": 0.811603,
+              "brier_score": 0.156068,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.638158,
+                "recall": 0.683099,
+                "f1": 0.659864,
+                "sensitivity": 0.683099,
+                "specificity": 0.82866,
+                "positive_predicted_rate": 0.328294,
+                "confusion_matrix": {
+                  "tn": 266,
+                  "fp": 55,
+                  "fn": 45,
+                  "tp": 97
+                },
+                "accuracy": 0.784017,
+                "false_positive_rate": 0.17134,
+                "false_negative_rate": 0.316901
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.530702,
+                "recall": 0.852113,
+                "f1": 0.654054,
+                "sensitivity": 0.852113,
+                "specificity": 0.666667,
+                "positive_predicted_rate": 0.492441,
+                "confusion_matrix": {
+                  "tn": 214,
+                  "fp": 107,
+                  "fn": 21,
+                  "tp": 121
+                },
+                "accuracy": 0.723542,
+                "false_positive_rate": 0.333333,
+                "false_negative_rate": 0.147887
+              }
+            },
+            "UNCONFIRMED": {
+              "count": 1616,
+              "positives": 0,
+              "negatives": 1616,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            }
+          },
+          "diabetes_status": {
+            "non_diabetic": {
+              "count": 3012,
+              "positives": 268,
+              "negatives": 2744,
+              "positive_rate_pct": 8.898,
+              "sufficient_sample": true,
+              "pr_auc": 0.625203,
+              "roc_auc": 0.951552,
+              "brier_score": 0.043494,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.642066,
+                "recall": 0.649254,
+                "f1": 0.64564,
+                "sensitivity": 0.649254,
+                "specificity": 0.96465,
+                "positive_predicted_rate": 0.089973,
+                "confusion_matrix": {
+                  "tn": 2647,
+                  "fp": 97,
+                  "fn": 94,
+                  "tp": 174
+                },
+                "accuracy": 0.936587,
+                "false_positive_rate": 0.03535,
+                "false_negative_rate": 0.350746
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.59944,
+                "recall": 0.798507,
+                "f1": 0.6848,
+                "sensitivity": 0.798507,
+                "specificity": 0.947886,
+                "positive_predicted_rate": 0.118526,
+                "confusion_matrix": {
+                  "tn": 2601,
+                  "fp": 143,
+                  "fn": 54,
+                  "tp": 214
+                },
+                "accuracy": 0.934595,
+                "false_positive_rate": 0.052114,
+                "false_negative_rate": 0.201493
+              }
+            },
+            "diabetic": {
+              "count": 2114,
+              "positives": 277,
+              "negatives": 1837,
+              "positive_rate_pct": 13.103,
+              "sufficient_sample": true,
+              "pr_auc": 0.703227,
+              "roc_auc": 0.944166,
+              "brier_score": 0.058144,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.701068,
+                "recall": 0.711191,
+                "f1": 0.706093,
+                "sensitivity": 0.711191,
+                "specificity": 0.954273,
+                "positive_predicted_rate": 0.132923,
+                "confusion_matrix": {
+                  "tn": 1753,
+                  "fp": 84,
+                  "fn": 80,
+                  "tp": 197
+                },
+                "accuracy": 0.922422,
+                "false_positive_rate": 0.045727,
+                "false_negative_rate": 0.288809
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.602122,
+                "recall": 0.819495,
+                "f1": 0.69419,
+                "sensitivity": 0.819495,
+                "specificity": 0.918345,
+                "positive_predicted_rate": 0.178335,
+                "confusion_matrix": {
+                  "tn": 1687,
+                  "fp": 150,
+                  "fn": 50,
+                  "tp": 227
+                },
+                "accuracy": 0.905393,
+                "false_positive_rate": 0.081655,
+                "false_negative_rate": 0.180505
+              }
+            }
+          },
+          "hypertension_status": {
+            "normotensive": {
+              "count": 1803,
+              "positives": 116,
+              "negatives": 1687,
+              "positive_rate_pct": 6.434,
+              "sufficient_sample": true,
+              "pr_auc": 0.654435,
+              "roc_auc": 0.962237,
+              "brier_score": 0.031749,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.613139,
+                "recall": 0.724138,
+                "f1": 0.664032,
+                "sensitivity": 0.724138,
+                "specificity": 0.968583,
+                "positive_predicted_rate": 0.075984,
+                "confusion_matrix": {
+                  "tn": 1634,
+                  "fp": 53,
+                  "fn": 32,
+                  "tp": 84
+                },
+                "accuracy": 0.952856,
+                "false_positive_rate": 0.031417,
+                "false_negative_rate": 0.275862
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.56213,
+                "recall": 0.818966,
+                "f1": 0.666667,
+                "sensitivity": 0.818966,
+                "specificity": 0.956135,
+                "positive_predicted_rate": 0.093733,
+                "confusion_matrix": {
+                  "tn": 1613,
+                  "fp": 74,
+                  "fn": 21,
+                  "tp": 95
+                },
+                "accuracy": 0.94731,
+                "false_positive_rate": 0.043865,
+                "false_negative_rate": 0.181034
+              }
+            },
+            "hypertensive": {
+              "count": 3323,
+              "positives": 429,
+              "negatives": 2894,
+              "positive_rate_pct": 12.91,
+              "sufficient_sample": true,
+              "pr_auc": 0.66564,
+              "roc_auc": 0.94002,
+              "brier_score": 0.059187,
+              "at_max_f1": {
+                "threshold": 0.427711,
+                "precision": 0.691566,
+                "recall": 0.668998,
+                "f1": 0.680095,
+                "sensitivity": 0.668998,
+                "specificity": 0.955771,
+                "positive_predicted_rate": 0.124887,
+                "confusion_matrix": {
+                  "tn": 2766,
+                  "fp": 128,
+                  "fn": 142,
+                  "tp": 287
+                },
+                "accuracy": 0.918748,
+                "false_positive_rate": 0.044229,
+                "false_negative_rate": 0.331002
+              },
+              "at_screening_80": {
+                "threshold": 0.269663,
+                "precision": 0.612389,
+                "recall": 0.806527,
+                "f1": 0.696177,
+                "sensitivity": 0.806527,
+                "specificity": 0.924326,
+                "positive_predicted_rate": 0.170027,
+                "confusion_matrix": {
+                  "tn": 2675,
+                  "fp": 219,
+                  "fn": 83,
+                  "tp": 346
+                },
+                "accuracy": 0.909118,
+                "false_positive_rate": 0.075674,
+                "false_negative_rate": 0.193473
+              }
+            }
+          },
+          "outcome_subtype": {
+            "dialysis_initiation": {
+              "positives": 115,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.512807,
+              "median_predicted_prob": 0.510101,
+              "sensitivity_at_max_f1": 0.686957,
+              "sensitivity_at_screening_80": 0.834783,
+              "sensitivity_at_0_50": 0.582609,
+              "vs_all_negatives_pr_auc": 0.27023,
+              "vs_all_negatives_roc_auc": 0.958209
+            },
+            "kidney_failure": {
+              "positives": 144,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.566861,
+              "median_predicted_prob": 0.637931,
+              "sensitivity_at_max_f1": 0.708333,
+              "sensitivity_at_screening_80": 0.840278,
+              "sensitivity_at_0_50": 0.694444,
+              "vs_all_negatives_pr_auc": 0.398167,
+              "vs_all_negatives_roc_auc": 0.965056
+            },
+            "ckd_category_worsening_25": {
+              "positives": 120,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.5584,
+              "median_predicted_prob": 0.705882,
+              "sensitivity_at_max_f1": 0.716667,
+              "sensitivity_at_screening_80": 0.791667,
+              "sensitivity_at_0_50": 0.675,
+              "vs_all_negatives_pr_auc": 0.367214,
+              "vs_all_negatives_roc_auc": 0.945902
+            },
+            "sustained_egfr_decline_30": {
+              "positives": 166,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.510176,
+              "median_predicted_prob": 0.594203,
+              "sensitivity_at_max_f1": 0.626506,
+              "sensitivity_at_screening_80": 0.777108,
+              "sensitivity_at_0_50": 0.590361,
+              "vs_all_negatives_pr_auc": 0.381809,
+              "vs_all_negatives_roc_auc": 0.930122
+            }
+          }
+        }
+      },
+      "random_forest": {
+        "calibration_method": "isotonic",
+        "calibrated_artifact_path": "models/module11/horizon_180d/calibrated_random_forest.joblib",
+        "pr_auc": 0.779423,
+        "roc_auc": 0.96518,
+        "brier_score": 0.040628,
+        "ece": 0.006207,
+        "calibration_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 4136,
+            "mean_prob": 0.009678,
+            "empirical_rate": 0.008704
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 160,
+            "mean_prob": 0.146164,
+            "empirical_rate": 0.1375
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 118,
+            "mean_prob": 0.228164,
+            "empirical_rate": 0.254237
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 98,
+            "mean_prob": 0.337684,
+            "empirical_rate": 0.336735
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 91,
+            "mean_prob": 0.461021,
+            "empirical_rate": 0.428571
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 118,
+            "mean_prob": 0.556652,
+            "empirical_rate": 0.5
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 42,
+            "mean_prob": 0.622509,
+            "empirical_rate": 0.547619
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 128,
+            "mean_prob": 0.746098,
+            "empirical_rate": 0.765625
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 109,
+            "mean_prob": 0.866525,
+            "empirical_rate": 0.825688
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 126,
+            "mean_prob": 0.940479,
+            "empirical_rate": 0.912698
+          }
+        ],
+        "thresholds": {
+          "default_0_50": {
+            "threshold": 0.5,
+            "precision": 0.736138,
+            "recall": 0.706422,
+            "f1": 0.720974,
+            "sensitivity": 0.706422,
+            "specificity": 0.969876,
+            "positive_predicted_rate": 0.102029,
+            "confusion_matrix": {
+              "tn": 4443,
+              "fp": 138,
+              "fn": 160,
+              "tp": 385
+            },
+            "accuracy": 0.941865,
+            "false_positive_rate": 0.030124,
+            "false_negative_rate": 0.293578
+          },
+          "max_f1": {
+            "threshold": 0.470588,
+            "precision": 0.710616,
+            "recall": 0.761468,
+            "f1": 0.735164,
+            "sensitivity": 0.761468,
+            "specificity": 0.963108,
+            "positive_predicted_rate": 0.113929,
+            "confusion_matrix": {
+              "tn": 4412,
+              "fp": 169,
+              "fn": 130,
+              "tp": 415
+            },
+            "accuracy": 0.94167,
+            "false_positive_rate": 0.036892,
+            "false_negative_rate": 0.238532
+          },
+          "high_sensitivity_screening": {
+            "threshold": 0.361314,
+            "precision": 0.690554,
+            "recall": 0.777982,
+            "f1": 0.731665,
+            "sensitivity": 0.777982,
+            "specificity": 0.958524,
+            "positive_predicted_rate": 0.119782,
+            "confusion_matrix": {
+              "tn": 4391,
+              "fp": 190,
+              "fn": 121,
+              "tp": 424
+            },
+            "accuracy": 0.939329,
+            "false_positive_rate": 0.041476,
+            "false_negative_rate": 0.222018
+          }
+        },
+        "validation_vs_test": {
+          "validation_pr_auc": 0.800624,
+          "test_pr_auc": 0.779423,
+          "pr_auc_delta": -0.021201,
+          "validation_roc_auc": 0.965314,
+          "test_roc_auc": 0.96518,
+          "roc_auc_delta": -0.000134,
+          "validation_brier": 0.045277,
+          "test_brier": 0.040628,
+          "brier_delta": -0.004649,
+          "validation_ece": 0.005033,
+          "test_ece": 0.006207,
+          "ece_delta": 0.001174,
+          "validation_f1_at_max_f1": 0.757414,
+          "test_f1_at_frozen_max_f1": 0.735164,
+          "validation_recall_at_screening": 0.822706,
+          "test_recall_at_frozen_screening": 0.777982
+        },
+        "subgroups": {
+          "confirmed_ckd_stage": {
+            "G1": {
+              "count": 195,
+              "positives": 3,
+              "negatives": 192,
+              "positive_rate_pct": 1.538,
+              "sufficient_sample": false,
+              "pr_auc": 0.473423,
+              "roc_auc": 0.822917,
+              "brier_score": 0.0115,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "positive_predicted_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 192,
+                  "fp": 0,
+                  "fn": 3,
+                  "tp": 0
+                },
+                "accuracy": 0.984615,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "positive_predicted_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 192,
+                  "fp": 0,
+                  "fn": 3,
+                  "tp": 0
+                },
+                "accuracy": 0.984615,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0
+              }
+            },
+            "G2": {
+              "count": 526,
+              "positives": 24,
+              "negatives": 502,
+              "positive_rate_pct": 4.563,
+              "sufficient_sample": true,
+              "pr_auc": 0.493482,
+              "roc_auc": 0.8916,
+              "brier_score": 0.029952,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.578947,
+                "recall": 0.458333,
+                "f1": 0.511628,
+                "sensitivity": 0.458333,
+                "specificity": 0.984064,
+                "positive_predicted_rate": 0.036122,
+                "confusion_matrix": {
+                  "tn": 494,
+                  "fp": 8,
+                  "fn": 13,
+                  "tp": 11
+                },
+                "accuracy": 0.960076,
+                "false_positive_rate": 0.015936,
+                "false_negative_rate": 0.541667
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.478261,
+                "recall": 0.458333,
+                "f1": 0.468085,
+                "sensitivity": 0.458333,
+                "specificity": 0.976096,
+                "positive_predicted_rate": 0.043726,
+                "confusion_matrix": {
+                  "tn": 490,
+                  "fp": 12,
+                  "fn": 13,
+                  "tp": 11
+                },
+                "accuracy": 0.952471,
+                "false_positive_rate": 0.023904,
+                "false_negative_rate": 0.541667
+              }
+            },
+            "G3a": {
+              "count": 639,
+              "positives": 41,
+              "negatives": 598,
+              "positive_rate_pct": 6.416,
+              "sufficient_sample": true,
+              "pr_auc": 0.690456,
+              "roc_auc": 0.946611,
+              "brier_score": 0.031069,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.666667,
+                "recall": 0.682927,
+                "f1": 0.674699,
+                "sensitivity": 0.682927,
+                "specificity": 0.976589,
+                "positive_predicted_rate": 0.065728,
+                "confusion_matrix": {
+                  "tn": 584,
+                  "fp": 14,
+                  "fn": 13,
+                  "tp": 28
+                },
+                "accuracy": 0.957746,
+                "false_positive_rate": 0.023411,
+                "false_negative_rate": 0.317073
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.617021,
+                "recall": 0.707317,
+                "f1": 0.659091,
+                "sensitivity": 0.707317,
+                "specificity": 0.9699,
+                "positive_predicted_rate": 0.073552,
+                "confusion_matrix": {
+                  "tn": 580,
+                  "fp": 18,
+                  "fn": 12,
+                  "tp": 29
+                },
+                "accuracy": 0.953052,
+                "false_positive_rate": 0.0301,
+                "false_negative_rate": 0.292683
+              }
+            },
+            "G3b": {
+              "count": 921,
+              "positives": 117,
+              "negatives": 804,
+              "positive_rate_pct": 12.704,
+              "sufficient_sample": true,
+              "pr_auc": 0.754168,
+              "roc_auc": 0.948378,
+              "brier_score": 0.050154,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.766355,
+                "recall": 0.700855,
+                "f1": 0.732143,
+                "sensitivity": 0.700855,
+                "specificity": 0.968905,
+                "positive_predicted_rate": 0.116178,
+                "confusion_matrix": {
+                  "tn": 779,
+                  "fp": 25,
+                  "fn": 35,
+                  "tp": 82
+                },
+                "accuracy": 0.934853,
+                "false_positive_rate": 0.031095,
+                "false_negative_rate": 0.299145
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.747748,
+                "recall": 0.709402,
+                "f1": 0.72807,
+                "sensitivity": 0.709402,
+                "specificity": 0.965174,
+                "positive_predicted_rate": 0.120521,
+                "confusion_matrix": {
+                  "tn": 776,
+                  "fp": 28,
+                  "fn": 34,
+                  "tp": 83
+                },
+                "accuracy": 0.932682,
+                "false_positive_rate": 0.034826,
+                "false_negative_rate": 0.290598
+              }
+            },
+            "G4": {
+              "count": 766,
+              "positives": 218,
+              "negatives": 548,
+              "positive_rate_pct": 28.46,
+              "sufficient_sample": true,
+              "pr_auc": 0.818188,
+              "roc_auc": 0.924973,
+              "brier_score": 0.097413,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.703557,
+                "recall": 0.816514,
+                "f1": 0.755839,
+                "sensitivity": 0.816514,
+                "specificity": 0.863139,
+                "positive_predicted_rate": 0.330287,
+                "confusion_matrix": {
+                  "tn": 473,
+                  "fp": 75,
+                  "fn": 40,
+                  "tp": 178
+                },
+                "accuracy": 0.849869,
+                "false_positive_rate": 0.136861,
+                "false_negative_rate": 0.183486
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.703422,
+                "recall": 0.848624,
+                "f1": 0.769231,
+                "sensitivity": 0.848624,
+                "specificity": 0.857664,
+                "positive_predicted_rate": 0.343342,
+                "confusion_matrix": {
+                  "tn": 470,
+                  "fp": 78,
+                  "fn": 33,
+                  "tp": 185
+                },
+                "accuracy": 0.855091,
+                "false_positive_rate": 0.142336,
+                "false_negative_rate": 0.151376
+              }
+            },
+            "G5": {
+              "count": 463,
+              "positives": 142,
+              "negatives": 321,
+              "positive_rate_pct": 30.67,
+              "sufficient_sample": true,
+              "pr_auc": 0.81323,
+              "roc_auc": 0.917566,
+              "brier_score": 0.107011,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.711656,
+                "recall": 0.816901,
+                "f1": 0.760656,
+                "sensitivity": 0.816901,
+                "specificity": 0.853583,
+                "positive_predicted_rate": 0.352052,
+                "confusion_matrix": {
+                  "tn": 274,
+                  "fp": 47,
+                  "fn": 26,
+                  "tp": 116
+                },
+                "accuracy": 0.842333,
+                "false_positive_rate": 0.146417,
+                "false_negative_rate": 0.183099
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.682353,
+                "recall": 0.816901,
+                "f1": 0.74359,
+                "sensitivity": 0.816901,
+                "specificity": 0.831776,
+                "positive_predicted_rate": 0.367171,
+                "confusion_matrix": {
+                  "tn": 267,
+                  "fp": 54,
+                  "fn": 26,
+                  "tp": 116
+                },
+                "accuracy": 0.827214,
+                "false_positive_rate": 0.168224,
+                "false_negative_rate": 0.183099
+              }
+            },
+            "UNCONFIRMED": {
+              "count": 1616,
+              "positives": 0,
+              "negatives": 1616,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            }
+          },
+          "diabetes_status": {
+            "non_diabetic": {
+              "count": 3012,
+              "positives": 268,
+              "negatives": 2744,
+              "positive_rate_pct": 8.898,
+              "sufficient_sample": true,
+              "pr_auc": 0.760778,
+              "roc_auc": 0.966785,
+              "brier_score": 0.036149,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.681063,
+                "recall": 0.764925,
+                "f1": 0.720562,
+                "sensitivity": 0.764925,
+                "specificity": 0.965015,
+                "positive_predicted_rate": 0.099934,
+                "confusion_matrix": {
+                  "tn": 2648,
+                  "fp": 96,
+                  "fn": 63,
+                  "tp": 205
+                },
+                "accuracy": 0.947211,
+                "false_positive_rate": 0.034985,
+                "false_negative_rate": 0.235075
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.661392,
+                "recall": 0.779851,
+                "f1": 0.715753,
+                "sensitivity": 0.779851,
+                "specificity": 0.961006,
+                "positive_predicted_rate": 0.104914,
+                "confusion_matrix": {
+                  "tn": 2637,
+                  "fp": 107,
+                  "fn": 59,
+                  "tp": 209
+                },
+                "accuracy": 0.944887,
+                "false_positive_rate": 0.038994,
+                "false_negative_rate": 0.220149
+              }
+            },
+            "diabetic": {
+              "count": 2114,
+              "positives": 277,
+              "negatives": 1837,
+              "positive_rate_pct": 13.103,
+              "sufficient_sample": true,
+              "pr_auc": 0.799284,
+              "roc_auc": 0.96228,
+              "brier_score": 0.04701,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.742049,
+                "recall": 0.758123,
+                "f1": 0.75,
+                "sensitivity": 0.758123,
+                "specificity": 0.960261,
+                "positive_predicted_rate": 0.133869,
+                "confusion_matrix": {
+                  "tn": 1764,
+                  "fp": 73,
+                  "fn": 67,
+                  "tp": 210
+                },
+                "accuracy": 0.933775,
+                "false_positive_rate": 0.039739,
+                "false_negative_rate": 0.241877
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.721477,
+                "recall": 0.776173,
+                "f1": 0.747826,
+                "sensitivity": 0.776173,
+                "specificity": 0.954818,
+                "positive_predicted_rate": 0.140965,
+                "confusion_matrix": {
+                  "tn": 1754,
+                  "fp": 83,
+                  "fn": 62,
+                  "tp": 215
+                },
+                "accuracy": 0.93141,
+                "false_positive_rate": 0.045182,
+                "false_negative_rate": 0.223827
+              }
+            }
+          },
+          "hypertension_status": {
+            "normotensive": {
+              "count": 1803,
+              "positives": 116,
+              "negatives": 1687,
+              "positive_rate_pct": 6.434,
+              "sufficient_sample": true,
+              "pr_auc": 0.785424,
+              "roc_auc": 0.975403,
+              "brier_score": 0.025494,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.701613,
+                "recall": 0.75,
+                "f1": 0.725,
+                "sensitivity": 0.75,
+                "specificity": 0.978068,
+                "positive_predicted_rate": 0.068774,
+                "confusion_matrix": {
+                  "tn": 1650,
+                  "fp": 37,
+                  "fn": 29,
+                  "tp": 87
+                },
+                "accuracy": 0.963394,
+                "false_positive_rate": 0.021932,
+                "false_negative_rate": 0.25
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.679688,
+                "recall": 0.75,
+                "f1": 0.713115,
+                "sensitivity": 0.75,
+                "specificity": 0.975697,
+                "positive_predicted_rate": 0.070993,
+                "confusion_matrix": {
+                  "tn": 1646,
+                  "fp": 41,
+                  "fn": 29,
+                  "tp": 87
+                },
+                "accuracy": 0.961176,
+                "false_positive_rate": 0.024303,
+                "false_negative_rate": 0.25
+              }
+            },
+            "hypertensive": {
+              "count": 3323,
+              "positives": 429,
+              "negatives": 2894,
+              "positive_rate_pct": 12.91,
+              "sufficient_sample": true,
+              "pr_auc": 0.777917,
+              "roc_auc": 0.958439,
+              "brier_score": 0.048839,
+              "at_max_f1": {
+                "threshold": 0.470588,
+                "precision": 0.713043,
+                "recall": 0.764569,
+                "f1": 0.737908,
+                "sensitivity": 0.764569,
+                "specificity": 0.954388,
+                "positive_predicted_rate": 0.138429,
+                "confusion_matrix": {
+                  "tn": 2762,
+                  "fp": 132,
+                  "fn": 101,
+                  "tp": 328
+                },
+                "accuracy": 0.929883,
+                "false_positive_rate": 0.045612,
+                "false_negative_rate": 0.235431
+              },
+              "at_screening_80": {
+                "threshold": 0.361314,
+                "precision": 0.693416,
+                "recall": 0.785548,
+                "f1": 0.736612,
+                "sensitivity": 0.785548,
+                "specificity": 0.948514,
+                "positive_predicted_rate": 0.146253,
+                "confusion_matrix": {
+                  "tn": 2745,
+                  "fp": 149,
+                  "fn": 92,
+                  "tp": 337
+                },
+                "accuracy": 0.927475,
+                "false_positive_rate": 0.051486,
+                "false_negative_rate": 0.214452
+              }
+            }
+          },
+          "outcome_subtype": {
+            "dialysis_initiation": {
+              "positives": 115,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.649428,
+              "median_predicted_prob": 0.709497,
+              "sensitivity_at_max_f1": 0.791304,
+              "sensitivity_at_screening_80": 0.791304,
+              "sensitivity_at_0_50": 0.695652,
+              "vs_all_negatives_pr_auc": 0.511417,
+              "vs_all_negatives_roc_auc": 0.976765
+            },
+            "kidney_failure": {
+              "positives": 144,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.734948,
+              "median_predicted_prob": 0.875274,
+              "sensitivity_at_max_f1": 0.833333,
+              "sensitivity_at_screening_80": 0.861111,
+              "sensitivity_at_0_50": 0.798611,
+              "vs_all_negatives_pr_auc": 0.676005,
+              "vs_all_negatives_roc_auc": 0.978838
+            },
+            "ckd_category_worsening_25": {
+              "positives": 120,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.611611,
+              "median_predicted_prob": 0.709497,
+              "sensitivity_at_max_f1": 0.725,
+              "sensitivity_at_screening_80": 0.725,
+              "sensitivity_at_0_50": 0.658333,
+              "vs_all_negatives_pr_auc": 0.45807,
+              "vs_all_negatives_roc_auc": 0.958053
+            },
+            "sustained_egfr_decline_30": {
+              "positives": 166,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.56743,
+              "median_predicted_prob": 0.620301,
+              "sensitivity_at_max_f1": 0.704819,
+              "sensitivity_at_screening_80": 0.73494,
+              "sensitivity_at_0_50": 0.668675,
+              "vs_all_negatives_pr_auc": 0.443642,
+              "vs_all_negatives_roc_auc": 0.950457
+            }
+          }
+        }
+      },
+      "xgboost": {
+        "calibration_method": "platt",
+        "calibrated_artifact_path": "models/module11/horizon_180d/calibrated_xgboost.joblib",
+        "pr_auc": 0.792988,
+        "roc_auc": 0.967626,
+        "brier_score": 0.04043,
+        "ece": 0.010308,
+        "calibration_bins": [
+          {
+            "bin_low": 0.0,
+            "bin_high": 0.1,
+            "count": 4144,
+            "mean_prob": 0.009864,
+            "empirical_rate": 0.007481
+          },
+          {
+            "bin_low": 0.1,
+            "bin_high": 0.2,
+            "count": 175,
+            "mean_prob": 0.144723,
+            "empirical_rate": 0.165714
+          },
+          {
+            "bin_low": 0.2,
+            "bin_high": 0.3,
+            "count": 107,
+            "mean_prob": 0.247039,
+            "empirical_rate": 0.224299
+          },
+          {
+            "bin_low": 0.3,
+            "bin_high": 0.4,
+            "count": 82,
+            "mean_prob": 0.344181,
+            "empirical_rate": 0.426829
+          },
+          {
+            "bin_low": 0.4,
+            "bin_high": 0.5,
+            "count": 80,
+            "mean_prob": 0.44977,
+            "empirical_rate": 0.4625
+          },
+          {
+            "bin_low": 0.5,
+            "bin_high": 0.6,
+            "count": 73,
+            "mean_prob": 0.547437,
+            "empirical_rate": 0.369863
+          },
+          {
+            "bin_low": 0.6,
+            "bin_high": 0.7,
+            "count": 110,
+            "mean_prob": 0.651685,
+            "empirical_rate": 0.6
+          },
+          {
+            "bin_low": 0.7,
+            "bin_high": 0.8,
+            "count": 121,
+            "mean_prob": 0.752342,
+            "empirical_rate": 0.719008
+          },
+          {
+            "bin_low": 0.8,
+            "bin_high": 0.9,
+            "count": 188,
+            "mean_prob": 0.854111,
+            "empirical_rate": 0.87766
+          },
+          {
+            "bin_low": 0.9,
+            "bin_high": 1.0,
+            "count": 46,
+            "mean_prob": 0.914011,
+            "empirical_rate": 0.956522
+          }
+        ],
+        "thresholds": {
+          "default_0_50": {
+            "threshold": 0.5,
+            "precision": 0.723048,
+            "recall": 0.713761,
+            "f1": 0.718375,
+            "sensitivity": 0.713761,
+            "specificity": 0.967474,
+            "positive_predicted_rate": 0.104955,
+            "confusion_matrix": {
+              "tn": 4432,
+              "fp": 149,
+              "fn": 156,
+              "tp": 389
+            },
+            "accuracy": 0.940499,
+            "false_positive_rate": 0.032526,
+            "false_negative_rate": 0.286239
+          },
+          "max_f1": {
+            "threshold": 0.432791,
+            "precision": 0.699491,
+            "recall": 0.755963,
+            "f1": 0.726631,
+            "sensitivity": 0.755963,
+            "specificity": 0.961362,
+            "positive_predicted_rate": 0.114904,
+            "confusion_matrix": {
+              "tn": 4404,
+              "fp": 177,
+              "fn": 133,
+              "tp": 412
+            },
+            "accuracy": 0.939524,
+            "false_positive_rate": 0.038638,
+            "false_negative_rate": 0.244037
+          },
+          "high_sensitivity_screening": {
+            "threshold": 0.391906,
+            "precision": 0.684295,
+            "recall": 0.783486,
+            "f1": 0.730539,
+            "sensitivity": 0.783486,
+            "specificity": 0.956996,
+            "positive_predicted_rate": 0.121732,
+            "confusion_matrix": {
+              "tn": 4384,
+              "fp": 197,
+              "fn": 118,
+              "tp": 427
+            },
+            "accuracy": 0.938549,
+            "false_positive_rate": 0.043004,
+            "false_negative_rate": 0.216514
+          }
+        },
+        "validation_vs_test": {
+          "validation_pr_auc": 0.81626,
+          "test_pr_auc": 0.792988,
+          "pr_auc_delta": -0.023272,
+          "validation_roc_auc": 0.966129,
+          "test_roc_auc": 0.967626,
+          "roc_auc_delta": 0.001497,
+          "validation_brier": 0.044958,
+          "test_brier": 0.04043,
+          "brier_delta": -0.004528,
+          "validation_ece": 0.008096,
+          "test_ece": 0.010308,
+          "ece_delta": 0.002212,
+          "validation_f1_at_max_f1": 0.757079,
+          "test_f1_at_frozen_max_f1": 0.726631,
+          "validation_recall_at_screening": 0.800933,
+          "test_recall_at_frozen_screening": 0.783486
+        },
+        "subgroups": {
+          "confirmed_ckd_stage": {
+            "G1": {
+              "count": 195,
+              "positives": 3,
+              "negatives": 192,
+              "positive_rate_pct": 1.538,
+              "sufficient_sample": false,
+              "pr_auc": 0.719298,
+              "roc_auc": 0.972222,
+              "brier_score": 0.010163,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "sensitivity": 0.0,
+                "specificity": 1.0,
+                "positive_predicted_rate": 0.0,
+                "confusion_matrix": {
+                  "tn": 192,
+                  "fp": 0,
+                  "fn": 3,
+                  "tp": 0
+                },
+                "accuracy": 0.984615,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 1.0
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 1.0,
+                "recall": 0.333333,
+                "f1": 0.5,
+                "sensitivity": 0.333333,
+                "specificity": 1.0,
+                "positive_predicted_rate": 0.005128,
+                "confusion_matrix": {
+                  "tn": 192,
+                  "fp": 0,
+                  "fn": 2,
+                  "tp": 1
+                },
+                "accuracy": 0.989744,
+                "false_positive_rate": 0.0,
+                "false_negative_rate": 0.666667
+              }
+            },
+            "G2": {
+              "count": 526,
+              "positives": 24,
+              "negatives": 502,
+              "positive_rate_pct": 4.563,
+              "sufficient_sample": true,
+              "pr_auc": 0.548534,
+              "roc_auc": 0.903469,
+              "brier_score": 0.031096,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.478261,
+                "recall": 0.458333,
+                "f1": 0.468085,
+                "sensitivity": 0.458333,
+                "specificity": 0.976096,
+                "positive_predicted_rate": 0.043726,
+                "confusion_matrix": {
+                  "tn": 490,
+                  "fp": 12,
+                  "fn": 13,
+                  "tp": 11
+                },
+                "accuracy": 0.952471,
+                "false_positive_rate": 0.023904,
+                "false_negative_rate": 0.541667
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.478261,
+                "recall": 0.458333,
+                "f1": 0.468085,
+                "sensitivity": 0.458333,
+                "specificity": 0.976096,
+                "positive_predicted_rate": 0.043726,
+                "confusion_matrix": {
+                  "tn": 490,
+                  "fp": 12,
+                  "fn": 13,
+                  "tp": 11
+                },
+                "accuracy": 0.952471,
+                "false_positive_rate": 0.023904,
+                "false_negative_rate": 0.541667
+              }
+            },
+            "G3a": {
+              "count": 639,
+              "positives": 41,
+              "negatives": 598,
+              "positive_rate_pct": 6.416,
+              "sufficient_sample": true,
+              "pr_auc": 0.724699,
+              "roc_auc": 0.953585,
+              "brier_score": 0.029592,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.638298,
+                "recall": 0.731707,
+                "f1": 0.681818,
+                "sensitivity": 0.731707,
+                "specificity": 0.971572,
+                "positive_predicted_rate": 0.073552,
+                "confusion_matrix": {
+                  "tn": 581,
+                  "fp": 17,
+                  "fn": 11,
+                  "tp": 30
+                },
+                "accuracy": 0.956182,
+                "false_positive_rate": 0.028428,
+                "false_negative_rate": 0.268293
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.627451,
+                "recall": 0.780488,
+                "f1": 0.695652,
+                "sensitivity": 0.780488,
+                "specificity": 0.968227,
+                "positive_predicted_rate": 0.079812,
+                "confusion_matrix": {
+                  "tn": 579,
+                  "fp": 19,
+                  "fn": 9,
+                  "tp": 32
+                },
+                "accuracy": 0.956182,
+                "false_positive_rate": 0.031773,
+                "false_negative_rate": 0.219512
+              }
+            },
+            "G3b": {
+              "count": 921,
+              "positives": 117,
+              "negatives": 804,
+              "positive_rate_pct": 12.704,
+              "sufficient_sample": true,
+              "pr_auc": 0.785404,
+              "roc_auc": 0.95027,
+              "brier_score": 0.049907,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.75,
+                "recall": 0.717949,
+                "f1": 0.733624,
+                "sensitivity": 0.717949,
+                "specificity": 0.965174,
+                "positive_predicted_rate": 0.121607,
+                "confusion_matrix": {
+                  "tn": 776,
+                  "fp": 28,
+                  "fn": 33,
+                  "tp": 84
+                },
+                "accuracy": 0.933768,
+                "false_positive_rate": 0.034826,
+                "false_negative_rate": 0.282051
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.733333,
+                "recall": 0.752137,
+                "f1": 0.742616,
+                "sensitivity": 0.752137,
+                "specificity": 0.960199,
+                "positive_predicted_rate": 0.130293,
+                "confusion_matrix": {
+                  "tn": 772,
+                  "fp": 32,
+                  "fn": 29,
+                  "tp": 88
+                },
+                "accuracy": 0.933768,
+                "false_positive_rate": 0.039801,
+                "false_negative_rate": 0.247863
+              }
+            },
+            "G4": {
+              "count": 766,
+              "positives": 218,
+              "negatives": 548,
+              "positive_rate_pct": 28.46,
+              "sufficient_sample": true,
+              "pr_auc": 0.827438,
+              "roc_auc": 0.928029,
+              "brier_score": 0.096872,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.715447,
+                "recall": 0.807339,
+                "f1": 0.758621,
+                "sensitivity": 0.807339,
+                "specificity": 0.872263,
+                "positive_predicted_rate": 0.321149,
+                "confusion_matrix": {
+                  "tn": 478,
+                  "fp": 70,
+                  "fn": 42,
+                  "tp": 176
+                },
+                "accuracy": 0.853786,
+                "false_positive_rate": 0.127737,
+                "false_negative_rate": 0.192661
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.695312,
+                "recall": 0.816514,
+                "f1": 0.751055,
+                "sensitivity": 0.816514,
+                "specificity": 0.857664,
+                "positive_predicted_rate": 0.334204,
+                "confusion_matrix": {
+                  "tn": 470,
+                  "fp": 78,
+                  "fn": 40,
+                  "tp": 178
+                },
+                "accuracy": 0.845953,
+                "false_positive_rate": 0.142336,
+                "false_negative_rate": 0.183486
+              }
+            },
+            "G5": {
+              "count": 463,
+              "positives": 142,
+              "negatives": 321,
+              "positive_rate_pct": 30.67,
+              "sufficient_sample": true,
+              "pr_auc": 0.825589,
+              "roc_auc": 0.919069,
+              "brier_score": 0.10761,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.689441,
+                "recall": 0.78169,
+                "f1": 0.732673,
+                "sensitivity": 0.78169,
+                "specificity": 0.844237,
+                "positive_predicted_rate": 0.347732,
+                "confusion_matrix": {
+                  "tn": 271,
+                  "fp": 50,
+                  "fn": 31,
+                  "tp": 111
+                },
+                "accuracy": 0.825054,
+                "false_positive_rate": 0.155763,
+                "false_negative_rate": 0.21831
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.676301,
+                "recall": 0.823944,
+                "f1": 0.742857,
+                "sensitivity": 0.823944,
+                "specificity": 0.825545,
+                "positive_predicted_rate": 0.37365,
+                "confusion_matrix": {
+                  "tn": 265,
+                  "fp": 56,
+                  "fn": 25,
+                  "tp": 117
+                },
+                "accuracy": 0.825054,
+                "false_positive_rate": 0.174455,
+                "false_negative_rate": 0.176056
+              }
+            },
+            "UNCONFIRMED": {
+              "count": 1616,
+              "positives": 0,
+              "negatives": 1616,
+              "positive_rate_pct": 0.0,
+              "sufficient_sample": false,
+              "pr_auc": null,
+              "roc_auc": null
+            }
+          },
+          "diabetes_status": {
+            "non_diabetic": {
+              "count": 3012,
+              "positives": 268,
+              "negatives": 2744,
+              "positive_rate_pct": 8.898,
+              "sufficient_sample": true,
+              "pr_auc": 0.77359,
+              "roc_auc": 0.969192,
+              "brier_score": 0.035993,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.668852,
+                "recall": 0.761194,
+                "f1": 0.712042,
+                "sensitivity": 0.761194,
+                "specificity": 0.963192,
+                "positive_predicted_rate": 0.101262,
+                "confusion_matrix": {
+                  "tn": 2643,
+                  "fp": 101,
+                  "fn": 64,
+                  "tp": 204
+                },
+                "accuracy": 0.945219,
+                "false_positive_rate": 0.036808,
+                "false_negative_rate": 0.238806
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.661392,
+                "recall": 0.779851,
+                "f1": 0.715753,
+                "sensitivity": 0.779851,
+                "specificity": 0.961006,
+                "positive_predicted_rate": 0.104914,
+                "confusion_matrix": {
+                  "tn": 2637,
+                  "fp": 107,
+                  "fn": 59,
+                  "tp": 209
+                },
+                "accuracy": 0.944887,
+                "false_positive_rate": 0.038994,
+                "false_negative_rate": 0.220149
+              }
+            },
+            "diabetic": {
+              "count": 2114,
+              "positives": 277,
+              "negatives": 1837,
+              "positive_rate_pct": 13.103,
+              "sufficient_sample": true,
+              "pr_auc": 0.813737,
+              "roc_auc": 0.964927,
+              "brier_score": 0.046753,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.732394,
+                "recall": 0.750903,
+                "f1": 0.741533,
+                "sensitivity": 0.750903,
+                "specificity": 0.958628,
+                "positive_predicted_rate": 0.134342,
+                "confusion_matrix": {
+                  "tn": 1761,
+                  "fp": 76,
+                  "fn": 69,
+                  "tp": 208
+                },
+                "accuracy": 0.93141,
+                "false_positive_rate": 0.041372,
+                "false_negative_rate": 0.249097
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.707792,
+                "recall": 0.787004,
+                "f1": 0.745299,
+                "sensitivity": 0.787004,
+                "specificity": 0.951007,
+                "positive_predicted_rate": 0.145695,
+                "confusion_matrix": {
+                  "tn": 1747,
+                  "fp": 90,
+                  "fn": 59,
+                  "tp": 218
+                },
+                "accuracy": 0.929518,
+                "false_positive_rate": 0.048993,
+                "false_negative_rate": 0.212996
+              }
+            }
+          },
+          "hypertension_status": {
+            "normotensive": {
+              "count": 1803,
+              "positives": 116,
+              "negatives": 1687,
+              "positive_rate_pct": 6.434,
+              "sufficient_sample": true,
+              "pr_auc": 0.819468,
+              "roc_auc": 0.978553,
+              "brier_score": 0.024805,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.693548,
+                "recall": 0.741379,
+                "f1": 0.716667,
+                "sensitivity": 0.741379,
+                "specificity": 0.977475,
+                "positive_predicted_rate": 0.068774,
+                "confusion_matrix": {
+                  "tn": 1649,
+                  "fp": 38,
+                  "fn": 30,
+                  "tp": 86
+                },
+                "accuracy": 0.962285,
+                "false_positive_rate": 0.022525,
+                "false_negative_rate": 0.258621
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.681818,
+                "recall": 0.775862,
+                "f1": 0.725806,
+                "sensitivity": 0.775862,
+                "specificity": 0.975104,
+                "positive_predicted_rate": 0.073211,
+                "confusion_matrix": {
+                  "tn": 1645,
+                  "fp": 42,
+                  "fn": 26,
+                  "tp": 90
+                },
+                "accuracy": 0.962285,
+                "false_positive_rate": 0.024896,
+                "false_negative_rate": 0.224138
+              }
+            },
+            "hypertensive": {
+              "count": 3323,
+              "positives": 429,
+              "negatives": 2894,
+              "positive_rate_pct": 12.91,
+              "sufficient_sample": true,
+              "pr_auc": 0.786976,
+              "roc_auc": 0.960755,
+              "brier_score": 0.048909,
+              "at_max_f1": {
+                "threshold": 0.432791,
+                "precision": 0.701075,
+                "recall": 0.759907,
+                "f1": 0.729306,
+                "sensitivity": 0.759907,
+                "specificity": 0.95197,
+                "positive_predicted_rate": 0.139934,
+                "confusion_matrix": {
+                  "tn": 2755,
+                  "fp": 139,
+                  "fn": 103,
+                  "tp": 326
+                },
+                "accuracy": 0.927174,
+                "false_positive_rate": 0.04803,
+                "false_negative_rate": 0.240093
+              },
+              "at_screening_80": {
+                "threshold": 0.391906,
+                "precision": 0.684959,
+                "recall": 0.785548,
+                "f1": 0.731813,
+                "sensitivity": 0.785548,
+                "specificity": 0.946441,
+                "positive_predicted_rate": 0.148059,
+                "confusion_matrix": {
+                  "tn": 2739,
+                  "fp": 155,
+                  "fn": 92,
+                  "tp": 337
+                },
+                "accuracy": 0.92567,
+                "false_positive_rate": 0.053559,
+                "false_negative_rate": 0.214452
+              }
+            }
+          },
+          "outcome_subtype": {
+            "dialysis_initiation": {
+              "positives": 115,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.646225,
+              "median_predicted_prob": 0.721983,
+              "sensitivity_at_max_f1": 0.747826,
+              "sensitivity_at_screening_80": 0.8,
+              "sensitivity_at_0_50": 0.704348,
+              "vs_all_negatives_pr_auc": 0.550315,
+              "vs_all_negatives_roc_auc": 0.977689
+            },
+            "kidney_failure": {
+              "positives": 144,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.723299,
+              "median_predicted_prob": 0.841521,
+              "sensitivity_at_max_f1": 0.840278,
+              "sensitivity_at_screening_80": 0.847222,
+              "sensitivity_at_0_50": 0.798611,
+              "vs_all_negatives_pr_auc": 0.711704,
+              "vs_all_negatives_roc_auc": 0.981748
+            },
+            "ckd_category_worsening_25": {
+              "positives": 120,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.599271,
+              "median_predicted_prob": 0.712014,
+              "sensitivity_at_max_f1": 0.725,
+              "sensitivity_at_screening_80": 0.775,
+              "sensitivity_at_0_50": 0.675,
+              "vs_all_negatives_pr_auc": 0.442926,
+              "vs_all_negatives_roc_auc": 0.960507
+            },
+            "sustained_egfr_decline_30": {
+              "positives": 166,
+              "sufficient_sample": true,
+              "mean_predicted_prob": 0.565945,
+              "median_predicted_prob": 0.677601,
+              "sensitivity_at_max_f1": 0.710843,
+              "sensitivity_at_screening_80": 0.722892,
+              "sensitivity_at_0_50": 0.674699,
+              "vs_all_negatives_pr_auc": 0.44333,
+              "vs_all_negatives_roc_auc": 0.95355
+            }
+          }
+        }
+      }
+    },
+    "plots": {
+      "confusion_matrices": "docs/plots/horizon_180d_test_confusion_matrices.svg",
+      "reliability_diagram": "docs/plots/horizon_180d_test_reliability.svg",
+      "pr_roc_curves": "docs/plots/horizon_180d_test_pr_roc_curves.svg"
+    }
+  },
+  "comparison_plot": "docs/plots/module11_step4_model_comparison.svg"
+}

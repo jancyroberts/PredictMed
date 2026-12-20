@@ -184,6 +184,7 @@ class KidneyObservationItem(BaseModel):
     encounter_id: str | None
     observed_at: datetime | None
     observed_at_raw: str | None
+    report_datetime: datetime | None = None
     test_code: str
     test_name: str
     result_value: float | None
@@ -200,6 +201,31 @@ class KidneyObservationItem(BaseModel):
     ingested_at: datetime
 
 
+class LatestBiomarkerMeasurement(BaseModel):
+    """Most recent available numeric measurement for a core kidney biomarker."""
+
+    test_code: str
+    label: str
+    available: bool
+    result_value: float | None = None
+    unit: str | None = None
+    observed_at: datetime | None = None
+    observed_at_raw: str | None = None
+
+
+class KidneyHistoryCoverage(BaseModel):
+    """Observed history span and adaptive chart range availability."""
+
+    earliest_observed_at: datetime | None = None
+    latest_observed_at: datetime | None = None
+    dated_observation_count: int = 0
+    span_days: int = 0
+    span_months: int = 0
+    available_ranges: list[Literal["ALL", "3M", "6M", "12M"]] = Field(
+        default_factory=lambda: ["ALL"]
+    )
+
+
 class KidneyObservationsSummary(BaseModel):
     """Summary counters for filtered kidney observations."""
 
@@ -208,6 +234,8 @@ class KidneyObservationsSummary(BaseModel):
     qualitative_count: int
     missing_reference_range_count: int
     missing_result_flag_count: int
+    latest_measurements: list[LatestBiomarkerMeasurement] | None = None
+    history_coverage: KidneyHistoryCoverage | None = None
 
 
 class KidneyObservationsResponse(BaseModel):

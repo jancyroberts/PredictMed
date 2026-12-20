@@ -8,36 +8,12 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from predictmed.schemas.renal import (
+    CORE_KIDNEY_TEST_CODES,
+    RENAL_PANEL_TEST_CODES,
+    normalize_unit_text,
+)
 from predictmed.timeline.schema import PatientTimeline
-
-
-CORE_KIDNEY_TEST_CODES: tuple[str, ...] = (
-    "EGFR",
-    "CREAT",
-    "UACR",
-    "UALB",
-    "UCREAT",
-    "UPROT",
-    "UPROT_DS",
-)
-
-RENAL_PANEL_TEST_CODES: frozenset[str] = frozenset(
-    {
-        *CORE_KIDNEY_TEST_CODES,
-        "BUN",
-        "UREA",
-        "NA",
-        "K",
-        "CL",
-        "HCO3",
-        "PHOS",
-        "CA",
-        "ALB",
-        "URIC",
-        "UPH",
-        "USG",
-    }
-)
 
 
 class KidneyObservation(BaseModel):
@@ -50,6 +26,8 @@ class KidneyObservation(BaseModel):
     encounter_id: str | None = None
     observed_at: datetime | date | None = None
     observed_at_raw: str | None = None
+    report_datetime: datetime | date | None = None
+    report_datetime_raw: str | None = None
     test_code: str
     test_name: str
     result_value: float | None = None
@@ -74,10 +52,23 @@ class KidneyObservationReport(BaseModel):
 
 
 def _normalize_unit_for_comparison(unit: str | None) -> str | None:
-    if unit is None:
+    return normalize_unit_text(unit)
+
+
+def _parse_report_datetime(raw_value: Any) -> datetime | None:
+    if raw_value is None:
         return None
-    normalized = unit.strip().replace("²", "2")
-    return " ".join(normalized.split()).lower()
+    if isinstance(raw_value, datetime):
+        return raw_value
+    if isinstance(raw_value, str):
+        stripped = raw_value.strip()
+        if not stripped:
+            return None
+        try:
+            return datetime.fromisoformat(stripped.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    return None
 
 
 def extract_kidney_observations(
@@ -109,12 +100,15 @@ def extract_kidney_observations(
         test_code = str(data["test_code"])
         unit = orig.get("unit") if "unit" in orig else data.get("unit")
 
+        raw_report_dt = orig.get("report_datetime") or data.get("report_datetime")
         obs = KidneyObservation(
             result_id=ev.source_record_id,
             lab_report_id=str(data["lab_report_id"]),
             encounter_id=ev.encounter_id,
             observed_at=ev.event_date,
             observed_at_raw=orig.get("collection_datetime") or data.get("collection_datetime"),
+            report_datetime=_parse_report_datetime(raw_report_dt),
+            report_datetime_raw=str(raw_report_dt) if raw_report_dt is not None else None,
             test_code=test_code,
             test_name=str(data["test_name"]),
             result_value=data.get("result_value"),

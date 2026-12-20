@@ -1,0 +1,179 @@
+/* Scoped animations exclusively for CKD Risk & Insights (Module 18.7.5 Unified Dashboard) */
+
+@keyframes pmCriPageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pmCriCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pmCriMemberFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pmCriShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.pm-cri-page {
+  animation: pmCriPageFadeUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pm-cri-member-switch {
+  animation: pmCriMemberFade 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pm-cri-card-stagger-1 {
+  animation: pmCriCardEntrance 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.pm-cri-card-stagger-2 {
+  animation: pmCriCardEntrance 320ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.pm-cri-card-stagger-3 {
+  animation: pmCriCardEntrance 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.pm-cri-card-stagger-4 {
+  animation: pmCriCardEntrance 320ms cubic-bezier(0.22, 1, 0.36, 1) 190ms both;
+}
+
+.pm-cri-risk-card-1 {
+  animation: pmCriCardEntrance 360ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+}
+
+.pm-cri-risk-card-2 {
+  animation: pmCriCardEntrance 360ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+}
+
+.pm-cri-interval-card {
+  animation: pmCriCardEntrance 360ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.pm-cri-card-hover {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
+}
+
+.pm-cri-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(15, 118, 110, 0.32);
+  box-shadow: 0 8px 20px -6px rgba(11, 27, 52, 0.09);
+}
+
+.pm-cri-btn {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.pm-cri-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -4px rgba(15, 118, 110, 0.25);
+}
+
+.pm-cri-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pm-cri-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-cri-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pm-cri-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-cri-accordion[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.pm-cri-accordion-inner {
+  overflow: hidden;
+}
+
+.pm-cri-bar-fill {
+  transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pm-cri-skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: pmCriShimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pm-cri-page,
+  .pm-cri-member-switch,
+  .pm-cri-card-stagger-1,
+  .pm-cri-card-stagger-2,
+  .pm-cri-card-stagger-3,
+  .pm-cri-card-stagger-4,
+  .pm-cri-risk-card-1,
+  .pm-cri-risk-card-2,
+  .pm-cri-interval-card,
+  .pm-cri-skeleton {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pm-cri-reveal,
+  .pm-cri-reveal-visible,
+  .pm-cri-card-hover,
+  .pm-cri-btn,
+  .pm-cri-accordion,
+  .pm-cri-bar-fill {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pm-cri-card-hover:hover,
+  .pm-cri-btn:hover:not(:disabled) {
+    transform: none !important;
+  }
+}

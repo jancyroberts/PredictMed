@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" style="font-family:Arial,sans-serif;background:#ffffff;">
+<text x="410.0" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">Test Set Calibration Reliability Curves — 90-Day Horizon</text>
+<text x="162.5" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Logistic Regression (platt)</text>
+<text x="162.5" y="70" text-anchor="middle" font-size="9.5" fill="#475569">Brier=0.0205  ECE=0.0070</text>
+<rect x="70" y="82" width="185" height="155" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="70" y1="237" x2="255" y2="82" stroke="#94a3b8" stroke-dasharray="4,4"/>
+<text x="70.0" y="250" text-anchor="middle" font-size="9" fill="#475569">0.0</text>
+<text x="65" y="240.0" text-anchor="end" font-size="9" fill="#475569">0.0</text>
+<text x="162.5" y="250" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+<text x="65" y="162.5" text-anchor="end" font-size="9" fill="#475569">0.5</text>
+<text x="255.0" y="250" text-anchor="middle" font-size="9" fill="#475569">1.0</text>
+<text x="65" y="85.0" text-anchor="end" font-size="9" fill="#475569">1.0</text>
+<polyline fill="none" stroke="#64748b" stroke-width="2" points="71.4,236.0 96.3,211.5 115.2,177.1 133.8,161.7 150.3,152.5 171.0,159.5 187.8,159.5 208.3,113.0 225.3,175.0 242.9,185.3"/>
+<circle cx="71.4" cy="236.0" r="3" fill="#64748b"/>
+<circle cx="96.3" cy="211.5" r="3" fill="#64748b"/>
+<circle cx="115.2" cy="177.1" r="3" fill="#64748b"/>
+<circle cx="133.8" cy="161.7" r="3" fill="#64748b"/>
+<circle cx="150.3" cy="152.5" r="3" fill="#64748b"/>
+<circle cx="171.0" cy="159.5" r="3" fill="#64748b"/>
+<circle cx="187.8" cy="159.5" r="3" fill="#64748b"/>
+<circle cx="208.3" cy="113.0" r="3" fill="#64748b"/>
+<circle cx="225.3" cy="175.0" r="3" fill="#64748b"/>
+<circle cx="242.9" cy="185.3" r="3" fill="#64748b"/>
+<text x="422.5" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Random Forest (isotonic)</text>
+<text x="422.5" y="70" text-anchor="middle" font-size="9.5" fill="#475569">Brier=0.0176  ECE=0.0033</text>
+<rect x="330" y="82" width="185" height="155" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="330" y1="237" x2="515" y2="82" stroke="#94a3b8" stroke-dasharray="4,4"/>
+<text x="330.0" y="250" text-anchor="middle" font-size="9" fill="#475569">0.0</text>
+<text x="325" y="240.0" text-anchor="end" font-size="9" fill="#475569">0.0</text>
+<text x="422.5" y="250" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+<text x="325" y="162.5" text-anchor="end" font-size="9" fill="#475569">0.5</text>
+<text x="515.0" y="250" text-anchor="middle" font-size="9" fill="#475569">1.0</text>
+<text x="325" y="85.0" text-anchor="end" font-size="9" fill="#475569">1.0</text>
+<polyline fill="none" stroke="#16a34a" stroke-width="2" points="330.8,236.2 353.3,216.8 372.0,196.6 395.2,179.7 411.3,140.8 431.5,169.2 452.3,130.4 466.7,117.8 484.2,82.0 512.4,99.2"/>
+<circle cx="330.8" cy="236.2" r="3" fill="#16a34a"/>
+<circle cx="353.3" cy="216.8" r="3" fill="#16a34a"/>
+<circle cx="372.0" cy="196.6" r="3" fill="#16a34a"/>
+<circle cx="395.2" cy="179.7" r="3" fill="#16a34a"/>
+<circle cx="411.3" cy="140.8" r="3" fill="#16a34a"/>
+<circle cx="431.5" cy="169.2" r="3" fill="#16a34a"/>
+<circle cx="452.3" cy="130.4" r="3" fill="#16a34a"/>
+<circle cx="466.7" cy="117.8" r="3" fill="#16a34a"/>
+<circle cx="484.2" cy="82.0" r="3" fill="#16a34a"/>
+<circle cx="512.4" cy="99.2" r="3" fill="#16a34a"/>
+<text x="682.5" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Xgboost (platt)</text>
+<text x="682.5" y="70" text-anchor="middle" font-size="9.5" fill="#475569">Brier=0.0176  ECE=0.0043</text>
+<rect x="590" y="82" width="185" height="155" fill="#f8fafc" stroke="#cbd5e1"/>
+<line x1="590" y1="237" x2="775" y2="82" stroke="#94a3b8" stroke-dasharray="4,4"/>
+<text x="590.0" y="250" text-anchor="middle" font-size="9" fill="#475569">0.0</text>
+<text x="585" y="240.0" text-anchor="end" font-size="9" fill="#475569">0.0</text>
+<text x="682.5" y="250" text-anchor="middle" font-size="9" fill="#475569">0.5</text>
+<text x="585" y="162.5" text-anchor="end" font-size="9" fill="#475569">0.5</text>
+<text x="775.0" y="250" text-anchor="middle" font-size="9" fill="#475569">1.0</text>
+<text x="585" y="85.0" text-anchor="end" font-size="9" fill="#475569">1.0</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="590.8,236.2 616.2,213.2 634.5,194.7 653.6,172.6 672.8,179.3 691.3,135.9 710.4,155.8 725.2,91.7 738.2,82.0"/>
+<circle cx="590.8" cy="236.2" r="3" fill="#2563eb"/>
+<circle cx="616.2" cy="213.2" r="3" fill="#2563eb"/>
+<circle cx="634.5" cy="194.7" r="3" fill="#2563eb"/>
+<circle cx="653.6" cy="172.6" r="3" fill="#2563eb"/>
+<circle cx="672.8" cy="179.3" r="3" fill="#2563eb"/>
+<circle cx="691.3" cy="135.9" r="3" fill="#2563eb"/>
+<circle cx="710.4" cy="155.8" r="3" fill="#2563eb"/>
+<circle cx="725.2" cy="91.7" r="3" fill="#2563eb"/>
+<circle cx="738.2" cy="82.0" r="3" fill="#2563eb"/>
+</svg>

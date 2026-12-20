@@ -5,9 +5,10 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Query
 
 from predictmed.api.dependencies import (
+    get_operational_store,
     get_repository,
     paginate_items,
-    require_existing_patient,
+    resolve_patient_source,
 )
 from predictmed.api.repository import PatientLakehouseRepository
 from predictmed.api.schemas import (
@@ -16,6 +17,7 @@ from predictmed.api.schemas import (
     PatientListResponse,
     PatientSummary,
 )
+from predictmed.care_management.operational_data import OperationalV11PatientDataStore
 
 router = APIRouter(prefix="/patients", tags=["Patients"])
 
@@ -89,7 +91,8 @@ def list_patients(
 def get_patient_detail(
     patient_id: str,
     repo: PatientLakehouseRepository = Depends(get_repository),
+    op_store: OperationalV11PatientDataStore | None = Depends(get_operational_store),
 ) -> PatientDetailResponse:
     """Return patient demographics, counts, data-quality warnings, and traceability."""
-    row = require_existing_patient(repo, patient_id)
+    row, _ = resolve_patient_source(repo, op_store, patient_id)
     return PatientDetailResponse.model_validate(row)
