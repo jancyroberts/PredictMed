@@ -29,10 +29,7 @@ import {
 } from '../components/riskInsights/useRiskInsightsAnimations'
 import { useCohort } from '../hooks/cohortContext'
 import { ApiClientError } from '../services/api'
-import {
-  fetchCareManagementMembers,
-  fetchMemberExplainability,
-} from '../services/careManagementService'
+import { fetchCareManagementMembers } from '../services/careManagementService'
 import {
   fetchEgfrForecast,
   fetchForecastPatientHistory,
@@ -48,7 +45,6 @@ import type {
   ForecastPatientHistoryResponse,
   ForecastResponse,
   KidneyObservationsResponse,
-  MemberExplainabilityResponse,
   PatientMlFeaturesResponse,
   PredictionResponse,
   UserRiskCategory,
@@ -162,7 +158,6 @@ function PredictionLoadingSkeletons({ memberId }: { memberId: string }) {
           <div className="pm-cri-skeleton h-28 rounded-xl" />
           <div className="pm-cri-skeleton h-28 rounded-xl" />
         </div>
-        <div className="pm-cri-skeleton mt-4 h-40 rounded-xl" />
       </div>
     </div>
   )
@@ -239,8 +234,6 @@ interface PredictionBundleState {
   forecast: ForecastResponse | null
   forecastError: { code: string; message: string; status: number | null } | null
   forecastHistory: ForecastPatientHistoryResponse | null
-  explainability: MemberExplainabilityResponse | null
-  explainabilityError: string | null
 }
 
 export function CkdRiskAndInsights() {
@@ -328,7 +321,7 @@ export function CkdRiskAndInsights() {
     kidneyObs: null,
   })
 
-  // Prediction, Forecast & XAI bundle (triggered on Run Prediction click; cleared on patient change)
+  // Prediction & Forecast bundle (triggered on Run Prediction click; cleared on patient change)
   const [bundle, setBundle] = useState<PredictionBundleState>({
     patientId: '',
     hasRun: false,
@@ -341,8 +334,6 @@ export function CkdRiskAndInsights() {
     forecast: null,
     forecastError: null,
     forecastHistory: null,
-    explainability: null,
-    explainabilityError: null,
   })
 
   const runAbortRef = useRef<AbortController | null>(null)
@@ -375,8 +366,6 @@ export function CkdRiskAndInsights() {
         forecast: null,
         forecastError: null,
         forecastHistory: null,
-        explainability: null,
-        explainabilityError: null,
       }))
       setClinicalState({
         patientId: activePatientId,
@@ -524,8 +513,6 @@ export function CkdRiskAndInsights() {
       forecast: null,
       forecastError: null,
       forecastHistory: null,
-      explainability: null,
-      explainabilityError: null,
     })
 
     // Ensure baseline features are available for Module 11
@@ -577,7 +564,7 @@ export function CkdRiskAndInsights() {
       return { prediction: pred, error: null, ineligible: [] }
     })()
 
-    const [predSettled, fcSettled, histSettled, xaiSettled] = await Promise.allSettled([
+    const [predSettled, fcSettled, histSettled] = await Promise.allSettled([
       predPromise,
       fetchEgfrForecast(
         {
@@ -589,7 +576,6 @@ export function CkdRiskAndInsights() {
         controller.signal,
       ),
       fetchForecastPatientHistory(targetId, null, controller.signal),
-      fetchMemberExplainability(targetId, controller.signal),
     ])
 
     if (controller.signal.aborted) {
@@ -632,15 +618,6 @@ export function CkdRiskAndInsights() {
     const forecastHistory =
       histSettled.status === 'fulfilled' ? histSettled.value : null
 
-    const explainability =
-      xaiSettled.status === 'fulfilled' ? xaiSettled.value : null
-    const explainabilityError =
-      xaiSettled.status === 'rejected'
-        ? xaiSettled.reason instanceof Error
-          ? xaiSettled.reason.message
-          : 'Explanation details are temporarily unavailable.'
-        : null
-
     setBundle({
       patientId: targetId,
       hasRun: true,
@@ -653,8 +630,6 @@ export function CkdRiskAndInsights() {
       forecast,
       forecastError,
       forecastHistory,
-      explainability,
-      explainabilityError,
     })
   }, [activePatientId, activeClinical?.featuresInfo, bundle.forecastHorizon])
 
@@ -1047,8 +1022,7 @@ export function CkdRiskAndInsights() {
             </h3>
             <p className="mx-auto mt-1 max-w-xl text-xs text-slate-600">
               Click <strong>Run Prediction</strong> to generate 90-day and 180-day CKD deterioration
-              risk estimates, view the future kidney-function forecast, and inspect the key
-              contributing factors.
+              risk estimates and view the future kidney-function forecast.
             </p>
           </section>
         ) : activeBundle.running ? (
@@ -1331,7 +1305,7 @@ export function CkdRiskAndInsights() {
               </section>
             </RevealSection>
 
-            {/* 6. UNDERSTANDING THIS PREDICTION — EXPLAINABLE AI */}
+            {/* 6. UNDERSTANDING THIS PREDICTION */}
             <RevealSection>
               <UnderstandingPredictionSection
                 memberId={activePatientId}
@@ -1342,8 +1316,6 @@ export function CkdRiskAndInsights() {
                 lastMeasurementDate={latestObservationDateAny}
                 featuresInfo={activeClinical?.featuresInfo ?? null}
                 prediction={activeBundle.prediction}
-                explainability={activeBundle.explainability}
-                explainabilityError={activeBundle.explainabilityError}
               />
             </RevealSection>
           </div>

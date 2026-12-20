@@ -14,7 +14,6 @@ import type {
   ForecastPatientHistoryResponse,
   ForecastResponse,
   KidneyObservationsResponse,
-  MemberExplainabilityResponse,
   PatientMlFeaturesResponse,
   PatientSummary,
   PredictionResponse,
@@ -121,7 +120,13 @@ function makeFeatures(pid: string): PatientMlFeaturesResponse {
         excluded_future_count: 0,
         excluded_delayed_report_count: 0,
       },
-      features: { latest_egfr: 38.0, latest_uacr: 215.4, age_years: 68 },
+      features: {
+        latest_egfr: 38.0,
+        latest_uacr: 215.4,
+        egfr_slope_per_year_365d: -4.2,
+        aki_history: 1,
+        age_years: 68,
+      },
       status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
       clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
       deployment_status: 'NON_CLINICAL',
@@ -151,7 +156,13 @@ function makeFeatures(pid: string): PatientMlFeaturesResponse {
         excluded_future_count: 0,
         excluded_delayed_report_count: 0,
       },
-      features: { latest_egfr: 8.1, latest_uacr: 420.0, age_years: 74 },
+      features: {
+        latest_egfr: 8.1,
+        latest_uacr: 420.0,
+        egfr_slope_per_year_365d: -2.1,
+        aki_history: 0,
+        age_years: 74,
+      },
       status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
       clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
       deployment_status: 'NON_CLINICAL',
@@ -180,7 +191,13 @@ function makeFeatures(pid: string): PatientMlFeaturesResponse {
       excluded_future_count: 0,
       excluded_delayed_report_count: 0,
     },
-    features: { latest_egfr: 6.7, latest_uacr: 310.0, age_years: 79 },
+    features: {
+      latest_egfr: 6.7,
+      latest_uacr: 310.0,
+      egfr_slope_per_year_365d: -1.5,
+      aki_history: 0,
+      age_years: 79,
+    },
     status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
     clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
     deployment_status: 'NON_CLINICAL',
@@ -389,115 +406,6 @@ function makeHistory(pid: string): ForecastPatientHistoryResponse {
   }
 }
 
-function makeExplainability(pid: string): MemberExplainabilityResponse {
-  const is318 = pid === 'PAT000318'
-  return {
-    schema_version: '1.0.0',
-    member_ref: `REF-${pid}`,
-    patient_id: pid,
-    patient_name: is318 ? 'Meera Chandrasekhar' : 'Daniel Trialman',
-    plain_language_summary: `Explanation summary for ${pid}`,
-    observed_measurements: {
-      confirmed_ckd_stage: is318 ? 'G3a' : 'G5',
-      ckd_diagnosis_status: 'Confirmed',
-      latest_egfr: is318 ? 34.2 : 6.7,
-      latest_egfr_category: is318 ? 'G3b' : 'G5',
-      latest_uacr: is318 ? 215.4 : 310.0,
-      latest_uacr_category: 'A2',
-      egfr_slope_per_year_365d: is318 ? -4.2 : -1.5,
-      egfr_count_365d: 5,
-      uacr_count_365d: 3,
-      aki_history: is318,
-      index_datetime: '2025-02-14T05:21:00',
-    },
-    horizon_90d_explanation: {
-      horizon_days: 90,
-      calibrated_probability: is318 ? 0.3125 : 0.084,
-      risk_category: is318 ? 'HIGH' : 'LOW',
-      operational_tier: is318 ? 'ELEVATED_SCREENING_PRIORITY' : 'BASELINE_ROUTINE_MONITORING',
-      screening_threshold: 0.1233,
-      max_f1_threshold: 0.2402,
-      attribution_available: true,
-      attribution_method: 'TreeSHAP',
-      attribution_unavailable_reason: null,
-      base_margin_log_odds: -1.1,
-      calibration_mapping_note: 'Note',
-      top_risk_increasing_factors: [
-        {
-          feature_name: 'latest_uacr',
-          display_label: 'Latest Observed UACR (mg/g)',
-          observed_value: is318 ? 215.4 : 310.0,
-          missingness_flag: false,
-          log_odds_contribution: 0.48,
-          direction: 'increases_raw_risk',
-        },
-      ],
-      top_risk_reducing_factors: [
-        {
-          feature_name: 'on_rasi',
-          display_label: 'Active RASi Medication Flag',
-          observed_value: 1,
-          missingness_flag: false,
-          log_odds_contribution: -0.22,
-          direction: 'reduces_raw_risk',
-        },
-      ],
-    },
-    horizon_180d_explanation: {
-      horizon_days: 180,
-      calibrated_probability: is318 ? 0.487 : 0.191,
-      risk_category: is318 ? 'HIGH' : 'LOW',
-      operational_tier: is318 ? 'ELEVATED_SCREENING_PRIORITY' : 'BASELINE_ROUTINE_MONITORING',
-      screening_threshold: 0.3919,
-      max_f1_threshold: 0.4328,
-      attribution_available: true,
-      attribution_method: 'TreeSHAP',
-      attribution_unavailable_reason: null,
-      base_margin_log_odds: -0.8,
-      calibration_mapping_note: 'Note',
-      top_risk_increasing_factors: [
-        {
-          feature_name: 'egfr_slope_per_year_365d',
-          display_label: 'Annualized eGFR Slope (365d)',
-          observed_value: -4.2,
-          missingness_flag: false,
-          log_odds_contribution: 0.61,
-          direction: 'increases_raw_risk',
-        },
-      ],
-      top_risk_reducing_factors: [
-        {
-          feature_name: 'on_sglt2i',
-          display_label: 'Active SGLT2i Medication Flag',
-          observed_value: 1,
-          missingness_flag: false,
-          log_odds_contribution: -0.34,
-          direction: 'reduces_raw_risk',
-        },
-      ],
-    },
-    care_manager_guidance: {
-      priority_level: 'HIGH_PRIORITY',
-      recommended_actions: ['Follow up'],
-      non_autonomous_notice: 'Notice',
-    },
-    data_freshness: {
-      prediction_timestamp: '2026-12-20T08:00:00Z',
-      model_version: 'module11-v1.1.0',
-      dataset_version: 'v1.1',
-      calibration_method: 'platt',
-      cache_age_seconds: 10,
-      unavailable_fields: [],
-      missing_optional_labs: [],
-    },
-    causal_and_clinical_caveat: 'Caveat',
-    status: 'SYNTHETIC_DATA_VALIDATION_ONLY',
-    clinical_validation_status: 'NOT_CLINICALLY_VALIDATED',
-    deployment_status: 'NON_CLINICAL',
-    disclaimer: 'Synthetic only',
-  }
-}
-
 function seedUnifiedMocks() {
   vi.mocked(patientService.fetchHealth).mockResolvedValue({
     status: 'ok',
@@ -556,9 +464,6 @@ function seedUnifiedMocks() {
   })
   vi.mocked(forecastService.fetchForecastPatientHistory).mockImplementation(async (pid) =>
     makeHistory(pid),
-  )
-  vi.mocked(careManagementService.fetchMemberExplainability).mockImplementation(async (pid) =>
-    makeExplainability(pid),
   )
 }
 
@@ -635,15 +540,25 @@ describe('Unified CKD Risk & Insights Dashboard (Module 18.7.5)', () => {
       expect(screen.getByTestId('fc-interval-bounds')).toHaveTextContent('19.2 to 37.6 mL/min/1.73 m²')
     })
 
-    // Verify chart titles & Explainable AI subsections (no raw SHAP/log-odds jargon)
+    // Verify chart titles & Understanding This Prediction A + B while Section C is completely absent
     expect(screen.getByText('CKD Deterioration Risk Comparison')).toBeInTheDocument()
     expect(screen.getByText(/eGFR Trajectory & 90% Prediction Interval/i)).toBeInTheDocument()
+    expect(screen.getByText('Understanding This Prediction')).toBeInTheDocument()
     expect(screen.getByText('A. Current Kidney Health')).toBeInTheDocument()
+    expect(screen.getByText(/215.4 mg\/g/)).toBeInTheDocument()
+    expect(screen.getByText(/-4.2 mL\/min\/1\.73 m²\/year/)).toBeInTheDocument()
+    expect(screen.getByText(/prior acute kidney injury episode/i)).toBeInTheDocument()
+    expect(screen.getByText(/formal diagnosis update requires sustained readings over 90 days/i)).toBeInTheDocument()
     expect(screen.getByText('B. Deterioration Risk')).toBeInTheDocument()
-    expect(screen.getByText('C. Factors Influencing the Prediction')).toBeInTheDocument()
-    expect(screen.getAllByText('Factors Increasing Estimated Risk').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getAllByText('Factors Decreasing Estimated Risk').length).toBeGreaterThanOrEqual(1)
-    expect(screen.getByText('1-year annual eGFR trend')).toBeInTheDocument()
+    expect(screen.getByText(/separate risk assessments over short/i)).toBeInTheDocument()
+
+    expect(screen.queryByText(/C\. Factors Influencing the Prediction/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/180-Day Outlook — Key Contributing Factors/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/90-Day Outlook — Key Contributing Factors/i)).not.toBeInTheDocument()
+    expect(screen.queryByText('Factors Increasing Estimated Risk')).not.toBeInTheDocument()
+    expect(screen.queryByText('Factors Decreasing Estimated Risk')).not.toBeInTheDocument()
+    expect(screen.queryByText(/Observed value:/i)).not.toBeInTheDocument()
+    expect(careManagementService.fetchMemberExplainability).not.toHaveBeenCalled()
 
     // Exact section ordering check
     const mainEl = screen.getByRole('main')
@@ -716,14 +631,16 @@ describe('Unified CKD Risk & Insights Dashboard (Module 18.7.5)', () => {
         expect(screen.queryByTestId('risk-prob-90d')).not.toBeInTheDocument()
       })
 
-      // Run Prediction on PAT000049 -> Module 11 + XAI succeed while Module 13 shows clean unavailable empty state
+      // Run Prediction on PAT000049 -> Module 11 succeeds while Module 13 shows clean unavailable empty state and Section C stays absent
       fireEvent.click(screen.getByRole('button', { name: /Run Prediction/i }))
       await waitFor(() => {
         expect(screen.getByTestId('risk-prob-90d')).toHaveTextContent('8.40%')
         expect(
           screen.getByText('Future kidney-function forecast is not available for this member'),
         ).toBeInTheDocument()
-        expect(screen.getByText('C. Factors Influencing the Prediction')).toBeInTheDocument()
+        expect(screen.getByText('A. Current Kidney Health')).toBeInTheDocument()
+        expect(screen.getByText('B. Deterioration Risk')).toBeInTheDocument()
+        expect(screen.queryByText(/C\. Factors Influencing the Prediction/i)).not.toBeInTheDocument()
       })
     } finally {
       window.matchMedia = originalMatchMedia
